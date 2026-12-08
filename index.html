@@ -28,7 +28,7 @@
   .lang button { font: 500 12px Inter, -apple-system, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 4px 10px; border-radius: 6px; cursor: pointer; letter-spacing: .02em; }
   .lang button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
 
-  .hero { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 16px; align-items: end; padding: 10px 0 16px; }
+  .hero { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: end; padding: 10px 0 16px; }
   h1 { margin: 0; font-size: 64px; line-height: .95; letter-spacing: -.04em; font-weight: 700; white-space: nowrap; display: inline-block; }
   .wheel { display: inline-block; width: .62em; height: .62em; margin-left: .1em; border-radius: 50%; background: var(--wheel); will-change: transform; cursor: pointer; vertical-align: baseline;
     box-shadow: 0 6px 18px rgba(139,92,246,.18), 0 2px 6px rgba(229,64,47,.15); }
@@ -38,7 +38,7 @@
   .def .pr { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
   .def i { font-family: Literata, Georgia, serif; }
 
-  .grid { flex: 1; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 16px; align-items: stretch; padding-bottom: 16px; }
+  .grid { flex: 1; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: stretch; padding-bottom: 16px; }
   .card { background: var(--card); border-radius: 22px; box-shadow: none; }
   .in { list-style: none; margin: 0; padding: 6px 20px; }
   .in li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 9px 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-3); }
@@ -184,7 +184,7 @@ If you cannot read the repo, say so. Do not make things up.</pre>
 
   // Title fills exactly the width of the left column (one line).
   const h1 = document.getElementById('h1');
-  function fit() { h1.style.fontSize = '64px'; const w = h1.parentElement.clientWidth, sw = h1.offsetWidth; h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px'; }
+  function fit() { h1.style.fontSize = '64px'; const w = h1.parentElement.clientWidth - (innerWidth > 900 ? 11 : 0), sw = h1.offsetWidth; /* ends about half the card corner radius (22 px) before the column edge */ h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px'; }
   fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', fit));
 
