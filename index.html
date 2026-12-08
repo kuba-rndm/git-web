@@ -33,6 +33,7 @@
   .wheel { display: inline-block; width: .62em; height: .62em; margin-left: .1em; border-radius: 50%; background: var(--wheel); will-change: transform; cursor: pointer; vertical-align: baseline;
     box-shadow: 0 6px 18px rgba(139,92,246,.18), 0 2px 6px rgba(229,64,47,.15); }
   .hero > div { min-width: 0; }
+  @media (min-width: 901px) { .hero > div:first-child { text-align: center; } }
   .def { margin: 0 0 .55em; padding-left: 4px; font-size: 14px; line-height: 1.45; color: var(--ink-3); }
   .def b { color: var(--ink); font-weight: 600; }
   .def .pr { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
@@ -184,7 +185,7 @@ If you cannot read the repo, say so. Do not make things up.</pre>
 
   // Title fills exactly the width of the left column (one line).
   const h1 = document.getElementById('h1');
-  function fit() { h1.style.fontSize = '64px'; const w = h1.parentElement.clientWidth - (innerWidth > 900 ? 11 : 0), sw = h1.offsetWidth; /* ends about half the card corner radius (22 px) before the column edge */ h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px'; }
+  function fit() { h1.style.fontSize = '64px'; const w = h1.parentElement.clientWidth * (innerWidth > 900 ? .925 : 1), sw = h1.offsetWidth; /* desktop: about 92 percent of the left card, centred over it */ h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px'; }
   fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', fit));
 
