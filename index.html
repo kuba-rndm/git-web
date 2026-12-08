@@ -98,12 +98,12 @@
   .fine a { color: var(--ink-2); }
   footer { width: 100%; max-width: 1080px; margin: 0 auto; padding: 12px 32px 18px; border-top: 1px solid #d9d2c4; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 12px; color: var(--ink-3); }
   footer a { color: var(--ink-3); border: 0; } footer a:hover { color: var(--ink); }
-  footer span { margin-left: auto; }
+  footer { justify-content: space-between; } .soc { color: #b9b2a4; } .soc a { margin: 0 2px; }
   @media (max-width: 900px) { .hero, .grid { grid-template-columns: minmax(0, 1fr); } .win { order: -1; } .links { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2px; } .lt + .lt { box-shadow: none; } .lt { padding: 12px 8px; grid-template-columns: 30px 1fr; gap: 10px; } .lt .ic { width: 30px; height: 30px; } .lt b { font-size: 14px; } .lt small { font-size: 12.5px; } .lt b, .lt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
   @media (max-width: 560px) {
     .wrap { padding: 0 16px; } .hero { gap: 14px; padding: 12px 0 22px; } .def { padding-left: 0; }
     .where { display: none; } .act { flex-direction: column-reverse; align-items: stretch; } .copy { justify-content: center; }
-    footer { width: auto; margin: 18px 16px 0; padding: 14px 0 28px; justify-content: center; text-align: center; gap: 8px 18px; font-size: 13px; } footer span { margin-left: 0; flex-basis: 100%; }
+    footer { width: auto; margin: 18px 16px 0; padding: 16px 0 28px; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; }
   }
   /* Large screens: content stays a compact block in the middle, just a little roomier; header and footer go to the corners. */
   @media (min-width: 1600px) {
@@ -121,11 +121,11 @@
   .elf .pile { position: absolute; right: 30px; bottom: 0; width: 176px; height: 120px; }
   .elf .pile img { position: absolute; height: auto; translate: 0 160px; transition: translate 1s cubic-bezier(.16,1,.3,1); }
   .elf .pile .g { left: 66px; bottom: 0; width: 42px; translate: 0 52px; pointer-events: auto; z-index: 2; }
-  .elf .bx { left: 0; bottom: 4px; width: 56px; }
-  .elf .hm { left: 38px; bottom: -2px; width: 30px; z-index: 3; }
-  .elf .st { left: 114px; bottom: 10px; width: 46px; }
-  .elf .bk { left: 100px; bottom: -2px; width: 42px; z-index: 3; }
-  .elf .br { left: 152px; bottom: 2px; width: 23px; }
+  .elf .bx { left: 16px; bottom: 4px; width: 46px; }
+  .elf .hm { left: 44px; bottom: -2px; width: 24px; z-index: 3; }
+  .elf .st { left: 112px; bottom: 10px; width: 37px; }
+  .elf .bk { left: 102px; bottom: -2px; width: 34px; z-index: 3; }
+  .elf .br { left: 146px; bottom: 2px; width: 19px; }
   .elf .glow { position: absolute; right: 50px; bottom: -14px; width: 140px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, rgba(39,83,216,.36), rgba(124,170,235,.2) 55%, rgba(124,170,235,0)); filter: blur(10px); opacity: 0; translate: 0 50px; transition: opacity .8s ease, translate 1s cubic-bezier(.16,1,.3,1); }
   .elf .hit { position: absolute; right: 84px; bottom: 0; width: 60px; height: 44px; pointer-events: auto; }
   .elf:hover .glow, .elf:focus-visible .glow { opacity: 1; translate: 0 0; animation: elfglow 5s ease-in-out 1s infinite; }
@@ -138,7 +138,7 @@
   .elf:hover .bk, .elf:focus-visible .bk { translate: 4px -10px; transition-delay: .38s; --d: 3.6s; --r: -5deg; --w: .7s; }
   .elf:hover .br, .elf:focus-visible .br { translate: 6px -22px; transition-delay: .46s; --d: 3.1s; --r: 10deg; --w: .5s; }
   @keyframes bob { 50% { transform: translateY(-5px) rotate(var(--r, 0deg)); } }
-  .elf .tip { position: absolute; right: 216px; bottom: 30px; font-size: 13px; color: var(--ink-2); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .3s .5s, transform .5s .5s cubic-bezier(.16,1,.3,1); }
+  .elf .tip { position: absolute; right: 200px; bottom: 30px; font-size: 13px; color: var(--ink-2); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .3s .5s, transform .5s .5s cubic-bezier(.16,1,.3,1); }
   .elf:hover .tip, .elf:focus-visible .tip { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .elf .pile img, .elf .glow, .elf .tip { transition: none; } .elf:hover .pile img, .elf:hover .glow { animation: none; } }
   @media (hover: none), (max-width: 900px) { .elf { display: none; } }
@@ -207,8 +207,8 @@ If you cannot read the repo, say so. Do not make things up.</pre>
 <footer>
   <a class="elf" href="https://skritek.kubanovak.cz" target="_blank" rel="noopener" aria-label="Pohádka o skřítcích (nová záložka)"><span class="glow"></span><span class="hit"></span><span class="tip" data-en="Read the tale →">Přečti si pohádku →</span><span class="pile"><img class="bx" src="elf-toolbox.webp" alt=""><img class="st" src="elf-stack.webp" alt=""><img class="br" src="elf-brush.webp" alt=""><img class="g" src="elf-gnome.webp" alt=""><img class="hm" src="elf-hammer.webp" alt=""><img class="bk" src="elf-book.webp" alt=""></span></a>
   <a href="/zpetna-vazba/" data-en="Feedback (2 minutes)">Zpětná vazba (2 minuty)</a>
-  <a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a>
-  <span>Kuba Novák · <a href="https://kubanovak.cz">kubanovak.cz</a></span>
+  <span class="soc"><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span>
+  <a href="https://kubanovak.cz">kubanovak.cz</a>
 </footer>
 <script>
   // Whole page in two languages: elements with data-en swap their HTML; the CS version is stored on first switch.
