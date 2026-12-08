@@ -115,17 +115,22 @@
     .lang button { font-size: 13px; padding: 5px 12px; }
     footer { max-width: none; padding: 16px 40px 22px; font-size: 14px; }
   }
-  /* A little elf peeks over the footer line with his magnifier; hover lifts him up, click opens the tale in a new tab. */
+  /* The working elf (at his toolbox and books) shows only his hat tip over the footer line; hover lifts him with a soft rainbow glow, click opens the tale in a new tab. */
   footer { position: relative; }
-  .elf { position: absolute; right: 40px; bottom: 100%; width: 240px; height: 100px; overflow: hidden; border: 0; pointer-events: none; }
-  .elf img { position: absolute; right: 0; bottom: 0; width: 56px; height: auto; pointer-events: auto; transform: translateY(54px); transition: transform .5s cubic-bezier(.3,1.35,.5,1); }
+  .elf { position: absolute; right: -16px; bottom: 100%; width: 300px; height: 150px; overflow: hidden; border: 0; pointer-events: none; }
+  .elf img, .elf .glow { position: absolute; right: 0; bottom: 0; }
+  .elf img { right: 40px; width: 116px; height: auto; pointer-events: auto; transform: translateY(78px); transition: transform .9s cubic-bezier(.16,1,.3,1); }
+  .elf .glow { right: 48px; bottom: -10px; width: 100px; height: 100px; border-radius: 50%; background: var(--wheel); filter: blur(22px); opacity: 0; transform: translateY(70px) scale(.6); transition: opacity .6s ease, transform .9s cubic-bezier(.16,1,.3,1); }
+  .elf .hit { position: absolute; right: 58px; bottom: 0; width: 80px; height: 36px; pointer-events: auto; }
   .elf:hover img, .elf:focus-visible img { transform: translateY(2px); }
-  .elf .tip { position: absolute; right: 64px; bottom: 34px; font-size: 13px; color: var(--ink-2); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .2s .2s, transform .3s .2s; }
+  .elf:hover .glow, .elf:focus-visible .glow { opacity: .45; transform: translateY(0) scale(1); animation: elfglow 2.4s ease-in-out .9s infinite; }
+  @keyframes elfglow { 0%, 100% { opacity: .45; transform: scale(1) rotate(0deg); } 50% { opacity: .25; transform: scale(1.12) rotate(60deg); } }
+  .elf .tip { position: absolute; right: 166px; bottom: 30px; font-size: 13px; color: var(--ink-2); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .3s .35s, transform .5s .35s cubic-bezier(.16,1,.3,1); }
   .elf:hover .tip, .elf:focus-visible .tip { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .elf img { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .elf img, .elf .glow, .elf .tip { transition: none; } .elf:hover .glow { animation: none; } }
   @media (max-width: 900px) { footer { margin-top: 44px; } }
-  @media (max-width: 560px) { .elf { right: 16px; } }
-  @media (min-width: 1600px) { .elf { right: 48px; } }
+  @media (max-width: 560px) { .elf { right: 0; } .elf img { right: 16px; } .elf .glow { right: 24px; } .elf .hit { right: 34px; } .elf .tip { right: 142px; } }
+  @media (min-width: 1600px) { .elf { right: -8px; } }
 </style>
 </head>
 <body>
@@ -188,7 +193,7 @@ If you cannot read the repo, say so. Do not make things up.</pre>
   <p class="fine" data-en="Claude can't reach the files? Attach the <a href=&quot;https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip&quot;>ZIP</a> (11 MB, no account). ChatGPT and others should work too, untested.">Claude se k souborům nedostal? Přilož <a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">ZIP</a> (11 MB, bez účtu). ChatGPT a jiní by měli fungovat taky, netestováno.</p>
 </main>
 <footer>
-  <a class="elf" href="https://skritek.kubanovak.cz" target="_blank" rel="noopener" aria-label="Pohádka o skřítcích (nová záložka)"><span class="tip" data-en="Read the tale →">Přečti si pohádku →</span><img src="skritek.webp" alt="" width="144" height="244"></a>
+  <a class="elf" href="https://skritek.kubanovak.cz" target="_blank" rel="noopener" aria-label="Pohádka o skřítcích (nová záložka)"><span class="glow"></span><span class="hit"></span><span class="tip" data-en="Read the tale →">Přečti si pohádku →</span><img src="skritek.webp" alt="" width="294" height="236"></a>
   <a href="/zpetna-vazba/" data-en="Feedback (2 minutes)">Zpětná vazba (2 minuty)</a>
   <a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a>
   <span>Kuba Novák · <a href="https://kubanovak.cz">kubanovak.cz</a></span>
