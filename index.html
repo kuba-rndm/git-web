@@ -36,6 +36,7 @@
   ol li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; padding: 9px 0 10px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
   ol li::before { content: counter(s); font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.1; }
   ol b { display: block; color: var(--ink); font-size: 15px; }
+  ol li.mini { font-size: 13px; padding: 7px 0 8px; } ol li.mini::before { font-size: 16px; color: var(--ink-2); } ol li.mini b { font-size: 14px; }
   .note { margin: 14px 0 0; font-size: 13px; color: var(--ink-3); max-width: 470px; }
 
   .composer { position: relative; z-index: 2; background: #fff; border: 1px solid #ddd9cf; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.08); padding: 14px 18px 12px; transform: rotate(-.7deg); margin-top: 78px; }
@@ -108,7 +109,8 @@
       <ol>
         <li><div><b>Zkopíruj text a vlož ho svému Claudovi</b>Chat, Cowork i Claude Code. Repo si přečte sám přes odkaz, nic neklonuješ. Ověřeno v chatu na claude.ai s přístupem na web.</div></li>
         <li><div><b>Nedaří se přístup ke GitHubu?</b><a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">Stáhni si tady ZIP</a> (bez účtu, 11 MB) a přilož ho ke stejnému textu.</div></li>
-        <li><div><b>Claude Code</b><code>git clone https://github.com/kuba-rndm/kuba-claude_shared</code>, otevři složku a vlož stejný text. <a href="https://github.com/kuba-rndm/kuba-claude_shared">Repo na GitHubu</a></div></li>
+        <li><div><b>Používáš ChatGPT nebo jiného asistenta?</b>Jedna z cest výš by měla fungovat i tam, když umí číst web nebo přiložený ZIP (zatím netestované). <a href="https://github.com/kuba-rndm/kuba-claude_shared">Repo na GitHubu</a></div></li>
+        <li class="mini"><div><b>Chceš si nejdřív přečíst, o co jde?</b>Technicky, nebo jako pohádka se skřítky: <a href="https://skritek.kubanovak.cz">skritek.kubanovak.cz</a></div></li>
       </ol>
       <p class="note">Bez GitHubu, jen chat na claude.ai? <a href="#chat">Startovní balíček</a>: 5 skillů v zipu a text do projektu. Zpětná vazba: <a href="/zpetna-vazba/">mini dotazník</a>.</p>
     </div>
