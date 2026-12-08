@@ -41,10 +41,9 @@
   .grid { flex: 1; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: stretch; padding-bottom: 16px; }
   .card { background: var(--card); border-radius: 22px; box-shadow: none; }
   .in { list-style: none; margin: 0; padding: 6px 20px; }
-  .in li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 9px 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-3); }
-  .in li + li { border-top: 1px solid var(--line); }
+  .in li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; padding: 9px 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-3); }
   .in b { display: block; color: var(--ink); font-weight: 600; font-size: 14px; }
-  .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; }
+  .ic { width: 30px; height: 30px; margin-top: 1px; border-radius: 9px; display: grid; place-items: center; color: #fff; }
   .ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .c1 { background: linear-gradient(160deg,#ffb347,#ff7a3d); } .c2 { background: linear-gradient(160deg,#8e9bff,#5b6cf0); }
   .c3 { background: linear-gradient(160deg,#5fd38d,#1a9a5c); } .c4 { background: linear-gradient(160deg,#a1a1a6,#636366); }
@@ -65,7 +64,8 @@
   .copied { display: block; min-height: 0; margin-top: 4px; font-size: 13px; color: var(--ink-3); text-align: right; }
 
   .links { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--card); border-radius: 18px; padding: 6px; }
-  .lt { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; border: 0; border-radius: 13px; padding: 8px 12px; transition: background .2s; }
+  .lt { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; }
+  .lt .ic { margin-top: 0; } .lt { border: 0; border-radius: 13px; padding: 8px 12px; transition: background .2s; }
   .lt + .lt { box-shadow: -1px 0 0 var(--line); }
   .lt:hover { background: rgba(255,255,255,.6); }
   .lt .ic svg { width: 16px; height: 16px; }
