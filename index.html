@@ -97,6 +97,16 @@
     .where { display: none; } .act { flex-direction: column-reverse; align-items: stretch; } .copy { justify-content: center; }
     footer { padding: 14px 16px 28px; } footer span { margin-left: 0; }
   }
+  /* Large screens: content stays a compact block in the middle, just a little roomier; header and footer go to the corners. */
+  @media (min-width: 1600px) {
+    .wrap { max-width: 1180px; }
+    .grid { gap: 22px; padding-bottom: 22px; } .links { margin-top: 2px; }
+    .win { padding: 18px 20px 16px; } .in { padding: 24px 26px; } pre { padding: 18px 20px; font-size: 16px; }
+    .hero { gap: 22px; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); padding-bottom: 22px; }
+    .top .wrap.topin { max-width: none; padding: 0 40px; height: 60px; font-size: 16px; }
+    .lang button { font-size: 13px; padding: 5px 12px; }
+    footer { max-width: none; padding: 16px 40px 22px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>
