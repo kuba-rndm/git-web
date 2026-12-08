@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Literata:ital,opsz,wght@1,7..72,400&display=swap" rel="stylesheet">
 <style>
   /* Apple-like calm on beige: white rounded cards, one big spinning rainbow wheel, one accent (Claude clay). Whole page in CS and EN (nav switch). */
-  :root { --ink:#1d1d1f; --ink-2:#424245; --ink-3:#6e6e73; --stage:#f1ece2; --card:#fff; --line:#ece7dc; --soft:#f8f5ee;
+  :root { --ink:#1d1d1f; --ink-2:#424245; --ink-3:#6e6e73; --stage:#fbfaf7; --card:#f1ece2; --line:#e2dbcd; --soft:#fff;
     --wheel:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431); --clay:#c96442; --clay-2:#b5573a; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -39,7 +39,7 @@
   .def i { font-family: Literata, Georgia, serif; }
 
   .grid { flex: 1; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: stretch; padding-bottom: 16px; }
-  .card { background: var(--card); border-radius: 22px; box-shadow: 0 1px 1px rgba(0,0,0,.02), 0 8px 30px rgba(60,40,0,.05); }
+  .card { background: var(--card); border-radius: 22px; box-shadow: none; }
   .in { list-style: none; margin: 0; padding: 6px 22px; }
   .in li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; padding: 8px 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-3); }
   .in li + li { border-top: 1px solid var(--line); }
@@ -52,7 +52,7 @@
 
   .win { order: 2; padding: 14px 16px 12px; display: flex; flex-direction: column; }
   .bar1 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .seg { display: inline-flex; background: var(--soft); border-radius: 9px; padding: 2px; }
+  .seg { display: inline-flex; background: rgba(255,255,255,.55); border-radius: 9px; padding: 2px; }
   .seg button { font: 500 13px Inter, -apple-system, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 5px 14px; border-radius: 7px; cursor: pointer; }
   .seg button[aria-selected=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   .where { font-size: 13px; color: var(--ink-3); }
@@ -64,10 +64,13 @@
   .copy:hover { background: var(--clay-2); } .copy:active { transform: scale(.97); }
   .copied { display: block; min-height: 0; margin-top: 4px; font-size: 13px; color: var(--ink-3); text-align: right; }
 
-  .links { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .lt { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; background: rgba(255,255,255,.62); border: 0; border-radius: 16px; padding: 8px 14px; transition: background .2s; }
-  .lt:hover { background: #fff; }
-  .lt svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .links { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--card); border-radius: 18px; padding: 6px; }
+  .lt { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; border: 0; border-radius: 13px; padding: 8px 12px; transition: background .2s; }
+  .lt + .lt { box-shadow: -1px 0 0 var(--line); }
+  .lt:hover { background: rgba(255,255,255,.6); }
+  .lt .ic svg { width: 18px; height: 18px; }
+  .c6 { background: linear-gradient(160deg,#4a4a4f,#1d1d1f); } .c7 { background: linear-gradient(160deg,#7cc4ff,#2753d8); }
+  .c8 { background: linear-gradient(160deg,#c4a7ff,#8b5cf6); } .c9 { background: linear-gradient(160deg,#ffd76a,#f6a400); }
   .lt b { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
   .lt small { display: block; font-size: 12px; color: var(--ink-3); line-height: 1.3; overflow-wrap: anywhere; }
   .fine { order: 4; grid-column: 1 / -1; margin: 0; text-align: center; font-size: 12.5px; color: var(--ink-3); }
@@ -75,7 +78,7 @@
   footer { width: 100%; max-width: 1080px; margin: 0 auto; padding: 12px 32px 18px; border-top: 1px solid #d9d2c4; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 12px; color: var(--ink-3); }
   footer a { color: var(--ink-3); border: 0; } footer a:hover { color: var(--ink); }
   footer span { margin-left: auto; }
-  @media (max-width: 900px) { .hero, .grid { grid-template-columns: minmax(0, 1fr); } .win { order: -1; } .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .hero, .grid { grid-template-columns: minmax(0, 1fr); } .win { order: -1; } .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lt + .lt { box-shadow: none; } }
   @media (max-width: 560px) {
     .wrap { padding: 0 16px; } .hero { gap: 14px; padding: 12px 0 22px; } .def { padding-left: 0; }
     .where { display: none; } .act { flex-direction: column-reverse; align-items: stretch; } .copy { justify-content: center; }
@@ -135,10 +138,10 @@ If you cannot read the repo, say so. Do not make things up.</pre>
   </section>
 
   <nav class="links" aria-label="Odkazy">
-    <a class="lt" href="https://github.com/kuba-rndm/kuba-claude_shared"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span><b>GitHub</b><small data-en="the repo itself">samotné repo</small></span></a>
-    <a class="lt" href="https://skritek.kubanovak.cz/technicky/"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 10v2.5H12V15M17.5 10v2.5H12"/></svg><span><b data-en="Under the hood">Pod kapotou</b><small data-en="how it works, with diagrams">jak to funguje, s diagramy</small></span></a>
-    <a class="lt" href="https://skritek.kubanovak.cz"><svg viewBox="0 0 24 24"><path d="M12 2 7 13h10z"/><circle cx="12" cy="17" r="3.5"/><path d="M8.5 21h7"/></svg><span><b data-en="Elf tale">Pohádka</b><small data-en="the same, as a story">totéž jako příběh se skřítky</small></span></a>
-    <a class="lt" href="https://kubanovak.cz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>kubanovak.cz</b><small data-en="who made it">kdo to dělá</small></span></a>
+    <a class="lt" href="https://github.com/kuba-rndm/kuba-claude_shared"><span class="ic c6"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><span><b>GitHub</b><small data-en="the repo itself">samotné repo</small></span></a>
+    <a class="lt" href="https://skritek.kubanovak.cz/technicky/"><span class="ic c7"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 10v2.5H12V15M17.5 10v2.5H12"/></svg></span><span><b data-en="Under the hood">Pod kapotou</b><small data-en="how it works, with diagrams">jak to funguje, s diagramy</small></span></a>
+    <a class="lt" href="https://skritek.kubanovak.cz"><span class="ic c8"><svg viewBox="0 0 24 24"><path d="M12 2 7 13h10z"/><circle cx="12" cy="17" r="3.5"/><path d="M8.5 21h7"/></svg></span><span><b data-en="Elf tale">Pohádka</b><small data-en="the same, as a story">totéž jako příběh se skřítky</small></span></a>
+    <a class="lt" href="https://kubanovak.cz"><span class="ic c9"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>kubanovak.cz</b><small data-en="who made it">kdo to dělá</small></span></a>
   </nav>
   <p class="fine" data-en="Claude can't reach the files? Attach the <a href=&quot;https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip&quot;>ZIP</a> (11 MB, no account). ChatGPT and others should work too, untested.">Claude se k souborům nedostal? Přilož <a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">ZIP</a> (11 MB, bez účtu). ChatGPT a jiní by měli fungovat taky, netestováno.</p>
 </main>
