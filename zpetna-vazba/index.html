@@ -3,13 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zpětná vazba Kubovi</title>
+<title>Zpětná vazba ke Kubovu repu</title>
+<meta name="description" content="Dvě minuty: co jsi viděl, jestli dává smysl web a nápad, a jak to dopadlo s tvým Claudem.">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://claude.ai/artifact/KFc9y6oQ9W6HVdBFM6dSS4">
-<style>body{margin:0;font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;color:#111;background:#fff}main{max-width:560px;margin:0 auto;padding:56px 20px}a{color:#111;text-decoration-color:#ddd;text-decoration-thickness:2px;text-underline-offset:3px}</style>
+<meta property="og:title" content="Zpětná vazba ke Kubovu repu">
+<meta property="og:image" content="https://git.kubanovak.cz/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23f6c431'/%3E%3Cstop offset='.5' stop-color='%23e5402f'/%3E%3Cstop offset='1' stop-color='%232753d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='5' cy='5' r='5' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+  /* Same desk as git.kubanovak.cz: off-white page, beige cards, white fields, clay button. Static page: answers leave as a prefilled GitHub issue or copied text. */
+  :root { --ink:#1d1d1f; --ink-2:#424245; --ink-3:#6e6e73; --stage:#fbfaf7; --card:#f1ece2; --line:#e2dbcd; --soft:#fff; --clay:#c96442; --clay-2:#b5573a;
+    --wheel:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431); }
+  * { box-sizing: border-box; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--stage); color: var(--ink); font: 400 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid #c7c2b6; } a:hover { border-color: var(--ink); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px 64px; }
+  .top { display: flex; justify-content: space-between; align-items: center; height: 48px; font-size: 14px; }
+  .top a { border: 0; font-weight: 500; } .top a.back { color: var(--ink-3); font-weight: 400; }
+  .top a span { display: inline-block; width: .62em; height: .62em; margin-left: .2em; border-radius: 50%; background: var(--wheel); }
+  h1 { font-size: 44px; line-height: 1; letter-spacing: -.035em; margin: 28px 0 10px; }
+  .lead { margin: 0 0 6px; font-size: 17px; color: var(--ink-2); }
+  .small { margin: 0; font-size: 13px; color: var(--ink-3); }
+  .card { background: var(--card); border-radius: 22px; padding: 6px 22px; margin-top: 22px; }
+  .q { padding: 16px 0; } .q + .q { border-top: 1px solid var(--line); }
+  .q > b { display: block; font-size: 15.5px; font-weight: 600; margin-bottom: 10px; }
+  .q > b small { font-weight: 400; color: var(--ink-3); font-size: 13px; margin-left: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { font: 500 14.5px Inter, -apple-system, system-ui, sans-serif; color: var(--ink); background: rgba(255,255,255,.7); border: 0; border-radius: 999px; padding: 9px 15px; min-height: 40px; cursor: pointer; transition: background .15s, color .15s; }
+  .chips button:hover { background: #fff; }
+  .chips button[aria-pressed=true] { background: var(--ink); color: #fff; }
+  input[type=text], textarea { width: 100%; font: 15.5px/1.5 Inter, -apple-system, system-ui, sans-serif; color: var(--ink); background: var(--soft); border: 0; border-radius: 14px; padding: 12px 14px; }
+  textarea { min-height: 110px; resize: vertical; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+  .claude { display: none; background: var(--soft); border: 1px solid var(--line); border-radius: 22px; padding: 18px 20px; margin-top: 22px; }
+  .claude.on { display: block; }
+  .claude h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.01em; }
+  .claude p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+  pre { margin: 0; padding: 14px 16px; background: var(--card); border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 14.5px/1.5 Inter, -apple-system, system-ui, sans-serif; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: var(--clay); color: #fff; font: 500 15px Inter, -apple-system, system-ui, sans-serif; padding: 11px 20px; min-height: 44px; cursor: pointer; }
+  .btn:hover { background: var(--clay-2); }
+  .btn.ghost { background: var(--card); color: var(--ink); } .btn.ghost:hover { background: #e9e2d4; }
+  .note { font-size: 13px; color: var(--ink-3); }
+  .send { margin-top: 22px; }
+  .send .note { display: block; margin-top: 10px; }
+  [hidden] { display: none !important; }
+  .done h2 { margin: 28px 0 6px; font-size: 28px; letter-spacing: -.02em; }
+  #status { font-size: 13.5px; color: var(--ink-2); }
+  @media (max-width: 560px) { .wrap { padding: 0 16px 48px; } h1 { font-size: 36px; } .card { padding: 4px 16px; } .btn { width: 100%; justify-content: center; } }
+</style>
 </head>
-<body><main>
-<p>Přesměrovávám na dotazník zpětné vazby na claude.ai (stačí účet na claude.ai)…</p>
-<p><a href="https://claude.ai/artifact/KFc9y6oQ9W6HVdBFM6dSS4">Otevřít dotazník</a> · bez claude.ai: <a href="https://github.com/kuba-rndm/kuba-claude_shared/issues/new/choose">issue na GitHubu</a> · <a href="https://git.kubanovak.cz">zpět</a></p>
-</main></body>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="https://git.kubanovak.cz">Kubovo repo<span></span></a><a class="back" href="https://git.kubanovak.cz">← zpět</a></nav>
+  <h1>Co na to říkáš?</h1>
+  <p class="lead">Dvě minuty. Hlavně mě zajímá web a samotný nápad: sdílet, jak pracuju s Claudem, a nechat tvého Clauda vybrat, co se hodí tobě.</p>
+  <p class="small">Nepiš sem nic o klientech ani soukromí. Issue na GitHubu je veřejné.</p>
+
+  <div class="card">
+    <div class="q"><b>Co všechno jsi viděl/a <small>víc možností</small></b><div class="chips" data-q="Viděl/a" data-k="videl" data-multi data-o="Web git.kubanovak.cz|Pohádku se skřítky|Technický popis|Repo na GitHubu|Dal/a jsem to svému Claudovi|Prošel/la jsem onboarding"></div></div>
+  </div>
+
+  <section class="claude" id="claude" aria-live="polite">
+    <h2>Onboarding nejlíp shrne tvůj Claude</h2>
+    <p>Ví, co spolu nastavili a kde to drhlo. Napiš mu tohle: zeptá se tě pár klikacími otázkami, ukáže ti celý text a pošle ho jako issue na GitHub, až řekneš ano.</p>
+    <pre id="prompt">Chci dát Kubovi Novákovi zpětnou vazbu k jeho repu a onboardingu. Postupuj podle ZPETNA-VAZBA.md v https://github.com/kuba-rndm/kuba-claude_shared (část A, nebo B, když jsem pokročilý): zeptej se mě klikacími otázkami, přidej, co jsi viděl ty, ukaž mi celý text a pošli ho jako issue na GitHub, až řeknu ano. Když GitHub nemám, dej mi text k vložení na git.kubanovak.cz/zpetna-vazba.</pre>
+    <div class="row"><button class="btn" type="button" id="copyPrompt">Zkopírovat pro Clauda</button><span class="note">K webu níž stačí pár kliknutí, nepovinné.</span></div>
+  </section>
+
+  <div class="card">
+    <div class="q"><b>Pochopil/a jsi z webu hned, o co jde?</b><div class="chips" data-q="Pochopil/a z webu" data-k="pochopil" data-o="Hned|Po chvíli|Ne úplně"></div></div>
+    <div class="q"><b>Dává ti ten nápad smysl?</b><div class="chips" data-q="Nápad" data-k="napad" data-o="Jo, zkusím to|Zajímavé, ale pro mě ne|Nevím"></div></div>
+    <div class="q"><b>Co je na tebe moc <small>víc možností</small></b><div class="chips" data-q="Moc" data-k="moc" data-multi data-o="Moc textu|Moc techniky (git, terminál)|Nevím, co z toho mám mít|Nic"></div></div>
+    <div class="q"><b>Poslal/a bys to někomu dál?</b><div class="chips" data-q="Poslal/a by dál" data-k="dal" data-o="Ano|S výhradou|Ne"></div></div>
+    <div class="q"><b>Vlastními slovy <small>co zaujalo, co chybělo, co bys na webu změnil/a</small></b><textarea id="slova" maxlength="4000"></textarea></div>
+    <div class="q"><b>Text od tvého Clauda <small>nepovinné, vlož celý</small></b><textarea id="claudeText" maxlength="20000" style="min-height:80px"></textarea></div>
+    <div class="q"><b>Jméno nebo přezdívka <small>nepovinné</small></b><input type="text" id="jmeno" maxlength="60" autocomplete="nickname"></div>
+  </div>
+
+  <div class="send">
+    <div class="row"><button class="btn" type="button" id="submit" hidden>Odeslat Kubovi</button><button class="btn" type="button" id="issue">Poslat jako issue na GitHubu</button><button class="btn ghost" type="button" id="copy">Zkopírovat odpovědi</button><span id="status" aria-live="polite"></span></div>
+    <span class="note" id="sendNote">Issue potřebuje účet na GitHubu (otevře se předvyplněné, odešleš ho sám). Bez GitHubu odpovědi zkopíruj a pošli Kubovi přes <a href="https://kubanovak.cz">kubanovak.cz</a>.</span>
+    <div class="done" id="done" hidden><h2>Díky, mám to.</h2><p class="lead">Kuba si to přečte. Kdyby tě napadlo něco dalšího, pošli to klidně znovu.</p></div>
+  </div>
+</div>
+<script>
+{
+  const REPO = 'https://github.com/kuba-rndm/kuba-claude_shared/issues/new';
+  const SUBMIT_URL = ''; // Apps Script /exec URL (backend/apps-script.gs); empty = only issue and copy
+  const ans = {}, raw = {};
+  const $ = id => document.getElementById(id);
+  for (const box of document.querySelectorAll('.chips')) {
+    const q = box.dataset.q, multi = box.hasAttribute('data-multi');
+    box.innerHTML = box.dataset.o.split('|').map(o => `<button type="button" aria-pressed="false">${o}</button>`).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      if (!multi) box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', on);
+      const sel = [...box.querySelectorAll('[aria-pressed=true]')].map(x => x.textContent);
+      ans[q] = multi ? sel : (sel[0] || ''); raw[box.dataset.k] = ans[q];
+      if (q === 'Viděl/a') $('claude').classList.toggle('on', sel.some(s => /onboarding|Claudovi/.test(s)));
+    });
+  }
+  const text = () => {
+    const L = Object.entries(ans).filter(([, v]) => v && v.length).map(([k, v]) => `- **${k}:** ${Array.isArray(v) ? v.join(', ') : v}`);
+    const s = $('slova').value.trim(), c = $('claudeText').value.trim();
+    if (s) L.push('', '**Vlastními slovy**', '', s);
+    if (c) L.push('', '**Text od Clauda**', '', c);
+    return L.join('\n');
+  };
+  const copy = async (t, btn, done) => {
+    try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+    const o = btn.textContent; btn.textContent = done; setTimeout(() => btn.textContent = o, 1800);
+  };
+  const empty = () => { if (!text().trim()) { $('status').textContent = 'Naklikej aspoň něco, nebo napiš pár vět.'; return true; } $('status').textContent = ''; return false; };
+  if (SUBMIT_URL) {
+    $('submit').hidden = false; $('issue').classList.add('ghost');
+    $('sendNote').innerHTML = 'Odpověď přijde rovnou Kubovi, vidí ji jen on. Kdo chce veřejně, může místo toho založit issue na GitHubu.';
+  }
+  $('submit').addEventListener('click', async () => {
+    if (empty()) return;
+    const d = { ...raw, jmeno: $('jmeno').value.trim(), slova: $('slova').value.trim(), claude: $('claudeText').value.trim(), stranka: 'zpetna-vazba v2' };
+    $('submit').disabled = true; $('status').textContent = 'Odesílám…';
+    try {
+      await fetch(SUBMIT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) });
+      document.querySelectorAll('.card, .claude, .send .row, #sendNote').forEach(x => x.hidden = true); $('done').hidden = false; scrollTo({ top: 0, behavior: 'smooth' });
+    } catch { $('submit').disabled = false; $('status').textContent = 'Nepovedlo se. Zkopíruj odpovědi a pošli je Kubovi, nebo založ issue.'; }
+  });
+  $('copyPrompt').addEventListener('click', e => copy($('prompt').textContent, e.currentTarget, 'Zkopírováno, vlož Claudovi'));
+  $('copy').addEventListener('click', e => { if (!empty()) copy(text(), e.currentTarget, 'Zkopírováno'); });
+  $('issue').addEventListener('click', () => {
+    if (empty()) return;
+    const who = $('jmeno').value.trim();
+    let body = text() + (who ? `\n\n(${who})` : '');
+    if (body.length > 6000) { copy(body, $('issue'), 'Text je dlouhý: zkopírován, vlož ho do issue'); body = '(vlož zkopírovaný text)'; }
+    const url = `${REPO}?labels=zpetna-vazba&title=${encodeURIComponent('Zpětná vazba: ' + (who || 'web a nápad'))}&body=${encodeURIComponent(body)}`;
+    window.open(url, '_blank', 'noopener');
+  });
+}
+</script>
+</body>
 </html>
