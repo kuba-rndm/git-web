@@ -42,14 +42,16 @@
   h1 { margin: 0; font-size: 64px; line-height: .95; letter-spacing: -.04em; font-weight: 700; white-space: nowrap; display: inline-block; }
   .wheel { display: inline-block; width: .62em; height: .62em; margin-left: .1em; border-radius: 50%; background: var(--wheel); will-change: transform; cursor: pointer; vertical-align: baseline;
     box-shadow: 0 6px 18px rgba(139,92,246,.18), 0 2px 6px rgba(229,64,47,.15); }
+  .herowrap { margin-top: auto; }
   .hero > div { min-width: 0; }
+  @media (min-width: 1700px) { .wrap, footer { max-width: 1240px; } }
   @media (min-width: 901px) { .hero > div:first-child { text-align: center; } }
   .def { margin: 0 0 .55em; padding-left: 4px; font-size: 14px; line-height: 1.45; color: var(--ink-3); }
   .def b { color: var(--ink); font-weight: 600; }
   .def .pr { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
   .def i { font-family: Literata, Georgia, serif; }
 
-  .grid { flex: 1; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: stretch; padding-bottom: 16px; }
+  .grid { flex: none; margin-bottom: auto; align-content: start; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: stretch; padding-bottom: 16px; }
   .card { background: var(--card); border-radius: 22px; box-shadow: none; }
   .in { list-style: none; margin: 0; padding: 18px 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
   .in li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; padding: 0; font-size: 14.5px; line-height: 1.42; color: var(--ink-3); }
@@ -103,7 +105,7 @@
     <span class="slot"><a class="me" href="https://kubanovak.cz">kubanovak.cz</a><a class="mini" href="#" aria-hidden="true" tabindex="-1"><span data-en="Kuba's">Kubovo</span> repo<i></i></a></span>
     <span class="lang" role="group" aria-label="Jazyk / Language"><button type="button" data-lang="cs" aria-pressed="true">CS</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
   </div></nav>
-<div class="wrap">
+<div class="wrap herowrap">
   <header class="hero">
     <div><h1 id="h1"><span data-en="Kuba's">Kubovo</span> repo<span class="wheel" id="wheel" aria-hidden="true"></span></h1></div>
     <p class="def" data-en="<b>repo</b> <span class=&quot;pr&quot;>[ˈriː.poʊ]</span> <i>noun.</i> A folder of files where designer Kuba Novák keeps how he works with Claude. Free to borrow and use, without anything private and without clients."><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Složka se soubory, ve které má designér Kuba Novák, jak pracuje s Claudem. K volné inspiraci a používání, bez soukromých věcí a klientů.</p>
