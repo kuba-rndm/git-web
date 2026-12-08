@@ -78,6 +78,19 @@
     .copied { position: static; display: block; margin-top: 8px; }
   }
   @media (max-width: 560px) { .desk { padding: 0 18px 28px; } .extras { grid-template-columns: 1fr; } nav .out a:first-child { display: none; } }
+  /* starter pack for claude.ai without GitHub: a second sheet below the desk */
+  .chat { max-width: 1240px; margin: 0 auto; padding: 8px 40px 56px; }
+  .chat h2 { margin: 0 0 6px; padding-top: 22px; border-top: 1px solid var(--ink); font-size: clamp(30px, 4vw, 44px); line-height: 1; letter-spacing: -.035em; }
+  .chat .lead { max-width: 52ch; }
+  .chat-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; margin-top: 18px; }
+  .chat-grid > * { min-width: 0; }
+  .zips { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); max-width: 470px; }
+  .zips li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 9px 0 10px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+  .zips b { display: block; color: var(--ink); font-size: 15px; }
+  .zips a { font-weight: 500; white-space: nowrap; }
+  .chat .composer { margin-top: 0; transform: rotate(.5deg); }
+  @media (max-width: 1100px) { .chat-grid { grid-template-columns: 1fr; gap: 24px; } .chat .composer { transform: none; } }
+  @media (max-width: 560px) { .chat { padding: 8px 18px 40px; } }
 </style>
 </head>
 <body>
@@ -96,6 +109,7 @@
         <li><div><b>Naklonuj repo</b><code>git clone https://github.com/kuba-rndm/kuba-claude_shared</code>, nebo ho na claude.ai připoj k projektu. <a href="https://github.com/kuba-rndm/kuba-claude_shared">Repo na GitHubu</a></div></li>
         <li><div><b>Otevři složku v Claude Code a vlož text</b>Nic se nespustí ani nenainstaluje bez tvého ano.</div></li>
       </ol>
+      <p class="note">Bez GitHubu, jen chat na claude.ai? <a href="#chat">Startovní balíček</a>: 5 skillů v zipu a text do projektu. Zpětná vazba: <a href="/zpetna-vazba/">mini dotazník</a>.</p>
     </div>
 
     <div>
@@ -137,8 +151,41 @@
     <span class="wheel" aria-hidden="true"></span>
   </div>
 </div>
+<section class="chat" id="chat">
+  <h2>Jen chat na claude.ai<span class="dot"></span></h2>
+  <p class="lead">Bez GitHubu a bez Claude Code. Stáhni skilly, nahraj je v Claude (Customize, Skills, plus, Upload) a do projektu vlož text instrukcí. Zipy se obnovují s každým pátečním exportem.</p>
+  <div class="chat-grid">
+    <div>
+      <ul class="zips">
+          <li><div><b>writing-copy</b>prodejní a webové texty, headline, maily, nabídky</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/writing-copy.zip">Stáhnout zip</a></li>
+          <li><div><b>brand-studio</b>značka od strategie po vizuál, claimy, naming, review</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/brand-studio.zip">Stáhnout zip</a></li>
+          <li><div><b>prompt-architect</b>hotový prompt pro novou konverzaci</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/prompt-architect.zip">Stáhnout zip</a></li>
+          <li><div><b>first-reader</b>simulovaní čtenáři: kde text přestanou číst</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/first-reader.zip">Stáhnout zip</a></li>
+          <li><div><b>thinking-out-loud</b>z chaotické zprávy krátké shrnutí před prací</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/thinking-out-loud.zip">Stáhnout zip</a></li>
+      </ul>
+      <p class="note">Máš GitHub účet? Celé repo jde k projektu na claude.ai přidat přímo z GitHubu (přidat obsah, GitHub, vybrat složky). Za týden prosím 2 minuty: <a href="/zpetna-vazba/">dotazník zpětné vazby</a>, s GitHubem <a href="https://github.com/kuba-rndm/kuba-claude_shared/issues/new/choose">issue</a>. Máš vlastní skilly? Pošli je taky.</p>
+    </div>
+    <div class="composer">
+      <div class="tabs"><button type="button" aria-selected="true">Instrukce projektu</button></div>
+<pre id="kit-proj">Jsem &lt;role, co dělám a pro koho&gt;. V Customize, Skills mám nahrané skilly ze sdíleného systému (writing-copy, brand-studio, prompt-architect, first-reader, thinking-out-loud); když úkol sedí na popis některého z nich, použij ho.
+
+- Odpovídej česky, stručně: výsledek nebo rozhodnutí první, pak detail. Odrážky a struktura místo dlouhých odstavců.
+- Než něco vyrobíš, ujasni si, k čemu to je a kdo to čte. Chybí-li věc, která mění výsledek, zeptej se jednou otázkou s možnostmi a svým doporučením; jinak udělej rozumný předpoklad a napiš ho.
+- Fakta odděl od domněnek. Neznámé číslo piš jako XY, nikdy odhad vydávaný za fakt. Nevymýšlej studie, citace ani reference.
+- Dodávej hotové, ne popis toho, co by šlo udělat. Než výstup ukážeš, zkontroluj ho sám: odpovídá na zadání, sedí čísla a odkazy, čeština bez chyb.
+- Při hledání směru dej víc jasně odlišných variant najednou, u jedné napiš „můj tip“ a proč.
+- Když tě ve stejné věci opravím podruhé, navrhni jednu větu, kterou si přidám do těchto instrukcí.
+- Když napíšu „zpětná vazba“, shrň mi v pár bodech, jak mi skilly a tyhle instrukce zatím fungovaly, a pošli mě na https://git.kubanovak.cz/zpetna-vazba (2 minuty pro autora).</pre>
+      <div class="bar">
+        <span class="tools">Project instructions</span>
+        <button class="copy" type="button" id="copy-proj"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Zkopírovat</span></button>
+      </div>
+      <span class="copied" id="copied-proj" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
 <script>
-  const tabs = document.querySelectorAll('.tabs button');
+  const tabs = document.querySelectorAll('#text .tabs button');
   const label = { 'kit-cs': 'Zkopírovat', 'kit-en': 'Copy' };
   let active = 'kit-cs';
   tabs.forEach(t => t.addEventListener('click', () => {
@@ -152,6 +199,15 @@
     try { await navigator.clipboard.writeText(text); }
     catch { const r = document.createRange(); r.selectNodeContents(document.getElementById(active)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
     document.getElementById('copied').textContent = active === 'kit-cs' ? 'Zkopírováno, vlož do Clauda.' : 'Copied, paste into Claude.';
+  });
+  // project instructions: copy, and refresh from the shared repo so the text stays current
+  const proj = document.getElementById('kit-proj');
+  fetch('https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/startovni-balicek/instrukce-projektu.md')
+    .then(r => r.ok ? r.text() : Promise.reject()).then(t => { const body = t.split('\n---\n')[1]; if (body && body.trim()) proj.textContent = body.trim(); }).catch(() => {});
+  document.getElementById('copy-proj').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(proj.textContent); }
+    catch { const r = document.createRange(); r.selectNodeContents(proj); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
+    document.getElementById('copied-proj').textContent = 'Zkopírováno, vlož do instrukcí projektu.';
   });
 </script>
 </body>
