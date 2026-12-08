@@ -28,7 +28,7 @@
   .lang button { font: 500 12px Inter, -apple-system, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 4px 10px; border-radius: 6px; cursor: pointer; letter-spacing: .02em; }
   .lang button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
 
-  .hero { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: end; padding: 10px 0 16px; }
+  .hero { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 16px; align-items: end; padding: 10px 0 16px; }
   h1 { margin: 0; font-size: 64px; line-height: .95; letter-spacing: -.04em; font-weight: 700; white-space: nowrap; display: inline-block; }
   .wheel { display: inline-block; width: .62em; height: .62em; margin-left: .1em; border-radius: 50%; background: var(--wheel); will-change: transform; cursor: pointer; vertical-align: baseline;
     box-shadow: 0 6px 18px rgba(139,92,246,.18), 0 2px 6px rgba(229,64,47,.15); }
@@ -38,14 +38,14 @@
   .def .pr { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
   .def i { font-family: Literata, Georgia, serif; }
 
-  .grid { flex: 1; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: stretch; padding-bottom: 16px; }
+  .grid { flex: 1; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 16px; align-items: stretch; padding-bottom: 16px; }
   .card { background: var(--card); border-radius: 22px; box-shadow: none; }
-  .in { list-style: none; margin: 0; padding: 6px 22px; }
-  .in li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; padding: 8px 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-3); }
+  .in { list-style: none; margin: 0; padding: 6px 20px; }
+  .in li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 9px 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-3); }
   .in li + li { border-top: 1px solid var(--line); }
-  .in b { display: block; color: var(--ink); font-weight: 600; font-size: 15px; }
-  .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; }
-  .ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .in b { display: block; color: var(--ink); font-weight: 600; font-size: 14px; }
+  .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; }
+  .ic svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .c1 { background: linear-gradient(160deg,#ffb347,#ff7a3d); } .c2 { background: linear-gradient(160deg,#8e9bff,#5b6cf0); }
   .c3 { background: linear-gradient(160deg,#5fd38d,#1a9a5c); } .c4 { background: linear-gradient(160deg,#a1a1a6,#636366); }
   .c5 { background: linear-gradient(160deg,#ff8ac4,#e5402f); }
@@ -65,10 +65,10 @@
   .copied { display: block; min-height: 0; margin-top: 4px; font-size: 13px; color: var(--ink-3); text-align: right; }
 
   .links { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--card); border-radius: 18px; padding: 6px; }
-  .lt { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; border: 0; border-radius: 13px; padding: 8px 12px; transition: background .2s; }
+  .lt { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; border: 0; border-radius: 13px; padding: 8px 12px; transition: background .2s; }
   .lt + .lt { box-shadow: -1px 0 0 var(--line); }
   .lt:hover { background: rgba(255,255,255,.6); }
-  .lt .ic svg { width: 18px; height: 18px; }
+  .lt .ic svg { width: 16px; height: 16px; }
   .c6 { background: linear-gradient(160deg,#4a4a4f,#1d1d1f); } .c7 { background: linear-gradient(160deg,#7cc4ff,#2753d8); }
   .c8 { background: linear-gradient(160deg,#c4a7ff,#8b5cf6); } .c9 { background: linear-gradient(160deg,#ffd76a,#f6a400); }
   .lt b { display: block; font-size: 14px; font-weight: 600; line-height: 1.25; }
