@@ -51,6 +51,10 @@
   .bar .plus { width: 30px; height: 30px; border: 1px solid #ddd9cf; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
   .copy { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; background: var(--clay); color: #fff; font: 600 14px Inter, system-ui, sans-serif; padding: 9px 14px; cursor: pointer; }
   .copy:hover { background: #b5573a; }
+  .own { font-size: 14px; color: var(--ink-2); margin: 14px 0 0; }
+  .own-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .own code { font-size: 13px; background: var(--line); padding: 6px 8px; border-radius: 6px; overflow-wrap: anywhere; }
+  .mini-copy { font-size: 13px; padding: 7px 12px; }
   .copied { position: absolute; right: 18px; bottom: -26px; font-size: 13px; color: var(--ink-3); }
 
   /* things lying on the desk (wide screens only) */
@@ -145,6 +149,8 @@ Then, in order:
         </div>
         <span class="copied" id="copied" aria-live="polite"></span>
       </div>
+      <p class="own"><span id="own-txt">Text je jen návrh. Klidně napiš vlastními slovy, co chceš, a přilož odkaz na repo:</span>
+        <span class="own-row"><code id="repo-url">https://github.com/kuba-rndm/kuba-claude_shared</code><button class="copy mini-copy" type="button" id="copy-repo"><span>Zkopírovat odkaz</span></button></span></p>
     </div>
   </main>
 
@@ -202,7 +208,15 @@ Then, in order:
     active = t.getAttribute('aria-controls');
     document.querySelector('#copy span').textContent = label[active];
     document.getElementById('copied').textContent = '';
+    const en = active === 'kit-en';
+    document.getElementById('own-txt').textContent = en ? 'The text is only a suggestion. Say what you want in your own words and add the repo link:' : 'Text je jen návrh. Klidně napiš vlastními slovy, co chceš, a přilož odkaz na repo:';
+    document.querySelector('#copy-repo span').textContent = en ? 'Copy link' : 'Zkopírovat odkaz';
   }));
+  document.getElementById('copy-repo').addEventListener('click', async () => {
+    const url = document.getElementById('repo-url').textContent, btn = document.querySelector('#copy-repo span');
+    try { await navigator.clipboard.writeText(url); } catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('repo-url')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
+    btn.textContent = active === 'kit-en' ? 'Copied' : 'Zkopírováno';
+  });
   document.getElementById('copy').addEventListener('click', async () => {
     const text = document.getElementById(active).textContent;
     try { await navigator.clipboard.writeText(text); }
