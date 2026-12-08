@@ -144,6 +144,9 @@
     .by { margin-bottom: 14px; } .facts { margin-bottom: 16px; }
   }
   @media (max-width: 380px) { .fact.two { grid-template-columns: 1fr; } .where { display: none; } }
+  .pata { max-width: 1240px; margin: 0 auto; padding: 14px 40px 40px; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; font-weight: 500; }
+  .pata a { color: var(--ink); } .pata span { margin-left: auto; color: var(--ink-3, #888); font-weight: 400; } .pata span a { color: inherit; }
+  @media (max-width: 560px) { .pata { padding: 14px 18px 32px; } .pata span { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -222,13 +225,9 @@ In a week, remind me to give feedback: https://git.kubanovak.cz/zpetna-vazba</pr
         </div>
         <span class="copied" id="copied" aria-live="polite"></span>
       </div>
-
-    <div class="under">
       <p class="own"><span id="own-txt">Text je jen návrh. Klidně napiš vlastními slovy, co chceš, a přilož odkaz na repo:</span>
         <span class="own-row"><code id="repo-url">https://github.com/kuba-rndm/kuba-claude_shared</code><button class="copy mini-copy" type="button" id="copy-repo"><span>Zkopírovat odkaz</span></button></span></p>
-      <p class="own">Nejde přístup ke GitHubu? <a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">Stáhni ZIP</a> (bez účtu, 11 MB) a přilož ho ke stejnému textu. Funguje v chatu, Coworku i Claude Code; ChatGPT a jiní asistenti zatím netestovaní.</p>
     </div>
-    <p class="by">Kuba Novák, designér, spoluzakladatel Story TLRS a Semibold. Bez GitHubu, jen chat na claude.ai? <a href="#chat">Startovní balíček</a>.</p>
   </main>
 
   <div class="extras">
@@ -252,6 +251,12 @@ In a week, remind me to give feedback: https://git.kubanovak.cz/zpetna-vazba</pr
   </div>
   <svg id="wires" aria-hidden="true"></svg>
 </div>
+<footer class="pata">
+  <a href="https://skritek.kubanovak.cz">Pohádka o skřítcích</a>
+  <a href="https://skritek.kubanovak.cz/technicky/">Technický popis</a>
+  <a href="/zpetna-vazba/">Zpětná vazba</a>
+  <span>Kuba Novák · <a href="https://kubanovak.cz">kubanovak.cz</a></span>
+</footer>
 <script>
   const $ = id => document.getElementById(id);
   // Prompts stay plain text in the HTML; this only dresses the lines. textContent stays identical, so copying is unchanged.
