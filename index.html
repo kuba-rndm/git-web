@@ -21,9 +21,19 @@
   a { color: var(--ink); text-decoration: none; border-bottom: 1px solid #c7c2b6; }
   a:hover { border-color: var(--ink); }
   .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 32px; }
-  .top { display: flex; justify-content: space-between; align-items: center; height: 48px; font-size: 14px; color: var(--ink-3); }
+  .top { position: sticky; top: 0; z-index: 10; background: var(--stage); transition: box-shadow .2s; }
+  .topin { display: flex; justify-content: space-between; align-items: center; height: 48px; font-size: 14px; color: var(--ink-3); }
   .top a { border: 0; }
+  .slot { position: relative; display: grid; }
+  .slot > a { grid-area: 1 / 1; transition: opacity .2s, transform .2s; }
   .me { color: var(--ink); font-weight: 500; }
+  .mini { opacity: 0; transform: translateY(6px); pointer-events: none; color: var(--ink); font-weight: 700; font-size: 17px; letter-spacing: -.02em; white-space: nowrap; }
+  .mini i { display: inline-block; width: .62em; height: .62em; margin-left: .15em; border-radius: 50%; background: var(--wheel); vertical-align: baseline; }
+  @media (max-width: 900px) {
+    .top.stuck { box-shadow: 0 1px 0 var(--line); }
+    .top.stuck .me { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+    .top.stuck .mini { opacity: 1; transform: none; pointer-events: auto; }
+  }
   .lang { display: inline-flex; background: rgba(255,255,255,.6); border-radius: 8px; padding: 2px; }
   .lang button { font: 500 12px Inter, -apple-system, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 4px 10px; border-radius: 6px; cursor: pointer; letter-spacing: .02em; }
   .lang button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
@@ -88,11 +98,11 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="top">
-    <a class="me" href="https://kubanovak.cz">Kuba Novák</a>
+<nav class="top" id="top"><div class="wrap topin">
+    <span class="slot"><a class="me" href="https://kubanovak.cz">kubanovak.cz</a><a class="mini" href="#" aria-hidden="true" tabindex="-1"><span data-en="Kuba's">Kubovo</span> repo<i></i></a></span>
     <span class="lang" role="group" aria-label="Jazyk / Language"><button type="button" data-lang="cs" aria-pressed="true">CS</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
-  </nav>
+  </div></nav>
+<div class="wrap">
   <header class="hero">
     <div><h1 id="h1"><span data-en="Kuba's">Kubovo</span> repo<span class="wheel" id="wheel" aria-hidden="true"></span></h1></div>
     <p class="def" data-en="<b>repo</b> <span class=&quot;pr&quot;>[ˈriː.poʊ]</span> <i>noun.</i> A folder of files where designer Kuba Novák keeps how he works with Claude. Free to borrow and use, without anything private and without clients."><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Složka se soubory, ve které má designér Kuba Novák, jak pracuje s Claudem. K volné inspiraci a používání, bez soukromých věcí a klientů.</p>
@@ -183,9 +193,17 @@ If you cannot read the repo, say so. Do not make things up.</pre>
   if (!start && !/^cs|^sk/.test(navigator.language || '')) start = 'en';
   if (start === 'en') setLang('en');
 
+  // Phone: once the big title scrolls away, the header swaps kubanovak.cz for a small "Kubovo repo".
+  const topBar = document.getElementById('top');
+  new IntersectionObserver(([e]) => topBar.classList.toggle('stuck', !e.isIntersecting), { rootMargin: '-48px 0px 0px 0px' }).observe(document.getElementById('h1'));
+  document.querySelector('.mini').addEventListener('click', ev => { ev.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+
   // Title fills exactly the width of the left column (one line).
   const h1 = document.getElementById('h1');
-  function fit() { h1.style.fontSize = '64px'; const w = h1.parentElement.clientWidth * (innerWidth > 900 ? .925 : 1), sw = h1.offsetWidth; /* desktop: about 92 percent of the left card, centred over it */ h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px'; }
+  function fit() { h1.style.fontSize = '64px'; const w = h1.parentElement.clientWidth * (innerWidth > 900 ? .925 : 1), sw = h1.offsetWidth; /* desktop: about 92 percent of the left card, centred over it */ h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px';
+    /* the definition above the right card starts as far in from its card as the title does from the left card */
+    const inset = innerWidth > 900 ? (h1.parentElement.clientWidth - h1.offsetWidth) / 2 : 0;
+    document.querySelector('.def').style.paddingLeft = inset + 'px'; }
   fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', fit));
 
