@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Literata:ital,opsz,wght@1,7..72,400&display=swap" rel="stylesheet">
 <style>
   /* Apple-like calm: light grey stage, white rounded cards, one big spinning rainbow wheel, one accent (Claude clay) for the main action. */
-  :root { --ink:#1d1d1f; --ink-2:#424245; --ink-3:#6e6e73; --stage:#f5f5f7; --card:#fff; --line:#e8e8ed; --soft:#f5f5f7;
+  :root { --ink:#1d1d1f; --ink-2:#424245; --ink-3:#6e6e73; --stage:#f1ece2; --card:#fff; --line:#ece7dc; --soft:#f8f5ee;
     --wheel:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431); --clay:#c96442; --clay-2:#b5573a; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -26,11 +26,11 @@
   .me { color: var(--ink) !important; font-weight: 500; }
   .out a { margin-left: 20px; }
 
-  .hero { text-align: center; padding: 14px 0 22px; }
-  h1 { display: inline-flex; align-items: center; gap: .2em; margin: 0; font-size: clamp(44px, 6vw, 72px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
-  .wheel { flex: none; width: .82em; height: .82em; border-radius: 50%; background: var(--wheel); will-change: transform; cursor: pointer;
+  .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: end; padding: 14px 0 24px; }
+  h1 { margin: 0; font-size: clamp(48px, 6.4vw, 84px); line-height: .92; letter-spacing: -.04em; font-weight: 700; }
+  .wheel { display: inline-block; width: .62em; height: .62em; margin-left: .1em; border-radius: 50%; background: var(--wheel); will-change: transform; cursor: pointer; vertical-align: baseline;
     box-shadow: 0 6px 18px rgba(139,92,246,.18), 0 2px 6px rgba(229,64,47,.15); }
-  .def { margin: 12px auto 0; max-width: 40em; font-size: 17px; line-height: 1.5; color: var(--ink-3); }
+  .def { margin: 0 0 .5em; max-width: none; font-size: 16.5px; line-height: 1.5; color: var(--ink-3); }
   .def b { color: var(--ink); font-weight: 600; }
   .def .pr { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; }
   .def i { font-family: Literata, Georgia, serif; }
@@ -68,7 +68,7 @@
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .win { order: -1; } }
   .more { order: 3; }
   @media (max-width: 560px) {
-    .wrap { padding: 0 16px; } .out a:first-child { display: none; } .hero { padding: 16px 0 22px; } .def { font-size: 16px; }
+    .wrap { padding: 0 16px; } .out a:first-child { display: none; } .hero { grid-template-columns: 1fr; gap: 14px; padding: 16px 0 22px; } .def { font-size: 16px; }
     .where { display: none; } .act { flex-direction: column-reverse; align-items: stretch; } .copy { justify-content: center; }
     footer { padding: 14px 16px 28px; } footer span { margin-left: 0; }
   }
@@ -78,8 +78,8 @@
 <div class="wrap">
   <nav><a class="me" href="https://kubanovak.cz">Kuba Novák</a><span class="out"><a href="https://kubanovak.cz">kubanovak.cz</a><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a></span></nav>
   <header class="hero">
-    <h1><span class="wheel" id="wheel" aria-hidden="true"></span>Kubovo repo</h1>
-    <p class="def"><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Složka se soubory, ve které má designér Kuba Novák, jak pracuje s Claudem. K volné inspiraci a používání, bez soukromých věcí a bez klientů.</p>
+    <h1>Kubovo<br>repo<span class="wheel" id="wheel" aria-hidden="true"></span></h1>
+    <p class="def"><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Složka se soubory, ve které má designér Kuba Novák, jak pracuje s Claudem. K volné inspiraci a používání, bez soukromých věcí a klientů.</p>
   </header>
 </div>
 <main class="wrap grid">
