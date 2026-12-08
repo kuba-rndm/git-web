@@ -120,11 +120,11 @@
   .elf { position: absolute; right: -16px; bottom: 100%; width: 300px; height: 150px; overflow: hidden; border: 0; pointer-events: none; }
   .elf img, .elf .glow { position: absolute; right: 0; bottom: 0; }
   .elf img { right: 40px; width: 116px; height: auto; pointer-events: auto; transform: translateY(68px); transition: transform .9s cubic-bezier(.16,1,.3,1); }
-  .elf .glow { right: 52px; bottom: 0; width: 108px; height: 108px; border-radius: 50%; background: var(--wheel); -webkit-mask: radial-gradient(circle, #000 0 30%, rgba(0,0,0,.55) 52%, transparent 70%); mask: radial-gradient(circle, #000 0 30%, rgba(0,0,0,.55) 52%, transparent 70%); filter: blur(9px) saturate(1.25); opacity: 0; transform: translateY(60px) scale(.5); transition: opacity .5s ease, transform .9s cubic-bezier(.16,1,.3,1); }
+  .elf .glow { right: 46px; bottom: -4px; width: 124px; height: 124px; border-radius: 50%; background: var(--wheel); -webkit-mask: radial-gradient(circle, #000 0 14%, rgba(0,0,0,.62) 34%, rgba(0,0,0,.22) 54%, transparent 71%); mask: radial-gradient(circle, #000 0 14%, rgba(0,0,0,.62) 34%, rgba(0,0,0,.22) 54%, transparent 71%); filter: blur(14px); opacity: 0; transform: translateY(56px) scale(.6); transition: opacity .8s ease, transform 1s cubic-bezier(.16,1,.3,1); }
   .elf .hit { position: absolute; right: 58px; bottom: 0; width: 80px; height: 36px; pointer-events: auto; }
   .elf:hover img, .elf:focus-visible img { transform: translateY(2px); }
-  .elf:hover .glow, .elf:focus-visible .glow { opacity: .85; transform: translateY(0) scale(1); animation: elfglow 2.4s ease-in-out .9s infinite; }
-  @keyframes elfglow { 0%, 100% { opacity: .85; transform: scale(1) rotate(0deg); } 50% { opacity: .6; transform: scale(1.1) rotate(90deg); } }
+  .elf:hover .glow, .elf:focus-visible .glow { opacity: .5; transform: translateY(0) scale(1); animation: elfglow 5s ease-in-out 1s infinite; }
+  @keyframes elfglow { 0%, 100% { opacity: .5; transform: scale(1) rotate(0deg); } 50% { opacity: .36; transform: scale(1.06) rotate(70deg); } }
   .elf .tip { position: absolute; right: 166px; bottom: 30px; font-size: 13px; color: var(--ink-2); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .3s .35s, transform .5s .35s cubic-bezier(.16,1,.3,1); }
   .elf:hover .tip, .elf:focus-visible .tip { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .elf img, .elf .glow, .elf .tip { transition: none; } .elf:hover .glow { animation: none; } }
