@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Systém Kuba × Claude: text pro tvého Clauda</title>
-<meta name="description" content="Očištěná kopie systému, ve kterém Kuba Novák pracuje s Claudem. Text, který vložíš svému Claudovi: zkontroluje bezpečnost, řekne, k čemu ti to bude, a spustí onboarding.">
+<meta name="description" content="Očištěná kopie systému, ve kterém Kuba Novák pracuje s Claudem. Text, který vložíš svému Claudovi: přečte si repo přes odkaz, řekne, k čemu ti to bude, a nastaví ti to.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23f6c431'/%3E%3Cstop offset='.5' stop-color='%23e5402f'/%3E%3Cstop offset='1' stop-color='%232753d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='5' cy='5' r='5' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,11 +103,12 @@
   <main>
     <div>
       <h1>Systém<br>na půjčení<span class="dot"></span></h1>
-      <p class="lead">Očištěná kopie toho, jak pracuju s Claudem. Vlož text vedle <b class="hl">svému</b> Claudovi: prověří bezpečnost a řekne, co si vzít.</p>
+      <p class="lead">Očištěná kopie toho, jak pracuju s Claudem. Vlož text vedle <b class="hl">svému</b> Claudovi: přečte si to, řekne, co si vzít, a nastaví ti to.</p>
       <p class="by">Kuba Novák, designér, spoluzakladatel Story TLRS a Semibold.</p>
       <ol>
-        <li><div><b>Naklonuj repo</b><code>git clone https://github.com/kuba-rndm/kuba-claude_shared</code>, nebo ho na claude.ai připoj k projektu. <a href="https://github.com/kuba-rndm/kuba-claude_shared">Repo na GitHubu</a></div></li>
-        <li><div><b>Otevři složku v Claude Code a vlož text</b>Nic se nespustí ani nenainstaluje bez tvého ano.</div></li>
+        <li><div><b>Zkopíruj text a vlož ho svému Claudovi</b>Chat, Cowork i Claude Code. Repo si přečte sám přes odkaz, nic neklonuješ. Ověřeno v chatu na claude.ai s přístupem na web.</div></li>
+        <li><div><b>Nedaří se přístup ke GitHubu?</b><a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">Stáhni si tady ZIP</a> (bez účtu, 11 MB) a přilož ho ke stejnému textu.</div></li>
+        <li><div><b>Claude Code</b><code>git clone https://github.com/kuba-rndm/kuba-claude_shared</code>, otevři složku a vlož stejný text. <a href="https://github.com/kuba-rndm/kuba-claude_shared">Repo na GitHubu</a></div></li>
       </ol>
       <p class="note">Bez GitHubu, jen chat na claude.ai? <a href="#chat">Startovní balíček</a>: 5 skillů v zipu a text do projektu. Zpětná vazba: <a href="/zpetna-vazba/">mini dotazník</a>.</p>
     </div>
@@ -118,20 +119,26 @@
           <button role="tab" aria-selected="true" aria-controls="kit-cs" id="tab-cs">Česky</button>
           <button role="tab" aria-selected="false" aria-controls="kit-en" id="tab-en">English</button>
         </div>
-<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">V téhle složce je kuba-claude_shared: očištěná kopie systému, ve kterém designér Kuba Novák pracuje s Claudem (skilly, pravidla, know-how, postupy, automatika). Než s ním cokoli uděláš, postupně:
+<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Pomoz mi se sdíleným systémem designéra Kuby Nováka pro práci s Claudem (skilly, pravidla, know-how, postupy, automatika).
 
-1. Zkontroluj bezpečnost. Projdi .claude/settings.json, hooky a scripts/: co se spouští samo, jestli něco posílá data ven (síť, API, telemetrie) a co zapisuje mimo tuhle složku. Shrň mi to v pár bodech. Nic nespouštěj, neinstaluj ani nelinkuj, dokud neřeknu.
-2. Řekni mi, k čemu mi to bude. Přečti README.md, USE-CASES.md a JAK-TO-FUNGUJE.md a podle toho, co o mně víš, vyber 3 věci, které by mi ušetřily nejvíc času.
-3. Navrhni, co si vzít: jen pár skillů, nebo celý systém (tři úrovně v README), a které skilly konkrétně.
-4. Až odsouhlasím bezpečnost, spusť se mnou onboarding podle ONBOARDING.md.</pre>
-<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>This folder holds kuba-claude_shared: a cleaned copy of the system designer Kuba Novák uses to work with Claude (skills, rules, know-how, workflows, automation). Most of it is in Czech; answer me in my language. Before you do anything with it, in order:
+Kde ho najdeš: začni rozcestníkem https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (přímý odkaz na každý soubor; repo je https://github.com/kuba-rndm/kuba-claude_shared). Když máš repo jako složku nebo jsem přiložil ZIP, čti z něj. Když ho přečíst nejde, řekni to a požádej mě o ZIP. Nic si nedomýšlej.
 
-1. Check it is safe. Go through .claude/settings.json, the hooks and scripts/: what runs on its own, whether anything sends data out (network, APIs, telemetry), and what it writes outside this folder. Summarise it in a few points. Do not run, install or link anything until I say so.
-2. Tell me what it is good for. Read README.md, USE-CASES.md and JAK-TO-FUNGUJE.md and, from what you know about me, pick the 3 things that would save me the most time.
-3. Suggest what to take: just a few skills or the whole system (the three levels in the README), and which skills exactly.
-4. Once I have approved the safety check, run the onboarding with me following ONBOARDING.md.</pre>
+Pak postupně:
+1. Bezpečnost: řekni mi v pár bodech, co by se samo spouštělo (hooky v .claude/settings.json, scripts/) a jestli něco posílá data ven. Nic nespouštěj, neinstaluj ani nezapisuj, dokud neřeknu.
+2. K čemu mi to bude: podle README.md, USE-CASES.md a toho, co o mně víš, vyber 3 věci, které by mi ušetřily nejvíc času.
+3. Onboarding podle ONBOARDING.md: zeptej se, kolik toho chci, a zařiď to podle toho, kde jsem: bez GitHubu mi připrav skilly k nahrání a text do instrukcí projektu; mám-li vlastní repo, navrhni konkrétní kusy do něj; mám-li GitHub bez systému, nabídni vlastní repo z kostry.
+4. Aktualizace: domluv se mnou, jak se dozvím o novinkách (git, týdenní připomínka, nebo RSS).</pre>
+<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>Help me with the shared system designer Kuba Novák uses to work with Claude (skills, rules, know-how, workflows, automation). Most of it is in Czech; answer me in my language.
+
+Where to find it: start with the index https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (a direct link to every file; the repo is https://github.com/kuba-rndm/kuba-claude_shared). If you have the repo as a folder or I attached the ZIP, read that. If you cannot read it, say so and ask me for the ZIP. Never invent its content.
+
+Then, in order:
+1. Safety: tell me in a few points what would run on its own (hooks in .claude/settings.json, scripts/) and whether anything sends data out. Do not run, install or write anything until I say so.
+2. What it is good for: from README.md, USE-CASES.md and what you know about me, pick the 3 things that would save me the most time.
+3. Onboarding following ONBOARDING.md: ask how much I want and set it up where I am: without GitHub, prepare skills for me to upload and text for my project instructions; with my own repo, propose concrete pieces for it; with GitHub but no system yet, offer my own repo from the skeleton.
+4. Updates: agree with me how I will hear about news (git, a weekly reminder, or RSS).</pre>
         <div class="bar">
-          <span class="tools"><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>Claude Code</span>
+          <span class="tools"><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>Chat, Cowork, Code</span>
           <button class="copy" type="button" id="copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Zkopírovat</span></button>
         </div>
         <span class="copied" id="copied" aria-live="polite"></span>
