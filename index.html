@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kubovo repo: text pro tvého Clauda</title>
-<meta name="description" content="Kubovo repo: složka, ve které má designér Kuba Novák, jak pracuje s Claudem. K volné inspiraci a používání. Kuba's repo: how designer Kuba Novák works with Claude, free to borrow.">
+<title>Kubovo repo: skilly, know-how a pravidla pro tvého Clauda</title>
+<meta name="description" content="Jak designér Kuba Novák pracuje s Claudem: skilly, pravidla, know-how a automatika. Jeden text vložíš svému Claudovi a ten ti vybere, co se hodí tobě.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://git.kubanovak.cz/">
+<meta property="og:title" content="Kubovo repo: skilly, know-how a pravidla pro tvého Clauda">
+<meta property="og:description" content="Jak designér Kuba Novák pracuje s Claudem. Jeden text vložíš svému Claudovi a ten ti vybere, co se hodí tobě.">
+<meta property="og:image" content="https://git.kubanovak.cz/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kubovo repo: skilly, pravidla, know-how, automatika, onboarding">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23f6c431'/%3E%3Cstop offset='.5' stop-color='%23e5402f'/%3E%3Cstop offset='1' stop-color='%232753d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='5' cy='5' r='5' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,6 +115,17 @@
     .lang button { font-size: 13px; padding: 5px 12px; }
     footer { max-width: none; padding: 16px 40px 22px; font-size: 14px; }
   }
+  /* A little elf peeks over the footer line with his magnifier; hover lifts him up, click opens the tale in a new tab. */
+  footer { position: relative; }
+  .elf { position: absolute; right: 40px; bottom: 100%; width: 240px; height: 100px; overflow: hidden; border: 0; pointer-events: none; }
+  .elf img { position: absolute; right: 0; bottom: 0; width: 56px; height: auto; pointer-events: auto; transform: translateY(54px); transition: transform .5s cubic-bezier(.3,1.35,.5,1); }
+  .elf:hover img, .elf:focus-visible img { transform: translateY(2px); }
+  .elf .tip { position: absolute; right: 64px; bottom: 34px; font-size: 13px; color: var(--ink-2); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .2s .2s, transform .3s .2s; }
+  .elf:hover .tip, .elf:focus-visible .tip { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .elf img { transition: none; } }
+  @media (max-width: 900px) { footer { margin-top: 44px; } }
+  @media (max-width: 560px) { .elf { right: 16px; } }
+  @media (min-width: 1600px) { .elf { right: 48px; } }
 </style>
 </head>
 <body>
@@ -169,6 +188,7 @@ If you cannot read the repo, say so. Do not make things up.</pre>
   <p class="fine" data-en="Claude can't reach the files? Attach the <a href=&quot;https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip&quot;>ZIP</a> (11 MB, no account). ChatGPT and others should work too, untested.">Claude se k souborům nedostal? Přilož <a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">ZIP</a> (11 MB, bez účtu). ChatGPT a jiní by měli fungovat taky, netestováno.</p>
 </main>
 <footer>
+  <a class="elf" href="https://skritek.kubanovak.cz" target="_blank" rel="noopener" aria-label="Pohádka o skřítcích (nová záložka)"><span class="tip" data-en="Read the tale →">Přečti si pohádku →</span><img src="skritek.webp" alt="" width="144" height="244"></a>
   <a href="/zpetna-vazba/" data-en="Feedback (2 minutes)">Zpětná vazba (2 minuty)</a>
   <a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a>
   <span>Kuba Novák · <a href="https://kubanovak.cz">kubanovak.cz</a></span>
@@ -176,8 +196,8 @@ If you cannot read the repo, say so. Do not make things up.</pre>
 <script>
   // Whole page in two languages: elements with data-en swap their HTML; the CS version is stored on first switch.
   const T = {
-    cs: { title: 'Kubovo repo: text pro tvého Clauda', done: 'Zkopírováno, vlož do Clauda.', repoDone: 'Odkaz na repo zkopírován.' },
-    en: { title: "Kuba's repo: a text for your Claude", done: 'Copied, paste into Claude.', repoDone: 'Repo link copied.' }
+    cs: { title: 'Kubovo repo: skilly, know-how a pravidla pro tvého Clauda', done: 'Zkopírováno, vlož do Clauda.', repoDone: 'Odkaz na repo zkopírován.' },
+    en: { title: "Kuba's repo: skills, know-how and rules for your Claude", done: 'Copied, paste into Claude.', repoDone: 'Repo link copied.' }
   };
   let lang = 'cs', active = 'kit-cs';
   const tabs = document.querySelectorAll('.seg button');
