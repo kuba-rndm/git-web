@@ -4,148 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Systém Kuba × Claude: text pro tvého Clauda</title>
-<meta name="description" content="Očištěná kopie systému, ve kterém Kuba Novák pracuje s Claudem. Text, který vložíš svému Claudovi: přečte si repo přes odkaz, řekne, k čemu ti to bude, a nastaví ti to.">
+<meta name="description" content="Očištěná kopie systému, ve kterém Kuba Novák pracuje s Claudem. Text, který vložíš svému Claudovi: přečte si soubory přes odkaz, řekne, co ti ušetří čas, a nastaví ti to.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23f6c431'/%3E%3Cstop offset='.5' stop-color='%23e5402f'/%3E%3Cstop offset='1' stop-color='%232753d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='5' cy='5' r='5' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Kuba × Claude v2 on a white desk: things lie around the main sheet, the prompt sits in a chat composer. */
-  :root { --ink:#111; --ink-2:#3d3d3d; --ink-3:#6b6b6b; --line:#e6e6e6; --hl:#ddd; --wheel:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431); --clay:#c96442; }
+  /* Kuba × Claude v3 on a white desk: steps are nodes wired into a Claude window, facts are small UI crops. One rainbow wheel only (the headline dot). */
+  :root { --ink:#111; --ink-2:#3d3d3d; --ink-3:#6b6b6b; --line:#e6e6e6; --hl:#ddd; --paper:#faf9f5; --edge:#ddd9cf; --wheel:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431); --clay:#c96442; --r:16px; --mono:ui-monospace, SFMono-Regular, Menlo, monospace; --lift:0 1px 2px rgba(0,0,0,.05), 0 10px 26px rgba(0,0,0,.07); }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 Inter, system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 Inter, system-ui, -apple-system, sans-serif; overflow-x: clip; }
   a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hl); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   a:hover { background: var(--hl); }
-  code { font: 500 .9em/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: #f4f4f4; padding: .1em .3em; }
-  .desk { position: relative; max-width: 1240px; min-height: 100vh; margin: 0 auto; padding: 0 40px 32px; display: flex; flex-direction: column; overflow: hidden; }
-  nav { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0 12px; border-bottom: 1px solid var(--ink); font-weight: 500; }
+  code { font: 500 .9em/1.4 var(--mono); background: #f1f0ea; padding: .1em .35em; border-radius: 5px; }
+  .desk { position: relative; max-width: 1240px; margin: 0 auto; padding: 0 40px 56px; }
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0 12px; border-bottom: 1px solid var(--ink); font-weight: 500; }
   nav a { text-decoration: none; } nav a:hover { background: none; }
-  nav .me { display: inline-flex; align-items: center; gap: 8px; }
-  nav .me::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--wheel); }
-  nav .out { color: var(--ink-3); } nav .out a { color: var(--ink-3); text-decoration: none; margin-left: 14px; } nav .out a:hover { color: var(--ink); }
-  main { flex: 1; display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; padding-top: 40px; }
+  nav .me { display: inline-flex; align-items: center; gap: 9px; }
+  .kn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 10.5px; font-weight: 600; letter-spacing: .02em; }
+  nav .out { color: var(--ink-3); } nav .out a { color: var(--ink-3); margin-left: 14px; } nav .out a:hover { color: var(--ink); }
+
+  main { display: grid; grid-template-columns: 470px minmax(0, 1fr); column-gap: clamp(56px, 7vw, 96px); align-items: start; padding-top: 36px; }
   main > * { min-width: 0; }
-  h1 { margin: -.06em 0 18px; font-size: clamp(54px, 7.2vw, 92px); line-height: .9; letter-spacing: -.045em; font-weight: 700; }
-  .dot { display: inline-block; width: .14em; height: .14em; border-radius: 50%; background: var(--wheel); margin-left: .04em; }
-  .lead { margin: 0 0 10px; font-size: 18px; line-height: 1.4; font-weight: 500; max-width: 33ch; }
+  h1 { margin: -.06em 0 16px; font-size: clamp(52px, 6.6vw, 84px); line-height: .9; letter-spacing: -.045em; font-weight: 700; }
+  .dot { display: inline-block; width: max(.27em, 16px); height: max(.27em, 16px); border-radius: 50%; background: var(--wheel); margin-left: .05em; transition: transform 1.2s cubic-bezier(.3,.7,.2,1); }
+  h1:hover .dot { transform: rotate(360deg); }
+  .lead { margin: 0 0 8px; font-size: 18px; line-height: 1.4; font-weight: 500; }
   b.hl { background: var(--hl); padding: 0 .12em; }
-  .by { margin: 0 0 20px; font-size: 14px; color: var(--ink-2); }
-  ol { margin: 0; padding: 0; list-style: none; counter-reset: s; border-top: 1px solid var(--ink); max-width: 470px; }
-  ol li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; padding: 9px 0 10px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
-  ol li::before { content: counter(s); font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.1; }
-  ol b { display: block; color: var(--ink); font-size: 15px; }
-  ol li.mini { font-size: 13px; padding: 7px 0 8px; } ol li.mini::before { font-size: 16px; color: var(--ink-2); } ol li.mini b { font-size: 14px; }
-  .note { margin: 14px 0 0; font-size: 13px; color: var(--ink-3); max-width: 470px; }
+  .by { margin: 0 0 18px; font-size: 14px; color: var(--ink-2); }
 
-  .composer { position: relative; z-index: 2; background: #fff; border: 1px solid #ddd9cf; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.08); padding: 14px 18px 12px; transform: rotate(-.7deg); margin-top: 78px; }
-  .tabs { display: flex; gap: 18px; font-size: 13px; }
-  .tabs button { font: 500 13px Inter, system-ui, sans-serif; color: var(--ink-3); background: none; border: 0; padding: 4px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-  .tabs button[aria-selected=true] { color: var(--ink); }
-  .tabs button[aria-selected=true]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--wheel); }
-  .composer pre { margin: 8px 0 0; white-space: pre-wrap; word-wrap: break-word; font: 400 14px/1.55 Inter, system-ui, sans-serif; color: var(--ink); max-height: 330px; overflow: auto; }
-  .composer pre[hidden] { display: none; }
-  .bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
-  .bar .tools { display: flex; align-items: center; gap: 12px; color: var(--ink-3); font-size: 13px; }
-  .bar .plus { width: 30px; height: 30px; border: 1px solid #ddd9cf; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
-  .copy { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; background: var(--clay); color: #fff; font: 600 14px Inter, system-ui, sans-serif; padding: 9px 14px; cursor: pointer; }
+  /* what is inside: three small crops */
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+  .fact { border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px 13px; font-size: 13px; line-height: 1.4; color: var(--ink-2); background: #fff; }
+  .fact.wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; }
+  .num { display: block; font-size: 40px; line-height: 1; letter-spacing: -.05em; font-weight: 700; color: var(--ink); }
+  .num small { display: block; margin-top: 3px; font-size: 13px; letter-spacing: 0; font-weight: 600; }
+  .fact.two { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+  .files { display: flex; flex-wrap: wrap; gap: 5px 6px; margin-top: 6px; }
+  .file { display: inline-flex; align-items: center; gap: 5px; font: 500 12px/1 var(--mono); color: var(--ink); background: var(--paper); border: 1px solid var(--edge); border-radius: 8px; padding: 5px 7px; }
+  .file i { font: 400 12px/1 Inter, system-ui, sans-serif; color: var(--ink-3); }
+  .ask { background: var(--paper); border-color: var(--edge); }
+  .ask b { display: block; color: var(--ink); font-size: 14px; line-height: 1.25; margin-bottom: 3px; }
+  .ask .yn { display: flex; gap: 6px; margin-top: 9px; }
+  .ask .yn span { font-size: 12px; font-weight: 600; border-radius: 8px; padding: 4px 10px; border: 1px solid var(--edge); background: #fff; color: var(--ink-3); }
+  .ask .yn span + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* steps as nodes */
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; padding: 11px 16px 12px 14px; border: 1px solid var(--ink); border-radius: var(--r); font-size: 14px; line-height: 1.45; color: var(--ink-2); background: #fff; }
+  ol.steps li::before { content: counter(s); font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+  ol.steps b { display: block; color: var(--ink); font-size: 15px; }
+  ol.steps li.mini { border-color: var(--line); font-size: 13px; padding: 9px 16px 10px 14px; } ol.steps li.mini::before { font-size: 16px; color: var(--ink-2); } ol.steps li.mini b { font-size: 14px; }
+  .copy { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; background: var(--clay); color: #fff; font: 600 14px Inter, system-ui, sans-serif; padding: 9px 14px; cursor: pointer; white-space: nowrap; }
   .copy:hover { background: #b5573a; }
-  .own { font-size: 14px; color: var(--ink-2); margin: 14px 0 0; }
-  .own-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-  .own code { font-size: 13px; background: var(--line); padding: 6px 8px; border-radius: 6px; overflow-wrap: anywhere; }
-  .mini-copy { font-size: 13px; padding: 7px 12px; }
-  .copied { position: absolute; right: 18px; bottom: -26px; font-size: 13px; color: var(--ink-3); }
+  #copy-step { display: none; margin-top: 9px; }
 
-  /* things lying on the desk (wide screens only) */
-  .thing { position: absolute; z-index: 1; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 24px rgba(0,0,0,.09); font-size: 13px; line-height: 1.4; }
-  .stats { z-index: 3; right: 330px; top: 92px; transform: rotate(-5deg); padding: 8px 12px; border: 1px solid var(--line); }
-  .stats b { font-size: 22px; letter-spacing: -.04em; margin-right: 4px; }
-  .sticky { z-index: 3; right: 50px; top: 80px; width: 180px; background: #fff3b8; padding: 12px 14px; transform: rotate(4deg); }
-  .tale { right: 330px; bottom: 26px; width: 210px; padding: 9px 9px 8px; border: 1px solid var(--line); transform: rotate(3deg); text-decoration: none; }
-  .tale:hover { background: #fff; transform: rotate(1deg); }
-  .tale svg { display: block; width: 100%; height: auto; }
-  .tale span { display: block; padding-top: 6px; font-size: 12px; }
-  .isnt { right: 70px; bottom: 40px; width: 220px; padding: 12px 14px; border: 1px solid var(--line); transform: rotate(-4deg); }
-  .pencil { position: absolute; left: 38%; bottom: 46px; width: 120px; height: 9px; border-radius: 5px; background: #f6c431; transform: rotate(-16deg); box-shadow: 0 3px 6px rgba(0,0,0,.12); }
+  /* the Claude window */
+  .composer { position: relative; background: var(--paper); border: 1px solid var(--edge); border-radius: var(--r); box-shadow: var(--lift); padding: 0 12px 12px; }
+  .winbar { display: flex; align-items: center; gap: 12px; min-height: 46px; }
+  .lights { display: flex; gap: 6px; } .lights i { width: 10px; height: 10px; border-radius: 50%; background: #dcd8cc; }
+  .tabs { display: flex; gap: 2px; background: #efede5; border-radius: 10px; padding: 3px; }
+  .tabs button { font: 500 13px Inter, system-ui, sans-serif; color: var(--ink-3); background: none; border: 0; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  .tabs button[aria-selected=true] { color: var(--ink); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  .where { margin-left: auto; font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+  .field { background: #fff; border: 1px solid var(--edge); border-radius: 12px; padding: 16px 16px 0; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .composer pre { margin: 0; white-space: pre-wrap; overflow-wrap: break-word; font: 400 14.5px/1.6 Inter, system-ui, sans-serif; color: var(--ink); }
+  .composer pre[hidden] { display: none; }
+  pre.painted { display: flex; flex-direction: column; }
+  .pl { display: block; } .pl.gap { margin-top: 12px; }
+  .pl.open { font-size: 15.5px; font-weight: 600; line-height: 1.45; }
+  .pl.step { display: grid; grid-template-columns: 26px 1fr; padding: 9px 0 10px; border-top: 1px solid var(--line); }
+  .pl.step.gap { margin-top: 14px; }
+  .pl.step .n { font-weight: 700; } .pl.step .tx b { font-weight: 600; }
+  .pl.end { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 0; color: var(--ink-2); }
+  .pl .u, .pl .f { font: 500 12.5px/1.5 var(--mono); background: #f4f3ee; border-radius: 5px; padding: 1px 4px; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px -16px 0; padding: 10px 12px 12px 16px; background: #fff; border-radius: 0 0 12px 12px; }
+  .bar .tools { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .bar .plus { width: 32px; height: 32px; flex: none; border: 1px solid var(--edge); border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-3); }
+  .chip { display: inline-flex; align-items: center; gap: 7px; min-width: 0; height: 32px; padding: 0 10px; border: 1px dashed #c9c4b6; border-radius: 10px; font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .chip:hover { background: var(--paper); border-style: solid; }
+  .chip i { font-style: normal; font-weight: 400; color: var(--ink-3); }
+  .copied { display: block; min-height: 20px; margin: 8px 4px 0; font-size: 13px; color: var(--ink-3); }
+  .copied:empty { display: none; }
+  .own { font-size: 14px; color: var(--ink-2); margin: 16px 0 0; }
+  .own-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 5px 5px 12px; border: 1px solid var(--edge); border-radius: 12px; background: #fff; }
+  .own code { flex: 1; min-width: 0; font-size: 13px; background: none; padding: 0; overflow-wrap: anywhere; }
+  .mini-copy { font-size: 13px; padding: 7px 12px; flex: none; }
+
+  /* lower row of tiles */
+  .extras { display: grid; grid-template-columns: 470px repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; align-items: stretch; }
+  .tile { position: relative; display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px 15px; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); background: #fff; text-decoration: none; }
+  .tile b { color: var(--ink); font-size: 15px; display: block; }
+  .tile .scene { display: flex; align-items: center; min-height: 44px; }
+  a.tile { border-color: var(--ink); flex-direction: row; align-items: center; gap: 18px; transition: transform .2s, box-shadow .2s; }
+  a.tile:hover { background: #fff; transform: translateY(-2px); box-shadow: var(--lift); }
+  a.tile .go { display: block; margin-top: 5px; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hl); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .seg { display: grid; gap: 3px; flex: none; background: #efede5; border-radius: 10px; padding: 3px; font-size: 12px; font-weight: 500; color: var(--ink-3); }
+  .seg span { border-radius: 8px; padding: 5px 12px; } .seg span:first-child { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  .sticky { background: #fff3b8; border-color: #f0e08a; transform: rotate(1.4deg); box-shadow: 0 6px 14px rgba(0,0,0,.07); }
+  .log { display: flex; align-items: center; width: 100%; font: 500 11.5px/1 var(--mono); color: var(--ink-2); }
+  .log i { width: 11px; height: 11px; flex: none; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff3b8; }
+  .log i.now { background: var(--ink); }
+  .log u { flex: 1; height: 1.5px; background: var(--ink); }
+  .log span { margin-left: 8px; }
+  .sticky code { background: rgba(0,0,0,.07); }
+  .gone { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; width: 100%; }
+  .gone li { display: flex; align-items: center; gap: 8px; font: 500 12.5px/1 var(--mono); color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink); }
+  .gone li::before { content: ""; width: 12px; height: 10px; flex: none; border: 1.5px solid #b9b9b9; border-radius: 3px; }
+  .rate { display: flex; gap: 7px; }
+  .rate i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ink); }
+  .rate i.on { background: var(--clay); border-color: var(--clay); }
+  .pencil { position: absolute; right: -6px; top: -15px; width: 96px; height: 9px; border-radius: 5px; background: #f6c431; transform: rotate(-14deg); box-shadow: 0 3px 6px rgba(0,0,0,.12); }
   .pencil::after { content: ""; position: absolute; right: -14px; top: 0; border-left: 14px solid #e9c9a0; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
-  .wheel { position: absolute; right: 18px; top: 46%; width: 24px; height: 24px; border-radius: 50%; background: var(--wheel); }
 
-  @media (max-width: 1100px) {
-    .thing, .pencil, .wheel { position: static; transform: none; box-shadow: none; width: auto; }
-    .desk { min-height: 0; }
-    main { grid-template-columns: 1fr; gap: 24px; padding-top: 28px; }
-    .composer { transform: none; margin-top: 0; }
-    .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; align-items: start; }
-    .extras .tale svg { width: auto; max-height: 120px; }
-    .extras .thing { border: 1px solid var(--line); padding: 12px; }
-    .extras .pencil, .extras .wheel { display: none; }
-    .copied { position: static; display: block; margin-top: 8px; }
+  #wires { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; overflow: visible; }
+  #wires path { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+  #wires circle { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+  #wires rect { fill: #fff; stroke: var(--ink); stroke-width: 1; }
+  #wires text { font: 500 10.5px var(--mono); fill: var(--ink); text-anchor: middle; }
+
+  @media (max-width: 1099px) {
+    main { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding-top: 28px; }
+    main > div:first-child { max-width: 640px; }
+    #copy-step { display: inline-flex; }
+    .extras { grid-template-columns: 1fr 1fr; margin-top: 32px; }
+    .sticky { transform: none; } .pencil { display: none; }
   }
-  @media (max-width: 560px) { .desk { padding: 0 18px 28px; } .extras { grid-template-columns: 1fr; } nav .out a:first-child { display: none; } }
-  /* starter pack for claude.ai without GitHub: a second sheet below the desk */
-  .chat { max-width: 1240px; margin: 0 auto; padding: 8px 40px 56px; }
-  .chat h2 { margin: 0 0 6px; padding-top: 22px; border-top: 1px solid var(--ink); font-size: clamp(30px, 4vw, 44px); line-height: 1; letter-spacing: -.035em; }
-  .chat .lead { max-width: 52ch; }
-  .chat-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: start; margin-top: 18px; }
-  .chat-grid > * { min-width: 0; }
-  .zips { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); max-width: 470px; }
-  .zips li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 9px 0 10px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
-  .zips b { display: block; color: var(--ink); font-size: 15px; }
-  .zips a { font-weight: 500; white-space: nowrap; }
-  .chat .composer { margin-top: 0; transform: rotate(.5deg); }
-  @media (max-width: 1100px) { .chat-grid { grid-template-columns: 1fr; gap: 24px; } .chat .composer { transform: none; } }
-  @media (max-width: 560px) { .chat { padding: 8px 18px 40px; } }
+  @media (max-width: 560px) {
+    .desk { padding: 0 16px 40px; }
+    nav .out a:first-child { display: none; }
+    .extras { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .lights { display: none; }
+    .field { padding: 14px 14px 0; } .bar { margin: 12px -14px 0; padding: 10px 10px 10px 14px; }
+    .composer { padding: 0 8px 8px; }
+    .chip i { display: none; }
+    .bar { position: sticky; bottom: 0; box-shadow: 0 -12px 12px -6px #fff; }
+    .by { margin-bottom: 14px; } .facts { margin-bottom: 16px; }
+  }
+  @media (max-width: 380px) { .fact.two { grid-template-columns: 1fr; } .where { display: none; } }
 </style>
 </head>
 <body>
 <div class="desk">
   <nav>
-    <a class="me" href="https://kubanovak.cz">Kuba Novák</a>
+    <a class="me" href="https://kubanovak.cz"><span class="kn" aria-hidden="true">KN</span>Kuba Novák</a>
     <span class="out"><a href="https://kubanovak.cz">kubanovak.cz</a><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a></span>
   </nav>
 
   <main>
     <div>
       <h1>Systém<br>na půjčení<span class="dot"></span></h1>
-      <p class="lead">Očištěná kopie toho, jak pracuju s Claudem. Vlož text vedle <b class="hl">svému</b> Claudovi: přečte si to, řekne, co si vzít, a nastaví ti to.</p>
+      <p class="lead">Očištěná kopie toho, jak pracuju s Claudem. Zkopíruj text a vlož ho <b class="hl">svému</b> Claudovi: přečte si ji, řekne, co ti ušetří nejvíc času, a nastaví ti to.</p>
       <p class="by">Kuba Novák, designér, spoluzakladatel Story TLRS a Semibold.</p>
-      <ol>
-        <li><div><b>Zkopíruj text a vlož ho svému Claudovi</b>Chat, Cowork i Claude Code. Repo si přečte sám přes odkaz, nic neklonuješ. Ověřeno v chatu na claude.ai s přístupem na web.</div></li>
-        <li><div><b>Nedaří se přístup ke GitHubu?</b><a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">Stáhni si tady ZIP</a> (bez účtu, 11 MB) a přilož ho ke stejnému textu.</div></li>
-        <li><div><b>Používáš ChatGPT nebo jiného asistenta?</b>Jedna z cest výš by měla fungovat i tam, když umí číst web nebo přiložený ZIP (zatím netestované). <a href="https://github.com/kuba-rndm/kuba-claude_shared">Repo na GitHubu</a></div></li>
-        <li class="mini"><div><b>Chceš si nejdřív přečíst, o co jde?</b>Technicky, nebo jako pohádka se skřítky: <a href="https://skritek.kubanovak.cz">skritek.kubanovak.cz</a></div></li>
+
+      <div class="facts">
+        <div class="fact wide">
+          <span class="num">17<small>skillů</small></span>
+          <div>Hotové postupy, které Claude použije sám. Třeba:
+            <span class="files"><span class="file">writing-copy <i>texty</i></span><span class="file">brand-studio <i>značka</i></span><span class="file">first-reader <i>zkušební čtenáři</i></span></span>
+          </div>
+        </div>
+        <div class="fact two"><span class="num">132<small>poznámek</small></span><div>Know-how, pravidla, postupy, automatika.</div></div>
+        <div class="fact ask"><b>Nic se nespustí bez tvého ano</b>Claude nejdřív řekne, co by běželo samo.
+          <span class="yn" aria-hidden="true"><span>Zatím ne</span><span>Ano</span></span>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li id="s1"><div><b>Zkopíruj text a vlož ho svému Claudovi</b>Chat, Cowork i Claude Code. Soubory si přečte sám přes odkaz, nic nestahuješ ani neinstaluješ. Ověřeno v chatu na claude.ai s přístupem na web.<br><button class="copy" type="button" id="copy-step"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Zkopírovat text</span></button></div></li>
+        <li id="s2"><div><b>Claude se k souborům nedostal?</b><a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">Stáhni si ZIP</a> (jeden soubor, bez účtu, 11 MB) a přilož ho ke stejnému textu.</div></li>
+        <li id="s3"><div><b>Používáš ChatGPT nebo jiného asistenta?</b>Mělo by to fungovat i tam, když umí číst web nebo přiložený ZIP (zatím netestované). Všechno je veřejně v <a href="https://github.com/kuba-rndm/kuba-claude_shared">repu na GitHubu</a> (složka se soubory, čte se bez účtu).</div></li>
+        <li class="mini" id="s4"><div><b>Chceš si nejdřív přečíst, o co jde?</b>Vysvětlení, jak celý systém funguje: <a href="https://skritek.kubanovak.cz">skritek.kubanovak.cz</a></div></li>
       </ol>
-      <p class="note">Bez GitHubu, jen chat na claude.ai? <a href="#chat">Startovní balíček</a>: 5 skillů v zipu a text do projektu. Zpětná vazba: <a href="/zpetna-vazba/">mini dotazník</a>.</p>
     </div>
 
     <div>
       <div class="composer" id="text">
-        <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" aria-controls="kit-cs" id="tab-cs">Česky</button>
-          <button role="tab" aria-selected="false" aria-controls="kit-en" id="tab-en">English</button>
+        <div class="winbar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="tabs" role="tablist">
+            <button role="tab" aria-selected="true" aria-controls="kit-cs" id="tab-cs">Česky</button>
+            <button role="tab" aria-selected="false" aria-controls="kit-en" id="tab-en">English</button>
+          </div>
+          <span class="where">Chat, Cowork, Code</span>
         </div>
-<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Pomoz mi se sdíleným systémem designéra Kuby Nováka pro práci s Claudem (skilly, pravidla, know-how, postupy, automatika).
+        <div class="field">
+<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Projdi se mnou sdílený systém Kuby Nováka pro práci s Claudem.
 
-Kde ho najdeš: začni rozcestníkem https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (přímý odkaz na každý soubor; repo je https://github.com/kuba-rndm/kuba-claude_shared). Když máš repo jako složku nebo jsem přiložil ZIP, čti z něj. Když ho přečíst nejde, řekni to a požádej mě o ZIP. Nic si nedomýšlej.
+Rozcestník: https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md
+Repo: https://github.com/kuba-rndm/kuba-claude_shared
+Máš ho jako složku nebo ZIP? Čti odtud. Nejde přečíst? Řekni to a požádej o ZIP. Nic si nedomýšlej.
 
-Pak postupně:
-1. Bezpečnost: řekni mi v pár bodech, co by se samo spouštělo (hooky v .claude/settings.json, scripts/) a jestli něco posílá data ven. Nic nespouštěj, neinstaluj ani nezapisuj, dokud neřeknu.
-2. K čemu mi to bude: podle README.md, USE-CASES.md a toho, co o mně víš, vyber 3 věci, které by mi ušetřily nejvíc času.
-3. Onboarding podle ONBOARDING.md: zeptej se, kolik toho chci, a zařiď to podle toho, kde jsem: bez GitHubu mi připrav skilly k nahrání a text do instrukcí projektu; mám-li vlastní repo, navrhni konkrétní kusy do něj; mám-li GitHub bez systému, nabídni vlastní repo z kostry.
-4. Aktualizace: domluv se mnou, jak se dozvím o novinkách (git, týdenní připomínka, nebo RSS).</pre>
-<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>Help me with the shared system designer Kuba Novák uses to work with Claude (skills, rules, know-how, workflows, automation). Most of it is in Czech; answer me in my language.
+1. Bezpečnost: co by běželo samo (hooky v .claude/settings.json, scripts/) a co posílá data ven. Nic nespouštěj, neinstaluj ani nezapisuj, dokud neřeknu.
+2. Úspora: z README.md a USE-CASES.md vyber 3 věci, které mi ušetří nejvíc času (podle toho, co o mně víš).
+3. Onboarding podle ONBOARDING.md: zeptej se, kolik toho chci. Bez GitHubu: skilly k nahrání a text do instrukcí projektu. Vlastní repo: konkrétní kusy do něj. GitHub bez systému: vlastní repo z kostry.
+4. Aktualizace: domluv, jak se dozvím o novinkách.
 
-Where to find it: start with the index https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (a direct link to every file; the repo is https://github.com/kuba-rndm/kuba-claude_shared). If you have the repo as a folder or I attached the ZIP, read that. If you cannot read it, say so and ask me for the ZIP. Never invent its content.
+Za týden mi připomeň zpětnou vazbu: https://git.kubanovak.cz/zpetna-vazba</pre>
+<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>Walk me through the shared system Kuba Novák uses to work with Claude. It is mostly in Czech; answer in my language.
 
-Then, in order:
-1. Safety: tell me in a few points what would run on its own (hooks in .claude/settings.json, scripts/) and whether anything sends data out. Do not run, install or write anything until I say so.
-2. What it is good for: from README.md, USE-CASES.md and what you know about me, pick the 3 things that would save me the most time.
-3. Onboarding following ONBOARDING.md: ask how much I want and set it up where I am: without GitHub, prepare skills for me to upload and text for my project instructions; with my own repo, propose concrete pieces for it; with GitHub but no system yet, offer my own repo from the skeleton.
-4. Updates: agree with me how I will hear about news (git, a weekly reminder, or RSS).</pre>
-        <div class="bar">
-          <span class="tools"><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>Chat, Cowork, Code</span>
-          <button class="copy" type="button" id="copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Zkopírovat</span></button>
+Index: https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md
+Repo: https://github.com/kuba-rndm/kuba-claude_shared
+Have it as a folder or a ZIP? Read from there. Cannot read it? Say so and ask for the ZIP. Do not make anything up.
+
+1. Safety: what would run on its own (hooks in .claude/settings.json, scripts/) and what sends data out. Do not run, install or write anything until I say so.
+2. Savings: from README.md and USE-CASES.md pick the 3 things that would save me the most time (given what you know about me).
+3. Onboarding per ONBOARDING.md: ask how much I want. No GitHub: skills to upload plus text for my project instructions. Own repo: concrete pieces for it. GitHub but no system: my own repo from the skeleton.
+4. Updates: agree how I hear about news.
+
+In a week, remind me to give feedback: https://git.kubanovak.cz/zpetna-vazba</pre>
+          <div class="bar">
+            <span class="tools"><span class="plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span><a class="chip" id="zip" href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip" title="Přilož, když se Claude k souborům nedostane"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7L14 5.5a3.3 3.3 0 0 1 4.7 4.7L10.2 18.7a1.7 1.7 0 0 1-2.4-2.4L15.5 8.6"/></svg>ZIP <i>11 MB</i></a></span>
+            <button class="copy" type="button" id="copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Zkopírovat</span></button>
+          </div>
         </div>
         <span class="copied" id="copied" aria-live="polite"></span>
       </div>
@@ -155,83 +228,112 @@ Then, in order:
   </main>
 
   <div class="extras">
-    <div class="thing stats"><b>17</b>skillů &nbsp; <b>132</b>poznámek</div>
-    <div class="thing sticky">Každý pátek nový export. <code>git pull</code> a máš novinky.</div>
-    <a class="thing tale" href="https://skritek.kubanovak.cz">
-      <svg viewBox="0 0 192 120" role="img" aria-label="Kyanotypie domu se skřítky"><rect width="192" height="120" fill="#1f4e8c"/><g fill="none" stroke="#e8f0fb" stroke-width="2"><path d="M50 98V58l46-30 46 30v40z"/><path d="M50 58h92M80 98V74h24v24M62 66h12v10H62zM118 66h12v10h-12z"/><circle cx="150" cy="30" r="9"/><path d="M20 98h152"/></g><circle cx="92" cy="86" r="4" fill="#e8f0fb"/></svg>
-      <span>Jak to funguje: technicky, nebo pohádka o skřítcích</span>
+    <a class="tile" id="more" href="https://skritek.kubanovak.cz">
+      <span class="seg" aria-hidden="true"><span>Technicky</span><span>Pohádka</span></span>
+      <span><b>Jak to celé funguje</b>Vysvětlení ve dvou verzích: technicky, nebo jako pohádka.<span class="go">skritek.kubanovak.cz</span></span>
     </a>
-    <div class="thing isnt"><b>Je:</b> skilly, pravidla, know-how, postupy, automatika.<br><b>Není:</b> osobní paměť, peníze, klienti.</div>
-    <span class="pencil" aria-hidden="true"></span>
-    <span class="wheel" aria-hidden="true"></span>
+    <div class="tile sticky">
+      <span class="scene"><span class="log" aria-hidden="true"><i></i><u></u><i></i><u></u><i class="now"></i><span>pá</span></span></span>
+      <span><b>Každý pátek nová verze</b>S Claudem se domluvíš, jak se o novinkách dozvíš. S gitem stačí <code>git pull</code>.</span>
+      <span class="pencil" aria-hidden="true"></span>
+    </div>
+    <div class="tile">
+      <span class="scene"><ul class="gone"><li>osobní paměť</li><li>peníze</li><li>klienti</li></ul></span>
+      <span><b>Není uvnitř</b>Nic soukromého. Jen skilly, pravidla, know-how, postupy a automatika.</span>
+    </div>
+    <div class="tile">
+      <span class="scene"><span class="rate" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span>
+      <span><b>Za týden prosím 2 minuty</b><a href="/zpetna-vazba/">Mini dotazník zpětné vazby</a>. Máš GitHub? Napiš <a href="https://github.com/kuba-rndm/kuba-claude_shared/issues/new/choose">issue</a>. Vlastní skilly pošli taky.</span>
+    </div>
   </div>
+  <svg id="wires" aria-hidden="true"></svg>
 </div>
-<section class="chat" id="chat">
-  <h2>Jen chat na claude.ai<span class="dot"></span></h2>
-  <p class="lead">Bez GitHubu a bez Claude Code. Stáhni skilly, nahraj je v Claude (Customize, Skills, plus, Upload) a do projektu vlož text instrukcí. Zipy se obnovují s každým pátečním exportem.</p>
-  <div class="chat-grid">
-    <div>
-      <ul class="zips">
-          <li><div><b>writing-copy</b>prodejní a webové texty, headline, maily, nabídky</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/writing-copy.zip">Stáhnout zip</a></li>
-          <li><div><b>brand-studio</b>značka od strategie po vizuál, claimy, naming, review</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/brand-studio.zip">Stáhnout zip</a></li>
-          <li><div><b>prompt-architect</b>hotový prompt pro novou konverzaci</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/prompt-architect.zip">Stáhnout zip</a></li>
-          <li><div><b>first-reader</b>simulovaní čtenáři: kde text přestanou číst</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/first-reader.zip">Stáhnout zip</a></li>
-          <li><div><b>thinking-out-loud</b>z chaotické zprávy krátké shrnutí před prací</div><a href="https://github.com/kuba-rndm/kuba-claude_shared/raw/main/startovni-balicek/thinking-out-loud.zip">Stáhnout zip</a></li>
-      </ul>
-      <p class="note">Máš GitHub účet? Celé repo jde k projektu na claude.ai přidat přímo z GitHubu (přidat obsah, GitHub, vybrat složky). Za týden prosím 2 minuty: <a href="/zpetna-vazba/">dotazník zpětné vazby</a>, s GitHubem <a href="https://github.com/kuba-rndm/kuba-claude_shared/issues/new/choose">issue</a>. Máš vlastní skilly? Pošli je taky.</p>
-    </div>
-    <div class="composer">
-      <div class="tabs"><button type="button" aria-selected="true">Instrukce projektu</button></div>
-<pre id="kit-proj">Jsem &lt;role, co dělám a pro koho&gt;. V Customize, Skills mám nahrané skilly ze sdíleného systému (writing-copy, brand-studio, prompt-architect, first-reader, thinking-out-loud); když úkol sedí na popis některého z nich, použij ho.
-
-- Odpovídej česky, stručně: výsledek nebo rozhodnutí první, pak detail. Odrážky a struktura místo dlouhých odstavců.
-- Než něco vyrobíš, ujasni si, k čemu to je a kdo to čte. Chybí-li věc, která mění výsledek, zeptej se jednou otázkou s možnostmi a svým doporučením; jinak udělej rozumný předpoklad a napiš ho.
-- Fakta odděl od domněnek. Neznámé číslo piš jako XY, nikdy odhad vydávaný za fakt. Nevymýšlej studie, citace ani reference.
-- Dodávej hotové, ne popis toho, co by šlo udělat. Než výstup ukážeš, zkontroluj ho sám: odpovídá na zadání, sedí čísla a odkazy, čeština bez chyb.
-- Při hledání směru dej víc jasně odlišných variant najednou, u jedné napiš „můj tip“ a proč.
-- Když tě ve stejné věci opravím podruhé, navrhni jednu větu, kterou si přidám do těchto instrukcí.
-- Když napíšu „zpětná vazba“, shrň mi v pár bodech, jak mi skilly a tyhle instrukce zatím fungovaly, a pošli mě na https://git.kubanovak.cz/zpetna-vazba (2 minuty pro autora).</pre>
-      <div class="bar">
-        <span class="tools">Project instructions</span>
-        <button class="copy" type="button" id="copy-proj"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Zkopírovat</span></button>
-      </div>
-      <span class="copied" id="copied-proj" aria-live="polite"></span>
-    </div>
-  </div>
-</section>
 <script>
+  const $ = id => document.getElementById(id);
+  // Prompts stay plain text in the HTML; this only dresses the lines. textContent stays identical, so copying is unchanged.
+  function paint(pre) {
+    const text = pre.textContent, lines = text.split('\n'), frag = document.createDocumentFragment();
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    const rich = (into, s) => s.split(/(https?:\/\/\S*[\w\/])/).forEach((part, i) => {
+      if (i % 2) return into.append(el('span', 'u', part));
+      part.split(/(\.claude\/settings\.json|scripts\/|[A-Z][A-Z-]*\.md)/).forEach((p, j) => { if (p) into.append(j % 2 ? el('span', 'f', p) : p); });
+    });
+    let gap = false, last = null;
+    lines.forEach((line, i) => {
+      if (i) frag.append('\n');
+      if (!line) { gap = true; return; }
+      const row = el('span', 'pl' + (gap ? ' gap' : '') + (i ? '' : ' open')), m = line.match(/^(\d+\.)( )([^:]+:)(.*)$/);
+      if (m) {
+        row.classList.add('step');
+        const tx = el('span', 'tx'); tx.append(el('b', '', m[3])); rich(tx, m[4]);
+        row.append(el('span', 'n', m[1]), m[2], tx);
+      } else rich(row, line);
+      gap = false; last = row; frag.append(row);
+    });
+    if (last && !last.classList.contains('step')) last.classList.add('end');
+    pre.textContent = ''; pre.append(frag); pre.classList.add('painted');
+    if (pre.textContent !== text) { pre.classList.remove('painted'); pre.textContent = text; }
+  }
+  ['kit-cs', 'kit-en'].forEach(id => paint($(id)));
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
+  }
+
   const tabs = document.querySelectorAll('#text .tabs button');
   const label = { 'kit-cs': 'Zkopírovat', 'kit-en': 'Copy' };
   let active = 'kit-cs';
   tabs.forEach(t => t.addEventListener('click', () => {
-    tabs.forEach(o => { const on = o === t; o.setAttribute('aria-selected', on); document.getElementById(o.getAttribute('aria-controls')).hidden = !on; });
+    tabs.forEach(o => { const on = o === t; o.setAttribute('aria-selected', on); $(o.getAttribute('aria-controls')).hidden = !on; });
     active = t.getAttribute('aria-controls');
     document.querySelector('#copy span').textContent = label[active];
-    document.getElementById('copied').textContent = '';
+    $('copied').textContent = '';
     const en = active === 'kit-en';
-    document.getElementById('own-txt').textContent = en ? 'The text is only a suggestion. Say what you want in your own words and add the repo link:' : 'Text je jen návrh. Klidně napiš vlastními slovy, co chceš, a přilož odkaz na repo:';
+    $('own-txt').textContent = en ? 'The text is only a suggestion. Say what you want in your own words and add the repo link:' : 'Text je jen návrh. Klidně napiš vlastními slovy, co chceš, a přilož odkaz na repo:';
     document.querySelector('#copy-repo span').textContent = en ? 'Copy link' : 'Zkopírovat odkaz';
+    draw();
   }));
-  document.getElementById('copy-repo').addEventListener('click', async () => {
-    const url = document.getElementById('repo-url').textContent, btn = document.querySelector('#copy-repo span');
-    try { await navigator.clipboard.writeText(url); } catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('repo-url')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); }
-    btn.textContent = active === 'kit-en' ? 'Copied' : 'Zkopírováno';
+  $('copy-repo').addEventListener('click', async () => {
+    await copyText($('repo-url').textContent);
+    document.querySelector('#copy-repo span').textContent = active === 'kit-en' ? 'Copied' : 'Zkopírováno';
   });
-  document.getElementById('copy').addEventListener('click', async () => {
-    const text = document.getElementById(active).textContent;
-    try { await navigator.clipboard.writeText(text); }
-    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById(active)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
-    document.getElementById('copied').textContent = active === 'kit-cs' ? 'Zkopírováno, vlož do Clauda.' : 'Copied, paste into Claude.';
-  });
-  // project instructions: copy, and refresh from the shared repo so the text stays current
-  const proj = document.getElementById('kit-proj');
-  fetch('https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/startovni-balicek/instrukce-projektu.md')
-    .then(r => r.ok ? r.text() : Promise.reject()).then(t => { const body = t.split('\n---\n')[1]; if (body && body.trim()) proj.textContent = body.trim(); }).catch(() => {});
-  document.getElementById('copy-proj').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(proj.textContent); }
-    catch { const r = document.createRange(); r.selectNodeContents(proj); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
-    document.getElementById('copied-proj').textContent = 'Zkopírováno, vlož do instrukcí projektu.';
-  });
+  const copyPrompt = async () => {
+    await copyText($(active).textContent);
+    $('copied').textContent = active === 'kit-cs' ? 'Zkopírováno, vlož do Clauda.' : 'Copied, paste into Claude.';
+  };
+  $('copy').addEventListener('click', copyPrompt);
+  $('copy-step').addEventListener('click', async () => { await copyPrompt(); document.querySelector('#copy-step span').textContent = 'Zkopírováno, vlož do Clauda'; });
+
+  // node wires from the steps into the window (wide screens only)
+  const svg = $('wires'), NS = 'http://www.w3.org/2000/svg';
+  function draw() {
+    svg.textContent = '';
+    if (innerWidth < 1100) return;
+    const d = svg.parentNode.getBoundingClientRect();
+    svg.setAttribute('width', d.width); svg.setAttribute('height', d.height);
+    const R = id => { const r = $(id).getBoundingClientRect(); return { l: r.left - d.left, r: r.right - d.left, t: r.top - d.top, b: r.bottom - d.top, cy: (r.top + r.bottom) / 2 - d.top }; };
+    const add = (tag, attrs, txt) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; svg.append(e); };
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
+    const wire = (a, b, lab, vertical) => {
+      const k = vertical ? Math.abs(b.y - a.y) / 2 : Math.abs(b.x - a.x) / 2;
+      add('path', { d: vertical ? `M${a.x} ${a.y}C${a.x} ${a.y + k} ${b.x} ${b.y - k} ${b.x} ${b.y}` : `M${a.x} ${a.y}C${a.x + k} ${a.y} ${b.x - k} ${b.y} ${b.x} ${b.y}` });
+      add('circle', { cx: a.x, cy: a.y, r: 4 }); add('circle', { cx: b.x, cy: b.y, r: 4 });
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, w = lab.length * 6.6 + 12;
+      add('rect', { x: mx - w / 2, y: my - 9, width: w, height: 18, rx: 6 }); add('text', { x: mx, y: my + 3.6 }, lab);
+    };
+    const win = R('text');
+    [['s1', active, 'text'], ['s2', 'zip', 'zip'], ['s3', 'repo-url', 'url']].forEach(([from, to, lab]) => {
+      const A = R(from), B = R(to), row = to === 'repo-url' ? R(to).l - 13 : win.l;
+      wire({ x: A.r, y: A.cy }, { x: row, y: to === active ? clamp(A.cy, B.t + 12, B.b - 12) : B.cy }, lab);
+    });
+    const A = R('s4'), B = R('more'), x = A.r - 56;
+    wire({ x, y: A.b }, { x, y: B.t }, 'web', true);
+  }
+  draw();
+  addEventListener('resize', draw); addEventListener('load', draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(svg.parentNode);
 </script>
 </body>
 </html>
