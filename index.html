@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kubovo repo: skilly, know-how a pravidla pro tvého Clauda</title>
-<meta name="description" content="Pískoviště designéra Kuby Nováka pro práci s Claudem: skilly, pravidla, know-how a automatika. Naklonuj si ho a přestav po svém; jeden text vložíš svému Claudovi a ten s tebou vybere, co se ti hodí.">
+<meta name="description" content="Pískoviště designéra Kuby Nováka pro práci s Claudem: skilly, pravidla, know-how a automatika. Postav si vlastní a půjč si, co se hodí; jeden text vložíš svému Claudovi a ten s tebou vybere, co se ti hodí.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://git.kubanovak.cz/">
 <meta property="og:title" content="Kubovo repo: skilly, know-how a pravidla pro tvého Clauda">
-<meta property="og:description" content="Pískoviště designéra Kuby Nováka pro práci s Claudem. Naklonuj si ho a přestav po svém, mně nic nerozbiješ.">
+<meta property="og:description" content="Pískoviště designéra Kuby Nováka pro práci s Claudem. Postav si vlastní, okoukej jeho stavby a půjč si lopatky a hračky.">
 <meta property="og:image" content="https://git.kubanovak.cz/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kubovo repo: skilly, pravidla, know-how, automatika, onboarding">
@@ -99,6 +99,8 @@
   footer { width: 100%; max-width: 1080px; margin: 0 auto; padding: 12px 32px 18px; border-top: 1px solid #d9d2c4; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 12px; color: var(--ink-3); }
   footer a { color: var(--ink-3); border: 0; } footer a:hover { color: var(--ink); }
   footer { justify-content: space-between; } .soc { color: #b9b2a4; } .soc a { margin: 0 2px; }
+  footer .fl { display: inline-flex; gap: 24px; } .motto { quotes: none; font-family: Literata, Georgia, serif; font-style: italic; color: var(--ink-2); }
+  @media (max-width: 560px) { footer .fl { flex-direction: column; align-items: center; gap: 8px; } .motto { text-align: center; } }
   @media (max-width: 900px) { .hero, .grid { grid-template-columns: minmax(0, 1fr); } .win { order: -1; } .links { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2px; } .lt + .lt { box-shadow: none; } .lt { padding: 12px 8px; grid-template-columns: 32px 1fr; gap: 10px; } .lt .ic { width: 32px; height: 32px; } .lt b { font-size: 14.5px; } .lt small { font-size: 13.5px; } .lt b, .lt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
   @media (max-width: 370px) { .links { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) {
@@ -183,7 +185,7 @@
   <header class="hero">
     <div><h1 id="h1"><span data-en="Kuba's">Kubovo</span> repo<span class="wheel" id="wheel" aria-hidden="true"></span></h1></div>
     <div class="def">
-      <p data-en="<b>repo</b> <span class=&quot;pr&quot;>[ˈriː.poʊ]</span> <i>noun.</i> Designer Kuba Novák's sandbox for working with Claude. Clone it into your garden and rebuild it your way; you can't steal or break anything of his."><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Pískoviště designéra Kuby Nováka pro práci s Claudem. Naklonuj si ho na zahradu a přestav po svém, jemu nic neukradneš ani nerozbiješ.</p>
+      <p data-en="<b>repo</b> <span class=&quot;pr&quot;>[ˈriː.poʊ]</span> <i>noun.</i> Designer Kuba Novák's sandbox for working with Claude. Build your own, peek at his builds and borrow shovels and toys."><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Pískoviště designéra Kuby Nováka pro práci s Claudem. Postav si vlastní, okoukej jeho stavby a půjč si lopatky a hračky.</p>
       <p class="stats" id="stats"></p>
       <p class="how" data-en="How it works: <a href=&quot;https://skritek.kubanovak.cz/technicky/&quot;>technically</a> (6 min) or <a href=&quot;https://skritek.kubanovak.cz&quot;>as a tale with elves</a> (7 min)">Jak to funguje: <a href="https://skritek.kubanovak.cz/technicky/">technicky</a> (6 min), nebo <a href="https://skritek.kubanovak.cz">jako pohádka se skřítky</a> (7 min)</p>
     </div>
@@ -198,15 +200,15 @@
       </div>
       <span class="where" data-en="For Claude in Cowork or Code">Pro Clauda v Coworku nebo Code</span>
     </div>
-<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Tohle je sdílené repo Kuby Nováka, jeho pískoviště pro práci s Claudem: https://github.com/kuba-rndm/kuba-claude_shared (začni souborem PRO-CLAUDA.md; když přiložím ZIP, čti z něj).
+<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Tohle je sdílené repo Kuby Nováka, jeho pískoviště pro práci s Claudem. Začni rozcestníkem https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (když přiložím ZIP, čti z něj).
 
 Projdi ho se mnou podle ONBOARDING.md:
 1. Bezpečnost a sdílení: co se spouští, co jde ven, co v repu je a není.
 2. K čemu mi bude: asi 5 věcí sem do chatu a k tomu dokument s podrobným přehledem, co a jak můžu převzít, s odškrtáváním.
 3. Spolu nastavme rozsah implementace a základní preference v komunikaci a tvorbě dokumentů.
 
-Nic nespouštěj bez mého ano a nic si nedomýšlej.</pre>
-<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>This is Kuba Novák's shared repo, his sandbox for working with Claude: https://github.com/kuba-rndm/kuba-claude_shared (start with PRO-CLAUDA.md or my ZIP).
+Nic nespouštěj bez mého ano, nic si nedomýšlej.</pre>
+<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>This is Kuba Novák's shared repo, his sandbox for working with Claude (mostly in Czech). Start here: https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (or my ZIP).
 
 Go through it with me following ONBOARDING.md:
 1. Security and sharing: what runs, what goes out, what is in.
@@ -241,8 +243,8 @@ Run nothing without my yes and make nothing up.</pre>
 </main>
 <footer>
   <a class="elf" href="https://skritek.kubanovak.cz" target="_blank" rel="noopener" aria-label="Pohádka o skřítcích (nová záložka)"><span class="glow"></span><span class="hit"></span><span class="tip" data-en="Read the tale →">Přečti si pohádku →</span><span class="pile"><img class="bx" src="elf-toolbox.webp" alt=""><img class="st" src="elf-stack.webp" alt=""><img class="br" src="elf-brush.webp" alt=""><img class="g" src="elf-gnome.webp" alt=""><img class="hm" src="elf-hammer.webp" alt=""><img class="bk" src="elf-book.webp" alt=""></span></a>
-  <a href="/zpetna-vazba/" data-en="Feedback (2 minutes)">Zpětná vazba (2 minuty)</a>
-  <span class="soc"><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span>
+  <span class="fl"><a href="/zpetna-vazba/" data-en="Feedback (2 minutes)">Zpětná vazba (2 minuty)</a><span class="soc"><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span></span>
+  <q class="motto">Design makes everything possible and creativity can change the world.</q>
   <a href="https://kubanovak.cz">kubanovak.cz</a>
 </footer>
 <div class="pop" id="pop" role="dialog" aria-modal="false" aria-live="polite"></div>

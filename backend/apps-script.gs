@@ -4,7 +4,7 @@
  * Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone > Authorize > copy the /exec URL to Claude.
  * The URL goes into SUBMIT_URL in zpetna-vazba/index.html. Nothing is read back: the page only writes.
  */
-var SHEET_ID = '1gk7mebgHdQmqM7Wff_7zl3vQvnABSUUNK1HY6ojoE8s'; // Kuba's Drive: "Kubovo repo: zpětná vazba"
+var SHEET_ID = 'PASTE_SHEET_ID'; // id of the feedback sheet (kept out of this public repo)
 var COLS = ['kdy', 'jmeno', 'videl', 'pochopil', 'napad', 'moc', 'poslal_dal', 'slova', 'text_od_clauda', 'json'];
 
 function doPost(e) {

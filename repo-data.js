@@ -4,7 +4,7 @@ window.REPO = {
  "repo": "https://github.com/kuba-rndm/kuba-claude_shared",
  "counts": {
   "skills": 17,
-  "knowledge": 132,
+  "knowledge": 131,
   "sections": 10,
   "routines": 4,
   "workflows": 17,
@@ -222,27 +222,6 @@ window.REPO = {
    ]
   },
   {
-   "dir": "z-praxe-apple-notes",
-   "cs": "Z praxe",
-   "en": "From practice",
-   "count": 6,
-   "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/z-praxe-apple-notes",
-   "examples": [
-    {
-     "title": "Vedení kreativního týmu",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/z-praxe-apple-notes/vedeni-kreativniho-tymu.md"
-    },
-    {
-     "title": "Strategie, komunikace a copy",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/z-praxe-apple-notes/strategie-komunikace-a-copy.md"
-    },
-    {
-     "title": "Nabídky, pitche a feedback",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/z-praxe-apple-notes/nabidky-pitche-a-feedback.md"
-    }
-   ]
-  },
-  {
    "dir": "prace",
    "cs": "Zakázky a nabídky",
    "en": "Client work and offers",
@@ -281,6 +260,27 @@ window.REPO = {
     {
      "title": "AI design: nástroje, skilly, postupy",
      "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/reference/ai-design-nastroje-a-postupy.md"
+    }
+   ]
+  },
+  {
+   "dir": "z-praxe-apple-notes",
+   "cs": "Z praxe",
+   "en": "From practice",
+   "count": 5,
+   "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/z-praxe-apple-notes",
+   "examples": [
+    {
+     "title": "Strategie, komunikace a copy",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/z-praxe-apple-notes/strategie-komunikace-a-copy.md"
+    },
+    {
+     "title": "Nabídky, pitche a feedback",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/z-praxe-apple-notes/nabidky-pitche-a-feedback.md"
+    },
+    {
+     "title": "Produkce a řemeslo",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/z-praxe-apple-notes/produkce-a-remeslo.md"
     }
    ]
   },
