@@ -52,6 +52,8 @@
     box-shadow: 0 6px 18px rgba(139,92,246,.18), 0 2px 6px rgba(229,64,47,.15); }
   .herowrap { margin-top: auto; }
   .hero > div { min-width: 0; }
+  /* Mid widths: when the definition grows taller than the one-line title, the title breaks into two lines and both start at the same top (Kuba, 9. 12.) */
+  .hero.two { align-items: start; } .hero.two h1 { white-space: normal; line-height: .9; } .hero.two .w1 { display: block; }
   @media (min-width: 901px) { .hero > div:first-child { text-align: center; } }
   .def { margin: 0 0 .55em; padding-left: 4px; font-size: 14px; line-height: 1.45; color: var(--ink-3); }
   .def b { color: var(--ink); font-weight: 600; }
@@ -142,7 +144,8 @@
   .elf:hover .bk, .elf:focus-visible .bk { translate: 4px -10px; transition-delay: .38s; --d: 3.6s; --r: -5deg; --w: .7s; }
   .elf:hover .br, .elf:focus-visible .br { translate: 6px -22px; transition-delay: .46s; --d: 3.1s; --r: 10deg; --w: .5s; }
   @keyframes bob { 50% { transform: translateY(-5px) rotate(var(--r, 0deg)); } }
-  .elf .tip { position: absolute; right: 200px; bottom: 30px; font-size: 13px; color: var(--ink-2); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity .3s .5s, transform .5s .5s cubic-bezier(.16,1,.3,1); }
+  .elf .tip { position: absolute; right: 30px; width: 176px; bottom: 3px; text-align: center; font-size: 13px; font-weight: 500; color: #2753d8; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .3s .5s, transform .5s .5s cubic-bezier(.16,1,.3,1); }
+  .elf .pile { transition: translate .9s cubic-bezier(.16,1,.3,1); } .elf:hover .pile, .elf:focus-visible .pile { translate: 0 -20px; }
   .elf:hover .tip, .elf:focus-visible .tip { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .elf .pile img, .elf .glow, .elf .tip { transition: none; } .elf:hover .pile img, .elf:hover .glow { animation: none; } }
   @media (hover: none), (max-width: 900px) { .elf { display: none; } }
@@ -183,7 +186,7 @@
   </div></nav>
 <div class="wrap herowrap">
   <header class="hero">
-    <div><h1 id="h1"><span data-en="Kuba's">Kubovo</span> repo<span class="wheel" id="wheel" aria-hidden="true"></span></h1></div>
+    <div><h1 id="h1"><span class="w1" data-en="Kuba's">Kubovo</span> repo<span class="wheel" id="wheel" aria-hidden="true"></span></h1></div>
     <div class="def">
       <p data-en="<b>repo</b> <span class=&quot;pr&quot;>[ˈriː.poʊ]</span> <i>noun.</i> Designer Kuba Novák's sandbox for working with Claude. Build your own, peek at his builds and borrow shovels and toys."><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Pískoviště designéra Kuby Nováka pro práci s Claudem. Postav si vlastní, okoukej jeho stavby a půjč si lopatky a hračky.</p>
       <p class="stats" id="stats"></p>
@@ -370,10 +373,15 @@ Run nothing without my yes and make nothing up.</pre>
 
   // Title fills exactly the width of the left column (one line).
   const h1 = document.getElementById('h1');
-  function fit() { h1.style.fontSize = '64px'; const pw = h1.parentElement.clientWidth, w = innerWidth > 900 ? pw * .925 : pw - 36, sw = h1.offsetWidth; /* desktop: about 92 percent of the left card, centred over it */ h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px';
+  function fit() { const hero = h1.closest('.hero'), d0 = document.querySelector('.def'); hero.classList.remove('two'); h1.style.fontSize = '64px'; const pw = h1.parentElement.clientWidth, w = innerWidth > 900 ? pw * .925 : pw - 36, sw = h1.offsetWidth; /* desktop: about 92 percent of the left card, centred over it */ h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px';
+    const inset1 = (h1.parentElement.clientWidth - h1.offsetWidth) / 2; /* the one-line inset also sets the definition's indent in two-line mode */
+    d0.style.paddingLeft = inset1 + 'px';
+    let two = false;
+    if (innerWidth > 900 && innerWidth < 1366 && d0.offsetHeight > h1.offsetHeight * 1.4) { /* two lines, as tall as the definition at most */
+      two = true; hero.classList.add('two'); h1.style.fontSize = '64px'; const s2 = Math.min(120, 64 * w / h1.offsetWidth, 64 * d0.offsetHeight / h1.offsetHeight); h1.style.fontSize = s2 + 'px'; }
     /* the definition above the right card starts as far in from its card as the title does from the left card */
     /* phone: title and definition sit 18px in from the card edge, like the desktop inset against the corner radius */
-    const inset = innerWidth > 900 ? (h1.parentElement.clientWidth - h1.offsetWidth) / 2 : 18, d = document.querySelector('.def');
+    const inset = innerWidth > 900 ? (two ? inset1 : (h1.parentElement.clientWidth - h1.offsetWidth) / 2) : 18, d = document.querySelector('.def');
     h1.style.marginLeft = innerWidth > 900 ? '' : inset + 'px'; d.style.paddingLeft = inset + 'px'; d.style.paddingRight = innerWidth > 900 ? '' : inset + 'px'; }
   fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', fit));
