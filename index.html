@@ -156,7 +156,7 @@
 
   /* Liquid glass box: slides out from the cursor point; a soft specular light follows the pointer inside it.
      Phones and touch: the same box rises as a sheet from the bottom. */
-  .pop { position: fixed; z-index: 50; width: min(560px, calc(100vw - 32px)); max-height: min(72vh, 620px); overflow: auto; overscroll-behavior: contain;
+  .pop { position: fixed; z-index: 50; width: min(600px, calc(100vw - 32px)); max-height: min(72vh, 620px); overflow: auto; overscroll-behavior: contain;
     padding: 18px 20px 16px; border-radius: 24px; color: var(--ink);
     background: linear-gradient(140deg, rgba(255,255,255,.66), rgba(255,255,255,.36) 55%, rgba(255,250,240,.5));
     -webkit-backdrop-filter: blur(26px) saturate(1.9); backdrop-filter: blur(26px) saturate(1.9);
@@ -179,6 +179,7 @@
   .pop ul.one { grid-template-columns: 1fr; }
   .pop li a, .pop li > span { display: block; border: 0; padding: 6px 8px; margin: 0 -8px; border-radius: 10px; font-size: 13px; line-height: 1.35; color: var(--ink-3); transition: background .15s; }
   .pop li a:hover { background: rgba(255,255,255,.6); }
+  .pop li a .d { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .pop li b { display: block; color: var(--ink); font-weight: 600; font-size: 13.5px; }
   .pop li .ex { display: block; margin-top: 2px; }
   .pop li .ex a { display: inline; padding: 0; margin: 0; border-bottom: 1px solid #d3ccbe; color: var(--ink-2); border-radius: 0; }
@@ -188,10 +189,11 @@
   .pop .foot a { color: var(--ink-2); }
   .pop .x { display: none; }
   .veil { position: fixed; inset: 0; z-index: 49; background: rgba(40,30,15,.18); opacity: 0; pointer-events: none; transition: opacity .25s; }
-  @media (hover: none), (max-width: 700px) {
+  @media (hover: none), (max-width: 900px) {
     .pop { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 78vh; transform: translateY(40px); transform-origin: 50% 100%; }
     .pop.show { transform: none; }
     .pop ul { grid-template-columns: 1fr; }
+    .pop h3 { padding-right: 40px; }
     .pop .x { display: block; position: sticky; top: -6px; float: right; margin: -6px -6px 0 0; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.7); font: 400 20px/1 Inter, system-ui, sans-serif; color: var(--ink-2); cursor: pointer; z-index: 1; }
     .veil.show { opacity: 1; pointer-events: auto; }
   }
@@ -207,7 +209,7 @@
   <header class="hero">
     <div><h1 id="h1"><span data-en="Kuba's">Kubovo</span> repo<span class="wheel" id="wheel" aria-hidden="true"></span></h1></div>
     <div class="def">
-      <p data-en="<b>repo</b> <span class=&quot;pr&quot;>[ˈriː.poʊ]</span> <i>noun.</i> My sandbox: what designer Kuba Novák has built for working with Claude, and the tools he uses. Clone it into your garden and rebuild it your way. You can't steal or break anything of mine."><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Moje pískoviště: co jsem jako designér postavil pro práci s Claudem a jaké nářadí u toho používám. Naklonuj si ho na zahradu a přestav po svém. Mně nic neukradneš ani nerozbiješ.</p>
+      <p data-en="<b>repo</b> <span class=&quot;pr&quot;>[ˈriː.poʊ]</span> <i>noun.</i> Designer Kuba Novák's sandbox for working with Claude. Clone it into your garden and rebuild it your way; you can't steal or break anything of his."><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Pískoviště designéra Kuby Nováka pro práci s Claudem. Naklonuj si ho na zahradu a přestav po svém, jemu nic neukradneš ani nerozbiješ.</p>
       <p class="stats" id="stats"></p>
       <p class="how" data-en="How it works: <a href=&quot;https://skritek.kubanovak.cz/technicky/&quot;>technically</a> (6 min) or <a href=&quot;https://skritek.kubanovak.cz&quot;>as a tale with elves</a> (7 min)">Jak to funguje: <a href="https://skritek.kubanovak.cz/technicky/">technicky</a> (6 min), nebo <a href="https://skritek.kubanovak.cz">jako pohádka se skřítky</a> (7 min)</p>
     </div>
@@ -230,12 +232,12 @@ Projdi ho se mnou podle ONBOARDING.md:
 3. Spolu nastavme rozsah implementace a základní preference v komunikaci a tvorbě dokumentů.
 
 Nic nespouštěj bez mého ano a nic si nedomýšlej.</pre>
-<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>This is Kuba Novák's shared repo, his sandbox for working with Claude: https://github.com/kuba-rndm/kuba-claude_shared (start with PRO-CLAUDA.md; if I attach a ZIP, read that instead).
+<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>This is Kuba Novák's shared repo, his sandbox for working with Claude: https://github.com/kuba-rndm/kuba-claude_shared (start with PRO-CLAUDA.md or my ZIP).
 
 Go through it with me following ONBOARDING.md:
-1. Security and sharing: what runs, what goes out, what is in the repo and what is not.
-2. What it will be good for: about 5 things here in chat, plus a document with a detailed overview of what I can take over and how, with checkboxes.
-3. Let's set together the scope of implementation and my basic preferences for communication and documents.
+1. Security and sharing: what runs, what goes out, what is in.
+2. What it is good for: about 5 things here, plus a document of what I can take over and how, with checkboxes.
+3. Together, set the scope of implementation and my basic preferences for communication and documents.
 
 Run nothing without my yes and make nothing up.</pre>
     <div class="act">
@@ -247,10 +249,10 @@ Run nothing without my yes and make nothing up.</pre>
 
   <section class="card" aria-label="Co v repu je">
     <ul class="in">
-      <li data-pop="skills" tabindex="0"><span class="ic c1"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span><b><span data-en="Skills">Skilly</span> <em data-n="skills"></em></b><span data-en="Recipes for one job: brand, copy, AI images, document checks.">Návody na jednu práci: značka, texty, AI obrázky, kontrola dokumentů.</span></span></li>
-      <li data-pop="rules" tabindex="0"><span class="ic c2"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 11h5M10 15h5M10 19h3"/></svg></span><span><b><span data-en="Rules">Pravidla</span> <em data-n="standards"></em></b><span data-en="How Claude works, when it asks and what it checks on its own.">Jak Claude pracuje, kdy se ptá a co si ohlídá sám.</span></span></li>
-      <li data-pop="knowledge" tabindex="0"><span class="ic c3"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg></span><span><b>Know-how <em data-n="knowledge"></em></b><span data-en="Notes with source and certainty, in sections by topic.">Poznámky se zdrojem a jistotou, v sekcích podle témat.</span></span></li>
-      <li data-pop="auto" tabindex="0"><span class="ic c4"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span><b><span data-en="Automation">Automatika</span> <em data-n="routines"></em></b><span data-en="Routines that keep the system alive. Nothing runs without your yes.">Rutiny, které systém drží při životě. Nic se nespustí bez tvého ano.</span></span></li>
+      <li data-pop="skills" tabindex="0"><span class="ic c1"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span><b><span data-en="Skills">Skilly</span> <em data-n="skills"></em></b><span data-en="One-job recipes: brand, copy, AI images.">Návody na jednu práci: značka, texty, AI obrázky, kontrola dokumentů.</span></span></li>
+      <li data-pop="rules" tabindex="0"><span class="ic c2"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 11h5M10 15h5M10 19h3"/></svg></span><span><b><span data-en="Rules">Pravidla</span> <em data-n="standards"></em></b><span data-en="How Claude works and what it checks itself.">Jak Claude pracuje, kdy se ptá a co si ohlídá sám.</span></span></li>
+      <li data-pop="knowledge" tabindex="0"><span class="ic c3"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg></span><span><b>Know-how <em data-n="knowledge"></em></b><span id="kn-desc">Poznámky se zdrojem a jistotou.</span></span></li>
+      <li data-pop="auto" tabindex="0"><span class="ic c4"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span><b><span data-en="Automation">Automatika</span> <em data-n="routines"></em></b><span data-en="Routines that keep it alive, only on your yes.">Rutiny, které systém drží při životě. Nic se nespustí bez tvého ano.</span></span></li>
       <li data-pop="onboarding" tabindex="0"><span class="ic c5"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><span><b>Onboarding</b><span data-en="About 10 minutes in which you and your Claude pick what suits you (and how to implement it).">Asi 10 minut, ve kterých si ty a tvůj Claude vyberete, co se vám hodí (a jak to implementovat).</span></span></li>
     </ul>
   </section>
@@ -309,7 +311,7 @@ Run nothing without my yes and make nothing up.</pre>
   const R = window.REPO;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const L = {
-    cs: { skills: 'skillů', notes: 'poznámek know-how', routines: 'rutiny', topics: 'hlavně', on: 'na GitHubu ↗', sections: 'sekcí',
+    cs: { skills: 'skillů', notes: 'poznámek know-how', routines: 'rutiny', knDesc: t => 'Se zdrojem a jistotou: ' + t.join(', ') + ' a další.', topics: 'hlavně', on: 'na GitHubu ↗', sections: 'sekcí',
       skillsT: n => n + ' skillů', skillsS: 'Claude si skill otevře sám, když úkol sedí na jeho popis. Klikni a otevře se složka na GitHubu.',
       rulesT: 'Základní pravidla', rulesS: 'Claude je čte v každém rozhovoru. Celé znění v CLAUDE.md a ve standardech.', std: 'Standardy',
       knT: n => n + ' poznámek know-how', knS: n => 'V ' + n + ' sekcích. U každé poznámky je zdroj a jistota. Příklady jsou největší poznámky sekce.',
@@ -318,7 +320,7 @@ Run nothing without my yes and make nothing up.</pre>
       onT: 'Onboarding, asi 10 minut', onS: 'Vede ho tvůj Claude podle ONBOARDING.md, nic se neposílá ven.',
       steps: [['Bezpečnost a sdílení', 'co se spouští, co jde ven, co v repu je a není'], ['K čemu ti bude', '3 až 5 věcí do chatu a dokument s přehledem, co a jak převzít, s odškrtáváním'], ['Rozsah a preference', 'kolik toho převzít a jak s tebou mluvit a dělat dokumenty'], ['Bez GitHubu', 'v Coworku ti skilly složí do zipů a logy převede do pár dokumentů, které vidí všechny projekty']],
       upd: 'Aktualizováno', close: 'Zavřít' },
-    en: { skills: 'skills', notes: 'know-how notes', routines: 'routines', topics: 'mainly', on: 'on GitHub ↗', sections: 'sections',
+    en: { skills: 'skills', notes: 'know-how notes', routines: 'routines', knDesc: t => 'Sourced: ' + t.join(', ') + '.', topics: 'mainly', on: 'on GitHub ↗', sections: 'sections',
       skillsT: n => n + ' skills', skillsS: 'Claude opens a skill on its own when the task fits its description. Click to open the folder on GitHub.',
       rulesT: 'Basic rules', rulesS: 'Claude reads them in every conversation. Full text in CLAUDE.md and the standards.', std: 'Standards',
       knT: n => n + ' know-how notes', knS: n => 'In ' + n + ' sections, each note with source and certainty. Examples are the biggest notes per section (in Czech).',
@@ -328,19 +330,22 @@ Run nothing without my yes and make nothing up.</pre>
       steps: [['Security and sharing', 'what runs, what goes out, what is in the repo and what is not'], ['What it is good for', '3 to 5 things in chat and a document with what to take over and how, with checkboxes'], ['Scope and preferences', 'how much to take over, how to talk to you and make documents'], ['Without GitHub', 'in Cowork your Claude zips the skills and turns logs into a few documents all projects can see']],
       upd: 'Updated', close: 'Close' }
   };
+  const DAYS = { 'denně': 'daily', 'po': 'Mon', 'pondělí': 'Mon', 'út': 'Tue', 'úterý': 'Tue', 'st': 'Wed', 'středa': 'Wed', 'čt': 'Thu', 'čtvrtek': 'Thu', 'pá': 'Fri', 'pátek': 'Fri', 'so': 'Sat', 'sobota': 'Sat', 'ne': 'Sun', 'neděle': 'Sun' };
+  const day = k => k.replace(/^\S+/, w => DAYS[w] || w);
   const MAIN = ['remeslo', 'branding', 'claude-workflow', 'prace'];
   function fillCounts() {
     if (!R) return;
     const l = L[lang], c = R.counts;
     document.querySelectorAll('[data-n]').forEach(e => e.textContent = c[e.dataset.n]);
-    const topics = R.knowledge.filter(k => MAIN.includes(k.dir)).slice(0, 3).map(k => (lang === 'en' ? k.en : k.cs).toLowerCase());
-    document.getElementById('stats').innerHTML = `<b>${c.skills}</b> ${l.skills}, <b>${c.knowledge}</b> ${l.notes}, <b>${c.routines}</b> ${l.routines}; ${l.topics} ${topics.join(', ')}`;
+    const topics = R.knowledge.filter(k => MAIN.includes(k.dir)).slice(0, 3).map(k => { const n = lang === 'en' ? k.en : k.cs; return n.charAt(0).toLowerCase() + n.slice(1); });
+    document.getElementById('stats').innerHTML = `<b>${c.skills}</b> ${l.skills}, <b>${c.knowledge}</b> ${l.notes}, <b>${c.routines}</b> ${l.routines}`;
+    document.getElementById('kn-desc').textContent = l.knDesc(topics);
   }
   function body(kind) {
     const l = L[lang], c = R.counts, t = o => lang === 'en' ? (o.en || o.cs) : o.cs;
     const gh = u => `<a href="${u}" target="_blank" rel="noopener">${l.on}</a>`;
     if (kind === 'skills') return `<h3>${l.skillsT(c.skills)} ${gh(R.urls.skills)}</h3><p class="sub">${l.skillsS}</p><ul>` +
-      R.skills.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${esc(t(s))}</a></li>`).join('') + '</ul>';
+      R.skills.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener" title="${esc(t(s))}"><b>${esc(s.name)}</b><span class="d">${esc(t(s))}</span></a></li>`).join('') + '</ul>';
     if (kind === 'rules') return `<h3>${l.rulesT} ${gh(R.urls.claude)}</h3><p class="sub">${l.rulesS}</p><ul class="one">` +
       R.rules.map(r => `<li><span>${esc(t(r))}</span></li>`).join('') + `</ul><p class="foot">${l.std}: ` +
       R.standards.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.title.replace(/^Standard: /, ''))}</a>`).join(', ') + '</p>';
@@ -348,14 +353,14 @@ Run nothing without my yes and make nothing up.</pre>
       R.knowledge.map(k => `<li><span><b>${esc(t(k))} <span class="num">${k.count}</span></b><span class="ex">` +
         k.examples.map(e => `<a href="${e.url}" target="_blank" rel="noopener">${esc(e.title)}</a>`).join(', ') + '</span></span></li>').join('') + '</ul>';
     if (kind === 'auto') return `<h3>${l.autoT(c.routines)} ${gh(R.urls.routines)}</h3><p class="sub">${l.autoS}</p><ul class="one">` +
-      R.routines.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener"><b>${esc(t(r))}</b>${esc(r.kdy)}</a></li>`).join('') +
+      R.routines.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener"><b>${esc(t(r))}</b>${esc(lang === 'en' ? day(r.kdy) : r.kdy)}</a></li>`).join('') +
       `</ul><p class="foot">${l.hooks(c.hooks)} <a href="${R.urls.settings}" target="_blank" rel="noopener">${l.settings}</a></p>`;
     if (kind === 'onboarding') return `<h3>${l.onT} ${gh(R.urls.onboarding)}</h3><p class="sub">${l.onS}</p><ul class="one">` +
       l.steps.map(([a, b]) => `<li><span><b>${a}</b>${b}</span></li>`).join('') + `</ul><p class="foot">${l.upd} ${R.updated.split('-').reverse().map(Number).join('. ')}</p>`;
     return '';
   }
   const pop = document.getElementById('pop'), veil = document.getElementById('veil');
-  const sheet = () => matchMedia('(hover: none), (max-width: 700px)').matches;
+  const sheet = () => matchMedia('(hover: none), (max-width: 900px)').matches;
   let openLi = null, hideT = null;
   function openPop(li, x, y) {
     if (!R) return;
@@ -369,7 +374,8 @@ Run nothing without my yes and make nothing up.</pre>
     if (!sheet()) {
       // Place the box beside the cursor, keep it on screen, and let it grow out of the cursor point.
       const w = pop.offsetWidth, h = pop.offsetHeight, m = 16;
-      let left = x + 18, top = y - 28;
+      const cardR = li.closest('.card').getBoundingClientRect();
+      let left = Math.max(x + 18, cardR.right + 14), top = y - 28; // beside the list, so the list stays readable
       if (left + w > innerWidth - m) left = Math.max(m, x - w - 18);
       top = Math.max(m, Math.min(top, innerHeight - h - m));
       pop.style.left = left + 'px'; pop.style.top = top + 'px';
