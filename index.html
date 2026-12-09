@@ -154,49 +154,23 @@
   .in li[data-pop] b::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; vertical-align: 2px; border-right: 1.5px solid #b9b2a4; border-top: 1.5px solid #b9b2a4; transform: rotate(45deg); transition: transform .2s, border-color .2s; }
   .in li[data-pop]:hover b::after, .in li[data-pop].on b::after { border-color: var(--ink); transform: translateX(2px) rotate(45deg); }
 
-  /* Liquid glass box: slides out from the cursor point; a soft specular light follows the pointer inside it.
-     Phones and touch: the same box rises as a sheet from the bottom. */
-  .pop { position: fixed; z-index: 50; width: min(600px, calc(100vw - 32px)); max-height: min(72vh, 620px); overflow: auto; overscroll-behavior: contain;
-    padding: 18px 20px 16px; border-radius: 24px; color: var(--ink);
-    background: linear-gradient(140deg, rgba(255,255,255,.66), rgba(255,255,255,.36) 55%, rgba(255,250,240,.5));
-    -webkit-backdrop-filter: blur(26px) saturate(1.9); backdrop-filter: blur(26px) saturate(1.9);
-    border: 1px solid rgba(255,255,255,.8);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 .5px rgba(255,255,255,.5), inset 0 -10px 24px rgba(255,255,255,.18),
-      0 30px 70px rgba(70,50,20,.2), 0 6px 18px rgba(70,50,20,.1);
-    opacity: 0; transform: translate(var(--tx, 0), var(--ty, 0)) scale(.86); transform-origin: var(--ox, 0) var(--oy, 0); pointer-events: none;
-    transition: opacity .22s ease, transform .42s cubic-bezier(.16,1,.3,1); }
+  /* Small white terminal box (Kuba, 9. 12.: "malý ala terminál (bílý)", about half the block wide, max 10 points).
+     Slides out from the cursor on hover; on touch a tap opens it and a tap anywhere else closes it. No dimming. */
+  .pop { position: fixed; z-index: 50; width: 252px; padding: 10px 14px 11px; border-radius: 12px; background: #fff; color: var(--ink);
+    border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(60,40,10,.12), 0 2px 6px rgba(60,40,10,.06);
+    font: 400 12px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    opacity: 0; transform: translate(var(--tx, 0), 0) scale(.9); transform-origin: var(--ox, 0) var(--oy, 0); pointer-events: none;
+    transition: opacity .18s ease, transform .32s cubic-bezier(.16,1,.3,1); }
   .pop.show { opacity: 1; transform: none; pointer-events: auto; }
-  .pop::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: radial-gradient(260px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.55), rgba(255,255,255,0) 70%); mix-blend-mode: soft-light; }
-  .pop::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
-    background: linear-gradient(120deg, rgba(255,255,255,.9), rgba(255,200,150,.25) 30%, rgba(140,160,255,.25) 70%, rgba(255,255,255,.8));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .pop { background: rgba(251,250,247,.97); } }
-  .pop h3 { margin: 0 0 2px; font-size: 17px; letter-spacing: -.01em; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .pop h3 a { font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
-  .pop .sub { margin: 0 0 12px; font-size: 13px; color: var(--ink-3); }
-  .pop ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
-  .pop ul.one { grid-template-columns: 1fr; }
-  .pop li a, .pop li > span { display: block; border: 0; padding: 6px 8px; margin: 0 -8px; border-radius: 10px; font-size: 13px; line-height: 1.35; color: var(--ink-3); transition: background .15s; }
-  .pop li a:hover { background: rgba(255,255,255,.6); }
-  .pop li a .d { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .pop li b { display: block; color: var(--ink); font-weight: 600; font-size: 13.5px; }
-  .pop li .ex { display: block; margin-top: 2px; }
-  .pop li .ex a { display: inline; padding: 0; margin: 0; border-bottom: 1px solid #d3ccbe; color: var(--ink-2); border-radius: 0; }
-  .pop li .ex a:hover { background: none; border-color: var(--ink); }
-  .pop .num { font-variant-numeric: tabular-nums; color: var(--ink-3); font-weight: 500; }
-  .pop .foot { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(120,100,70,.15); font-size: 12.5px; color: var(--ink-3); }
-  .pop .foot a { color: var(--ink-2); }
-  .pop .x { display: none; }
-  .veil { position: fixed; inset: 0; z-index: 49; background: rgba(40,30,15,.18); opacity: 0; pointer-events: none; transition: opacity .25s; }
-  @media (hover: none), (max-width: 900px) {
-    .pop { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 78vh; transform: translateY(40px); transform-origin: 50% 100%; }
-    .pop.show { transform: none; }
-    .pop ul { grid-template-columns: 1fr; }
-    .pop h3 { padding-right: 40px; }
-    .pop .x { display: block; position: sticky; top: -6px; float: right; margin: -6px -6px 0 0; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.7); font: 400 20px/1 Inter, system-ui, sans-serif; color: var(--ink-2); cursor: pointer; z-index: 1; }
-    .veil.show { opacity: 1; pointer-events: auto; }
-  }
+  .pop .hd { display: flex; justify-content: space-between; gap: 8px; color: var(--ink-3); margin-bottom: 3px; }
+  .pop .hd b { color: var(--ink); font-weight: 600; }
+  .pop .sub { margin: 0 0 6px; color: var(--ink-2); font-family: Inter, -apple-system, system-ui, sans-serif; font-size: 12.5px; line-height: 1.4; }
+  .pop ul { list-style: none; margin: 0; padding: 0; }
+  .pop li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pop li::before { content: "› "; color: var(--clay); }
+  .pop li a { color: var(--ink); border: 0; } .pop li a:hover { color: var(--clay); }
+  .pop li .n { color: var(--ink-3); }
+  .pop .more { display: block; margin-top: 5px; color: var(--ink-3); border: 0; } .pop .more:hover { color: var(--ink); }
   @media (prefers-reduced-motion: reduce) { .pop { transition: opacity .15s; transform: none !important; } }
 </style>
 </head>
@@ -271,7 +245,6 @@ Run nothing without my yes and make nothing up.</pre>
   <span class="soc"><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span>
   <a href="https://kubanovak.cz">kubanovak.cz</a>
 </footer>
-<div class="veil" id="veil"></div>
 <div class="pop" id="pop" role="dialog" aria-modal="false" aria-live="polite"></div>
 <script src="repo-data.js"></script>
 <script>
@@ -311,25 +284,18 @@ Run nothing without my yes and make nothing up.</pre>
   const R = window.REPO;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const L = {
-    cs: { skills: 'skillů', notes: 'poznámek know-how', routines: 'rutiny', knDesc: t => 'Se zdrojem a jistotou: ' + t.join(', ') + ' a další.', topics: 'hlavně', on: 'na GitHubu ↗', sections: 'sekcí',
-      skillsT: n => n + ' skillů', skillsS: 'Claude si skill otevře sám, když úkol sedí na jeho popis. Klikni a otevře se složka na GitHubu.',
-      rulesT: 'Základní pravidla', rulesS: 'Claude je čte v každém rozhovoru. Celé znění v CLAUDE.md a ve standardech.', std: 'Standardy',
-      knT: n => n + ' poznámek know-how', knS: n => 'V ' + n + ' sekcích. U každé poznámky je zdroj a jistota. Příklady jsou největší poznámky sekce.',
-      autoT: n => n + ' rutiny', autoS: 'Plánované úlohy v originálu. V tvé kopii se nic nespustí samo, zapneš si jen to, co chceš.',
-      hooks: n => n + ' hooky při startu session v Claude Code jen čtou a píšou uvnitř složky, nic neposílají ven.', settings: 'nastavení',
-      onT: 'Onboarding, asi 10 minut', onS: 'Vede ho tvůj Claude podle ONBOARDING.md, nic se neposílá ven.',
-      steps: [['Bezpečnost a sdílení', 'co se spouští, co jde ven, co v repu je a není'], ['K čemu ti bude', '3 až 5 věcí do chatu a dokument s přehledem, co a jak převzít, s odškrtáváním'], ['Rozsah a preference', 'kolik toho převzít a jak s tebou mluvit a dělat dokumenty'], ['Bez GitHubu', 'v Coworku ti skilly složí do zipů a logy převede do pár dokumentů, které vidí všechny projekty']],
-      upd: 'Aktualizováno', close: 'Zavřít' },
-    en: { skills: 'skills', notes: 'know-how notes', routines: 'routines', knDesc: t => 'Sourced: ' + t.join(', ') + '.', topics: 'mainly', on: 'on GitHub ↗', sections: 'sections',
-      skillsT: n => n + ' skills', skillsS: 'Claude opens a skill on its own when the task fits its description. Click to open the folder on GitHub.',
-      rulesT: 'Basic rules', rulesS: 'Claude reads them in every conversation. Full text in CLAUDE.md and the standards.', std: 'Standards',
-      knT: n => n + ' know-how notes', knS: n => 'In ' + n + ' sections, each note with source and certainty. Examples are the biggest notes per section (in Czech).',
-      autoT: n => n + ' routines', autoS: 'Scheduled tasks in the original. Nothing runs on its own in your copy; you switch on only what you want.',
-      hooks: n => n + ' hooks at session start in Claude Code only read and write inside the folder, nothing goes out.', settings: 'settings',
-      onT: 'Onboarding, about 10 minutes', onS: 'Your Claude runs it from ONBOARDING.md, nothing is sent anywhere.',
-      steps: [['Security and sharing', 'what runs, what goes out, what is in the repo and what is not'], ['What it is good for', '3 to 5 things in chat and a document with what to take over and how, with checkboxes'], ['Scope and preferences', 'how much to take over, how to talk to you and make documents'], ['Without GitHub', 'in Cowork your Claude zips the skills and turns logs into a few documents all projects can see']],
-      upd: 'Updated', close: 'Close' }
+    cs: { skills: 'skillů', notes: 'poznámek know-how', routines: 'rutiny', knDesc: t => 'Se zdrojem a jistotou: ' + t.join(', ') + ' a další.',
+      more: n => '+ ' + n + ' dalších ↗', open: 'otevřít na GitHubu ↗',
+      sk: 'Návody na jednu práci. Claude si je otevře sám, když úkol sedí.', ru: 'Standardy, které Claude drží v každém rozhovoru.',
+      kn: 'Sekce knihovny, u každé poznámky zdroj a jistota.', au: 'Plánované úlohy originálu. V tvé kopii se nic nespustí samo.',
+      on: 'Vede ho tvůj Claude podle ONBOARDING.md, asi 10 minut.', steps: ['bezpečnost a sdílení', 'asi 5 věcí, k čemu ti bude', 'roadmapa s odškrtáváním', 'rozsah a preference spolu', 'bez GitHubu: Cowork a Docs'] },
+    en: { skills: 'skills', notes: 'know-how notes', routines: 'routines', knDesc: t => 'Sourced: ' + t.join(', ') + '.',
+      more: n => '+ ' + n + ' more ↗', open: 'open on GitHub ↗',
+      sk: 'One-job recipes. Claude opens one on its own when the task fits.', ru: 'Standards Claude keeps in every conversation.',
+      kn: 'Library sections, each note with source and certainty.', au: 'Scheduled tasks of the original. Nothing runs on its own in your copy.',
+      on: 'Your Claude runs it from ONBOARDING.md, about 10 minutes.', steps: ['security and sharing', 'about 5 things it is good for', 'roadmap with checkboxes', 'scope and preferences together', 'no GitHub: Cowork and Docs'] }
   };
+  const TOP = ['brand-studio', 'writing-copy', 'designing-visuals', 'running-projects', 'kontrola-dokumentu', 'first-reader', 'prompt-architect', 'nano-banana-prompting', 'making-skills', 'thinking-out-loud'];
   const DAYS = { 'denně': 'daily', 'po': 'Mon', 'pondělí': 'Mon', 'út': 'Tue', 'úterý': 'Tue', 'st': 'Wed', 'středa': 'Wed', 'čt': 'Thu', 'čtvrtek': 'Thu', 'pá': 'Fri', 'pátek': 'Fri', 'so': 'Sat', 'sobota': 'Sat', 'ne': 'Sun', 'neděle': 'Sun' };
   const day = k => k.replace(/^\S+/, w => DAYS[w] || w);
   const MAIN = ['remeslo', 'branding', 'claude-workflow', 'prace'];
@@ -342,25 +308,22 @@ Run nothing without my yes and make nothing up.</pre>
     document.getElementById('kn-desc').textContent = l.knDesc(topics);
   }
   function body(kind) {
-    const l = L[lang], c = R.counts, t = o => lang === 'en' ? (o.en || o.cs) : o.cs;
-    const gh = u => `<a href="${u}" target="_blank" rel="noopener">${l.on}</a>`;
-    if (kind === 'skills') return `<h3>${l.skillsT(c.skills)} ${gh(R.urls.skills)}</h3><p class="sub">${l.skillsS}</p><ul>` +
-      R.skills.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener" title="${esc(t(s))}"><b>${esc(s.name)}</b><span class="d">${esc(t(s))}</span></a></li>`).join('') + '</ul>';
-    if (kind === 'rules') return `<h3>${l.rulesT} ${gh(R.urls.claude)}</h3><p class="sub">${l.rulesS}</p><ul class="one">` +
-      R.rules.map(r => `<li><span>${esc(t(r))}</span></li>`).join('') + `</ul><p class="foot">${l.std}: ` +
-      R.standards.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.title.replace(/^Standard: /, ''))}</a>`).join(', ') + '</p>';
-    if (kind === 'knowledge') return `<h3>${l.knT(c.knowledge)} ${gh(R.urls.knowledge)}</h3><p class="sub">${l.knS(c.sections)}</p><ul>` +
-      R.knowledge.map(k => `<li><span><b>${esc(t(k))} <span class="num">${k.count}</span></b><span class="ex">` +
-        k.examples.map(e => `<a href="${e.url}" target="_blank" rel="noopener">${esc(e.title)}</a>`).join(', ') + '</span></span></li>').join('') + '</ul>';
-    if (kind === 'auto') return `<h3>${l.autoT(c.routines)} ${gh(R.urls.routines)}</h3><p class="sub">${l.autoS}</p><ul class="one">` +
-      R.routines.map(r => `<li><a href="${r.url}" target="_blank" rel="noopener"><b>${esc(t(r))}</b>${esc(lang === 'en' ? day(r.kdy) : r.kdy)}</a></li>`).join('') +
-      `</ul><p class="foot">${l.hooks(c.hooks)} <a href="${R.urls.settings}" target="_blank" rel="noopener">${l.settings}</a></p>`;
-    if (kind === 'onboarding') return `<h3>${l.onT} ${gh(R.urls.onboarding)}</h3><p class="sub">${l.onS}</p><ul class="one">` +
-      l.steps.map(([a, b]) => `<li><span><b>${a}</b>${b}</span></li>`).join('') + `</ul><p class="foot">${l.upd} ${R.updated.split('-').reverse().map(Number).join('. ')}</p>`;
+    const l = L[lang], t = o => lang === 'en' ? (o.en || o.cs) : o.cs, a = (u, x) => `<a href="${u}" target="_blank" rel="noopener">${x}</a>`;
+    const box = (dir, n, sub, items, url) => `<div class="hd"><b>~/${dir}</b><span>${n}</span></div><p class="sub">${sub}</p><ul>` +
+      items.slice(0, 10).map(i => `<li>${i}</li>`).join('') + '</ul>' +
+      `<a class="more" href="${url}" target="_blank" rel="noopener">${items.length > 10 ? l.more(items.length - 10) : l.open}</a>`;
+    if (kind === 'skills') {
+      const rank = s => { const i = TOP.indexOf(s.name); return i < 0 ? 99 : i; };
+      return box('skills', R.counts.skills, l.sk, [...R.skills].sort((x, y) => rank(x) - rank(y)).map(s => a(s.url, esc(s.name))), R.urls.skills);
+    }
+    if (kind === 'rules') return box('standards', R.counts.standards, l.ru, R.standards.map(s => a(s.url, esc(s.title.replace(/^Standard: /, '')))), R.urls.standards);
+    if (kind === 'knowledge') return box('knowledge', R.counts.knowledge, l.kn, R.knowledge.map(k => a(k.url, esc(t(k))) + ` <span class="n">${k.count}</span>`), R.urls.knowledge);
+    if (kind === 'auto') return box('routines', R.counts.routines, l.au, R.routines.map(r => a(r.url, esc(t(r).split(':')[0])) + ` <span class="n">${esc(lang === 'en' ? day(r.kdy) : r.kdy)}</span>`), R.urls.routines);
+    if (kind === 'onboarding') return box('onboarding', '10 min', l.on, l.steps.map(x => esc(x)), R.urls.onboarding);
     return '';
   }
-  const pop = document.getElementById('pop'), veil = document.getElementById('veil');
-  const sheet = () => matchMedia('(hover: none), (max-width: 900px)').matches;
+  const pop = document.getElementById('pop');
+  const touch = () => matchMedia('(hover: none)').matches;
   let openLi = null, hideT = null;
   function openPop(li, x, y) {
     if (!R) return;
@@ -368,36 +331,33 @@ Run nothing without my yes and make nothing up.</pre>
     if (openLi === li && pop.classList.contains('show')) return;
     if (openLi) openLi.classList.remove('on');
     openLi = li; li.classList.add('on');
-    pop.innerHTML = `<button class="x" type="button" aria-label="${L[lang].close}">×</button>` + body(li.dataset.pop);
-    pop.querySelector('.x').onclick = closePop;
-    pop.classList.remove('show'); pop.scrollTop = 0;
-    if (!sheet()) {
-      // Place the box beside the cursor, keep it on screen, and let it grow out of the cursor point.
-      const w = pop.offsetWidth, h = pop.offsetHeight, m = 16;
-      const cardR = li.closest('.card').getBoundingClientRect();
-      let left = Math.max(x + 18, cardR.right + 14), top = y - 28; // beside the list, so the list stays readable
-      if (left + w > innerWidth - m) left = Math.max(m, x - w - 18);
-      top = Math.max(m, Math.min(top, innerHeight - h - m));
-      pop.style.left = left + 'px'; pop.style.top = top + 'px';
-      pop.style.setProperty('--ox', (x - left) + 'px'); pop.style.setProperty('--oy', (y - top) + 'px');
-      pop.style.setProperty('--tx', (x - left > w / 2 ? 10 : -10) + 'px'); pop.style.setProperty('--ty', '0px');
-    } else { veil.classList.add('show'); }
+    pop.innerHTML = body(li.dataset.pop);
+    pop.classList.remove('show');
+    // Beside the cursor, flipped and clamped so it never leaves the screen; it grows out of the cursor point.
+    const w = pop.offsetWidth, h = pop.offsetHeight, m = 12;
+    let left = x + 16, top = y - 20;
+    if (left + w > innerWidth - m) left = x - w - 16;
+    left = Math.max(m, Math.min(left, innerWidth - w - m));
+    if (top + h > innerHeight - m) top = y - h - 12;
+    top = Math.max(m, Math.min(top, innerHeight - h - m));
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+    pop.style.setProperty('--ox', (x - left) + 'px'); pop.style.setProperty('--oy', (y - top) + 'px');
+    pop.style.setProperty('--tx', (x < left ? -8 : 8) + 'px');
     void pop.offsetWidth; pop.classList.add('show');
   }
-  function closePop() { pop.classList.remove('show'); veil.classList.remove('show'); if (openLi) openLi.classList.remove('on'); openLi = null; }
+  function closePop() { pop.classList.remove('show'); if (openLi) openLi.classList.remove('on'); openLi = null; }
   const later = () => { clearTimeout(hideT); hideT = setTimeout(closePop, 220); };
   document.querySelectorAll('li[data-pop]').forEach(li => {
-    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !sheet()) openPop(li, e.clientX, e.clientY); });
-    li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !sheet()) later(); });
-    li.addEventListener('click', e => { if (sheet() || e.pointerType !== 'mouse') { openLi === li ? closePop() : openPop(li, e.clientX, e.clientY); } });
-    li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const r = li.getBoundingClientRect(); openPop(li, r.right - 40, r.top + 20); } });
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !touch()) openPop(li, e.clientX, e.clientY); });
+    li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touch()) later(); });
+    li.addEventListener('click', e => { if (touch() || e.pointerType !== 'mouse') { e.stopPropagation(); openLi === li ? closePop() : openPop(li, e.clientX, e.clientY); } });
+    li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const r = li.getBoundingClientRect(); openPop(li, r.left + 60, r.top + 20); } });
   });
   pop.addEventListener('pointerenter', () => clearTimeout(hideT));
-  pop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !sheet()) later(); });
-  pop.addEventListener('pointermove', e => { const r = pop.getBoundingClientRect(); pop.style.setProperty('--mx', (e.clientX - r.left) + 'px'); pop.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-  veil.addEventListener('click', closePop);
+  pop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touch()) later(); });
+  document.addEventListener('click', e => { if (openLi && !pop.contains(e.target) && !openLi.contains(e.target)) closePop(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
-  addEventListener('scroll', () => { if (!sheet()) closePop(); }, { passive: true });
+  addEventListener('scroll', closePop, { passive: true });
   ready = true; fillCounts();
   if (start === 'en') setLang('en');
 
