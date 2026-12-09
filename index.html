@@ -276,13 +276,12 @@ Run nothing without my yes and make nothing up.</pre>
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
     showKit(l === 'en' ? 'kit-en' : 'kit-cs');
     if (ready) { fillCounts(); closePop(); }
-    try { localStorage.setItem('lang', l); } catch {}
   }
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); try { localStorage.setItem('lang-choice', b.dataset.lang); } catch {} }));
   tabs.forEach(t => t.addEventListener('click', () => showKit(t.getAttribute('aria-controls'))));
   let start = /[?&#]lang=en|#en$/.test(location.href) ? 'en' : null;
-  if (!start) { try { start = localStorage.getItem('lang'); } catch {} }
-  if (!start && !/^cs|^sk/.test(navigator.language || '')) start = 'en';
+  if (!start) { try { start = localStorage.getItem('lang-choice'); } catch {} }
+  // Czech by default for now (Kuba, 9. 12.); English only after a click on EN, remembered.
 
 
   // Counts and hover boxes from repo-data.js (written by kuba-claude/scripts/export-sdileni.py, never by hand).
