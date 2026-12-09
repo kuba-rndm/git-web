@@ -249,10 +249,11 @@ If you cannot read the repo, say so. Do not make things up.</pre>
 
   // Title fills exactly the width of the left column (one line).
   const h1 = document.getElementById('h1');
-  function fit() { h1.style.fontSize = '64px'; const w = h1.parentElement.clientWidth * (innerWidth > 900 ? .925 : 1), sw = h1.offsetWidth; /* desktop: about 92 percent of the left card, centred over it */ h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px';
+  function fit() { h1.style.fontSize = '64px'; const pw = h1.parentElement.clientWidth, w = innerWidth > 900 ? pw * .925 : pw - 36, sw = h1.offsetWidth; /* desktop: about 92 percent of the left card, centred over it */ h1.style.fontSize = Math.min(120, 64 * w / sw) + 'px';
     /* the definition above the right card starts as far in from its card as the title does from the left card */
-    const inset = innerWidth > 900 ? (h1.parentElement.clientWidth - h1.offsetWidth) / 2 : 0;
-    document.querySelector('.def').style.paddingLeft = inset + 'px'; }
+    /* phone: title and definition sit 18px in from the card edge, like the desktop inset against the corner radius */
+    const inset = innerWidth > 900 ? (h1.parentElement.clientWidth - h1.offsetWidth) / 2 : 18, d = document.querySelector('.def');
+    h1.style.marginLeft = innerWidth > 900 ? '' : inset + 'px'; d.style.paddingLeft = inset + 'px'; d.style.paddingRight = innerWidth > 900 ? '' : inset + 'px'; }
   fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', fit));
 
