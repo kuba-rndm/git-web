@@ -24,7 +24,7 @@ posters = {}
 # A: Try me. Huge type, QR at the bottom.
 posters["a-try-me"] = (P, """
 .t{position:absolute;left:12mm;top:14mm;font-size:52mm;line-height:.84;font-weight:800;letter-spacing:-.06em}
-.s{position:absolute;left:12mm;top:112mm;width:80mm;font-size:5.2mm;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.s{position:absolute;left:12mm;top:112mm;width:100mm;font-size:5.2mm;line-height:1.3;font-weight:500;letter-spacing:-.01em}
 .q{position:absolute;right:10mm;bottom:12mm}.u{position:absolute;left:12mm;bottom:13mm;font-size:4.6mm;font-weight:600}
 .n{position:absolute;left:12mm;bottom:21mm;font-size:3.3mm}""",
 f"""<div class="t">Try<br>me{dot}</div>
