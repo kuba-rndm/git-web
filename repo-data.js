@@ -4,10 +4,10 @@ window.REPO = {
  "repo": "https://github.com/kuba-rndm/kuba-claude_shared",
  "counts": {
   "skills": 18,
-  "knowledge": 131,
+  "knowledge": 132,
   "sections": 10,
   "routines": 4,
-  "workflows": 18,
+  "workflows": 19,
   "standards": 7,
   "hooks": 1
  },
@@ -168,7 +168,7 @@ window.REPO = {
    "dir": "vypisky",
    "cs": "Výpisky z rešerší",
    "en": "Research notes",
-   "count": 21,
+   "count": 22,
    "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/vypisky",
    "examples": [
     {
