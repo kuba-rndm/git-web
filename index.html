@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kubovo repo: skilly, know-how a pravidla pro tvého Clauda</title>
+<title>Moje pískoviště: Kubovo repo pro tvého Clauda</title>
 <meta name="description" content="Pískoviště designéra Kuby Nováka pro práci s Claudem: skilly, pravidla, know-how a automatika. Postav si vlastní a půjč si, co se hodí; jeden text vložíš svému Claudovi a ten s tebou vybere, co se ti hodí.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://git.kubanovak.cz/">
@@ -19,123 +19,127 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Literata:ital,opsz,wght@1,7..72,400&display=swap" rel="stylesheet">
 <style>
-  /* Apple-like calm on beige: white rounded cards, one big spinning rainbow wheel, one accent (Claude clay). Whole page in CS and EN (nav switch). */
-  :root { --ink:#1d1d1f; --ink-2:#424245; --ink-3:#6e6e73; --stage:#fbfaf7; --card:#f1ece2; --line:#e2dbcd; --soft:#fff;
-    --wheel:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431); --clay:#c96442; --clay-2:#b5573a; }
+  /* Layout D "desk" (canvas E6ng19agcqdEaEx14tPtE5, chosen 10. 12. 2026): white desk, big title left, the prompt as a slightly
+     turned composer on the right with a few objects lying around it (number slip, post-it, polaroid, is/isn't card, pencil).
+     Calm register: one screen at 1440x790 and 1280x720, one action (copy). Kuba x Claude system: white, Inter, the wheel, no caps. */
+  :root { --ink:#111; --ink-2:#3d3d3d; --ink-3:#6b6b6b; --line:#e6e6e6; --paper:#ddd9cf;
+    --wheel:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431); --clay:#c96442; --clay-2:#b5573a;
+    --lift:0 1px 2px rgba(0,0,0,.05), 0 10px 24px rgba(0,0,0,.09); }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--stage); color: var(--ink);
-    font: 400 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid #c7c2b6; }
-  a:hover { border-color: var(--ink); }
-  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 32px; }
-  .top { position: sticky; top: 0; z-index: 10; background: var(--stage); transition: box-shadow .2s; }
-  .topin { display: flex; justify-content: space-between; align-items: center; height: 48px; font-size: 14px; color: var(--ink-3); }
-  .top a { border: 0; }
-  .slot { position: relative; display: grid; }
-  .slot > a { grid-area: 1 / 1; transition: opacity .2s, transform .2s; }
-  .me { color: var(--ink); font-weight: 500; }
-  .mini { opacity: 0; transform: translateY(6px); pointer-events: none; color: var(--ink); font-weight: 700; font-size: 17px; letter-spacing: -.02em; white-space: nowrap; }
-  .mini i { display: inline-block; width: .62em; height: .62em; margin-left: .15em; border-radius: 50%; background: var(--wheel); vertical-align: baseline; }
-  @media (max-width: 900px) {
-    .top.stuck { box-shadow: 0 1px 0 var(--line); }
-    .top.stuck .me { opacity: 0; transform: translateY(-6px); pointer-events: none; }
-    .top.stuck .mini { opacity: 1; transform: none; pointer-events: auto; }
-  }
-  .lang { display: inline-flex; background: rgba(255,255,255,.6); border-radius: 8px; padding: 2px; }
-  .lang button { font: 500 12px Inter, -apple-system, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 4px 10px; border-radius: 6px; cursor: pointer; letter-spacing: .02em; }
-  .lang button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  body { margin: 0; background: #fff; color: var(--ink); font: 400 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: #d4d4d4; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--ink); }
+  .page { max-width: 1240px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 0 40px; display: flex; flex-direction: column; }
 
-  .hero { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: end; padding: 10px 0 16px; }
-  h1 { margin: 0; font-size: 64px; line-height: .95; letter-spacing: -.04em; font-weight: 700; white-space: nowrap; display: inline-block; }
-  .wheel { display: inline-block; width: .62em; height: .62em; margin-left: .1em; border-radius: 50%; background: var(--wheel); will-change: transform; cursor: pointer; vertical-align: baseline;
-    box-shadow: 0 6px 18px rgba(139,92,246,.18), 0 2px 6px rgba(229,64,47,.15); }
-  .herowrap { margin-top: auto; }
-  .hero > div { min-width: 0; }
-  /* Mid widths: when the definition grows taller than the one-line title, the title breaks into two lines and both start at the same top (Kuba, 9. 12.) */
-  .hero.two { align-items: start; } .hero.two h1 { white-space: normal; line-height: .9; } .hero.two .w1 { display: block; }
-  .hero > div:first-child { text-align: left; }
-  .def { margin: 0 0 .55em; padding-left: 4px; font-size: 14px; line-height: 1.45; color: var(--ink-3); }
-  .def b { color: var(--ink); font-weight: 600; }
-  .def .pr { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
-  .def i { font-family: Literata, Georgia, serif; }
+  nav.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0 12px; border-bottom: 1px solid var(--ink); font-size: 15px; font-weight: 500; }
+  nav.top a { text-decoration: none; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--wheel); flex: none; }
+  .right { display: inline-flex; align-items: center; gap: 20px; font-size: 13px; color: var(--ink-3); }
+  .right a { color: var(--ink-3); } .right a:hover { color: var(--ink); }
+  .lang { display: inline-flex; gap: 2px; }
+  .lang button { font: 500 13px Inter, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 4px 6px; cursor: pointer; }
+  .lang button[aria-pressed=true] { color: var(--ink); }
 
-  .grid { flex: none; margin-bottom: auto; align-content: start; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px; align-items: stretch; padding-bottom: 16px; }
-  .card { background: var(--card); border-radius: 22px; box-shadow: none; }
-  .in { list-style: none; margin: 0; padding: 18px 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-  .in li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; padding: 0; font-size: 14.5px; line-height: 1.42; color: var(--ink-3); }
-  .in b { display: block; color: var(--ink); font-weight: 600; font-size: 15px; }
-  .ic { width: 34px; height: 34px; margin-top: 1px; border-radius: 10px; display: grid; place-items: center; color: #fff; }
-  .ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .c1 { background: linear-gradient(160deg,#ffb347,#ff7a3d); } .c2 { background: linear-gradient(160deg,#8e9bff,#5b6cf0); }
-  .c3 { background: linear-gradient(160deg,#5fd38d,#1a9a5c); } .c4 { background: linear-gradient(160deg,#a1a1a6,#636366); }
-  .c5 { background: linear-gradient(160deg,#ff8ac4,#e5402f); }
+  main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: start; padding: 32px 0 24px; }
+  h1 { margin: -.06em 0 18px; font-size: clamp(56px, 6vw, 86px); line-height: .9; letter-spacing: -.045em; font-weight: 700; }
+  .wheel { display: inline-block; width: .14em; height: .14em; margin-left: .04em; border-radius: 50%; background: var(--wheel); cursor: pointer; }
+  .lead { margin: 0 0 10px; max-width: 34ch; font-size: 18px; line-height: 1.4; font-weight: 500; }
+  .by { margin: 0 0 18px; font-size: 13px; color: var(--ink-3); }
+  .by a { color: var(--ink-2); }
+  ol.steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); max-width: 480px; }
+  .steps li { display: grid; grid-template-columns: 34px 1fr; padding: 9px 0 10px; border-bottom: 1px solid var(--line); color: var(--ink-3); }
+  .steps .n { font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .steps b { display: block; color: var(--ink); font-weight: 600; }
+  .steps li.how .n { color: var(--ink-3); }
 
-  .win { order: 2; padding: 14px 16px 12px; display: flex; flex-direction: column; }
-  .bar1 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .seg { display: inline-flex; background: rgba(255,255,255,.55); border-radius: 9px; padding: 2px; }
-  .seg button { font: 500 13px Inter, -apple-system, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 5px 14px; border-radius: 7px; cursor: pointer; }
-  .seg button[aria-selected=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .where { font-size: 13px; color: var(--ink-3); }
-  pre { flex: 1; margin: 0; padding: 14px 16px; background: var(--soft); border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 15px/1.5 Inter, -apple-system, system-ui, sans-serif; color: var(--ink); }
-  .act { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
+  /* The desk: composer plus objects, positioned against the right column so they keep their places at every desktop width. */
+  .desk { position: relative; padding-top: 72px; }
+  .composer { position: relative; z-index: 2; background: #fff; border: 1px solid var(--paper); border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.08); padding: 14px 18px 12px; transform: rotate(-.7deg); }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .bar h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .seg { display: inline-flex; gap: 14px; font-size: 13px; }
+  .seg button { font: 500 13px Inter, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 2px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .seg button[aria-selected=true] { color: var(--ink); }
+  .seg button[aria-selected=true]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--wheel); }
+  pre { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 15px/1.5 Inter, -apple-system, system-ui, sans-serif; color: var(--ink); }
+  .act { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
   .note { font-size: 13px; color: var(--ink-3); }
-  .link { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid #c7c2b6; padding: 0; cursor: pointer; }
-  .copy { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: var(--clay); color: #fff; font: 500 15px Inter, -apple-system, system-ui, sans-serif; padding: 11px 22px; cursor: pointer; min-height: 44px; flex: none; transition: background .2s, transform .1s; }
+  .note a { color: var(--ink-2); }
+  .copy { display: inline-flex; align-items: center; gap: 9px; border: 0; border-radius: 10px; background: var(--clay); color: #fff; font: 600 15px Inter, system-ui, sans-serif;
+    padding: 9px 16px; min-height: 44px; cursor: pointer; flex: none; transition: background .2s, transform .1s; }
   .copy:hover { background: var(--clay-2); } .copy:active { transform: scale(.97); }
-  .copied { display: block; min-height: 0; margin-top: 4px; font-size: 13px; color: var(--ink-3); text-align: right; }
+  .copied { display: block; min-height: 19px; margin-top: 2px; font-size: 13px; color: var(--ink-3); text-align: right; }
 
-  .links { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--card); border-radius: 18px; padding: 6px; }
-  .lt { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; }
-  .lt .ic { margin-top: 0; } .lt { border: 0; border-radius: 13px; padding: 8px 12px; transition: background .2s; }
-  .lt + .lt { box-shadow: -1px 0 0 var(--line); }
-  .lt:hover { background: rgba(255,255,255,.6); }
-  .lt .ic svg { width: 18px; height: 18px; }
-  .c6 { background: linear-gradient(160deg,#4a4a4f,#1d1d1f); } .c7 { background: linear-gradient(160deg,#7cc4ff,#2753d8); }
-  .c8 { background: linear-gradient(160deg,#c4a7ff,#8b5cf6); } .c9 { background: linear-gradient(160deg,#ffd76a,#f6a400); }
-  .lt > span:last-child { min-width: 0; }
-  .lt b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; }
-  .lt small { display: block; font-size: 13px; color: var(--ink-3); line-height: 1.3; overflow-wrap: anywhere; }
-  .fine { order: 4; grid-column: 1 / -1; margin: 0; text-align: center; font-size: 12.5px; color: var(--ink-3); }
-  .fine a { color: var(--ink-2); }
-  footer { width: 100%; max-width: 1080px; margin: 0 auto; padding: 12px 32px 18px; border-top: 1px solid #d9d2c4; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 12px; color: var(--ink-3); }
-  footer a { color: var(--ink-3); border: 0; } footer a:hover { color: var(--ink); }
-  footer { justify-content: space-between; } .soc { color: #b9b2a4; } .soc a { margin: 0 2px; }
-  footer .fl { display: inline-flex; gap: 24px; } .motto { quotes: none; font-family: Literata, Georgia, serif; font-style: italic; color: var(--ink-2); }
-  @media (max-width: 560px) { footer .fl { flex-direction: column; align-items: center; gap: 8px; } .motto { text-align: center; } }
-  @media (max-width: 900px) { .hero, .grid { grid-template-columns: minmax(0, 1fr); } .win { order: -1; } .links { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2px; } .lt + .lt { box-shadow: none; } .lt { padding: 12px 8px; grid-template-columns: 32px 1fr; gap: 10px; } .lt .ic { width: 32px; height: 32px; } .lt b { font-size: 14.5px; } .lt small { font-size: 13.5px; } .lt b, .lt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
-  @media (max-width: 370px) { .links { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 560px) {
-    .wrap { padding: 0 16px; } .hero { gap: 14px; padding: 12px 0 22px; } .def { padding-left: 0; }
-    .in { padding: 16px 16px; gap: 12px; } .in li { grid-template-columns: 32px 1fr; gap: 12px; font-size: 13.5px; } .in b { font-size: 14.5px; } .in .ic { width: 32px; height: 32px; }
-    .where { display: none; } .act { flex-direction: column-reverse; align-items: stretch; } .copy { justify-content: center; }
-    footer { width: auto; margin: 18px 16px 0; padding: 16px 0 28px; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; }
+  .obj { position: absolute; z-index: 3; background: #fff; box-shadow: var(--lift); font-size: 13px; line-height: 1.4; }
+  .slip { left: 4px; top: 6px; transform: rotate(-4deg); padding: 8px 12px; border: 1px solid var(--line); display: flex; gap: 2px; }
+  .slip span { padding: 2px 6px; border-radius: 6px; cursor: default; outline: none; white-space: nowrap; transition: background .2s; }
+  .slip span:hover, .slip span.on, .slip span:focus-visible { background: #f3f1ec; }
+  .slip b { font-size: 22px; letter-spacing: -.04em; margin-right: 3px; font-variant-numeric: tabular-nums; }
+  .postit { right: -18px; top: -16px; width: 168px; background: #fff3b8; padding: 12px 14px; transform: rotate(4deg); }
+  .below { position: relative; height: 170px; margin-top: -22px; }
+  .polaroid { z-index: 1; left: 4%; top: 0; width: 264px; padding: 8px 8px 7px; border: 1px solid var(--line); transform: rotate(3deg); text-decoration: none; color: var(--ink); transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  .polaroid:hover { transform: rotate(1deg) translateY(-3px); }
+  .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .polaroid span { display: block; padding-top: 6px; }
+  .isnt { right: 2%; top: 44px; width: 228px; padding: 12px 14px; border: 1px solid var(--line); transform: rotate(-3deg); }
+  .pencil { position: absolute; z-index: 2; left: 50%; bottom: 6px; width: 120px; height: 9px; border-radius: 5px; background: #f6c431; transform: rotate(-16deg); box-shadow: 0 3px 6px rgba(0,0,0,.12); }
+
+  footer { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 24px; padding: 12px 0 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+  footer a { color: var(--ink-3); text-decoration: none; } footer a:hover { color: var(--ink); }
+  footer .fl { display: inline-flex; gap: 24px; } .soc { color: #b9b2a4; } .soc a { margin: 0 2px; }
+  .motto { quotes: none; font-family: Literata, Georgia, serif; font-style: italic; color: var(--ink-2); }
+
+  /* Short desktop screens (1280x720 and similar): tighten the vertical rhythm so the whole desk stays on one screen. */
+  @media (min-width: 901px) and (max-height: 760px) {
+    main { padding: 22px 0 14px; } h1 { margin-bottom: 12px; } .lead { margin-bottom: 6px; } .by { margin-bottom: 12px; }
+    .steps li { padding: 6px 0 7px; } .desk { padding-top: 60px; } .below { height: 132px; }
+    .polaroid { width: 200px; } .isnt { top: 30px; }
   }
-  /* Large screens: content stays a compact block in the middle, just a little roomier; header and footer go to the corners. */
-  @media (min-width: 1600px) {
-    .wrap { max-width: 1180px; }
-    .grid { gap: 22px; padding-bottom: 22px; } .links { margin-top: 2px; }
-    .win { padding: 18px 20px 16px; } .in { padding: 24px 26px; } pre { padding: 18px 20px; font-size: 16px; }
-    .hero { gap: 22px; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); padding-bottom: 22px; }
-    .top .wrap.topin { max-width: none; padding: 0 40px; height: 60px; font-size: 16px; }
-    .lang button { font-size: 13px; padding: 5px 12px; }
-    footer { max-width: none; padding: 16px 40px 22px; font-size: 14px; }
+  /* Narrower desktops (around 1024): no room for the post-it beside the slip, so it moves down to where the is/isn't card was (that line is in the byline too). */
+  @media (min-width: 901px) and (max-width: 1180px) { main { gap: 40px; } .polaroid { left: 0; } .isnt { display: none; } .postit { top: auto; bottom: 70px; right: 0; transform: rotate(-3deg); } }
+
+  /* Phone and tablet: one column, the composer straight and right under the lead, objects as a calm row of cards. */
+  @media (max-width: 900px) {
+    .page { padding: 0 18px; }
+    .right .home { display: none; }
+    main { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 22px; }
+    h1 { font-size: 58px; margin: 0 0 14px; }
+    .lead { max-width: none; margin-bottom: 16px; }
+    .intro { display: contents; }
+    .by { order: 1; } .lead { order: 0; } h1 { order: -1; }
+    .desk { display: contents; }
+    .composer { order: 2; transform: none; border-radius: 18px; padding: 14px 16px 12px; }
+    .bar h2 { display: none; }
+    .act { flex-direction: column-reverse; align-items: stretch; } .copy { justify-content: center; }
+    .copied { text-align: center; }
+    ol.steps { order: 3; max-width: none; margin-top: 10px; }
+    .obj { position: static; transform: none; box-shadow: none; }
+    .tray { order: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .slip { grid-column: 1 / -1; border: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; }
+    .postit { width: auto; padding: 12px; }
+    .isnt { width: auto; }
+    .below { display: contents; }
+    .polaroid { display: none; } .pencil { display: none; }
+    footer { flex-direction: column; align-items: center; text-align: center; margin-top: 24px; padding: 16px 0 28px; gap: 8px; }
+    footer .fl { flex-direction: column; align-items: center; gap: 8px; }
   }
-  /* The elf (generated cyanotype sprites) shows his hat and the tip of his nose over the footer line; on hover he rises in a soft blue glow and his toolbox, books and tools float up around him one by one and keep drifting. Click opens the tale in a new tab. */
-  footer { position: relative; overflow-x: clip; }
-  .elf { position: absolute; right: -16px; bottom: 100%; width: 340px; height: 180px; overflow: hidden; border: 0; pointer-events: none; }
-  .elf .pile { position: absolute; right: 30px; bottom: 0; width: 176px; height: 120px; }
+  @media (min-width: 901px) { .tray { display: contents; } }
+
+  /* The elf (generated cyanotype sprites) shows his hat over the footer line; on hover he rises in a soft blue glow with his tools. */
+  .elf { position: absolute; right: -16px; bottom: 100%; width: 340px; height: 180px; overflow: hidden; pointer-events: none; text-decoration: none; }
+  .elf .pile { position: absolute; right: 30px; bottom: 0; width: 176px; height: 120px; transition: translate .9s cubic-bezier(.16,1,.3,1); }
   .elf .pile img { position: absolute; height: auto; translate: 0 160px; transition: translate 1s cubic-bezier(.16,1,.3,1); }
   .elf .pile .g { left: 66px; bottom: 0; width: 42px; translate: 0 52px; pointer-events: auto; z-index: 2; }
-  .elf .bx { left: 16px; bottom: 4px; width: 46px; }
-  .elf .hm { left: 44px; bottom: -2px; width: 24px; z-index: 3; }
-  .elf .st { left: 112px; bottom: 10px; width: 37px; }
-  .elf .bk { left: 102px; bottom: -2px; width: 34px; z-index: 3; }
+  .elf .bx { left: 16px; bottom: 4px; width: 46px; } .elf .hm { left: 44px; bottom: -2px; width: 24px; z-index: 3; }
+  .elf .st { left: 112px; bottom: 10px; width: 37px; } .elf .bk { left: 102px; bottom: -2px; width: 34px; z-index: 3; }
   .elf .br { left: 146px; bottom: 2px; width: 19px; }
   .elf .glow { position: absolute; right: 50px; bottom: -14px; width: 140px; height: 120px; border-radius: 50%; background: radial-gradient(closest-side, rgba(39,83,216,.36), rgba(124,170,235,.2) 55%, rgba(124,170,235,0)); filter: blur(10px); opacity: 0; translate: 0 50px; transition: opacity .8s ease, translate 1s cubic-bezier(.16,1,.3,1); }
   .elf .hit { position: absolute; right: 84px; bottom: 0; width: 60px; height: 44px; pointer-events: auto; }
-  .elf:hover .glow, .elf:focus-visible .glow { opacity: 1; translate: 0 0; animation: elfglow 5s ease-in-out 1s infinite; }
-  @keyframes elfglow { 50% { opacity: .7; scale: 1.06; } }
+  .elf:hover .glow, .elf:focus-visible .glow { opacity: 1; translate: 0 0; }
+  .elf:hover .pile, .elf:focus-visible .pile { translate: 0 -20px; }
   .elf:hover .pile img, .elf:focus-visible .pile img { animation: bob var(--d, 3.4s) ease-in-out calc(var(--w, 0s) + 1.1s) infinite; }
   .elf:hover .g, .elf:focus-visible .g { translate: 0 -4px; --d: 4.6s; }
   .elf:hover .bx, .elf:focus-visible .bx { translate: -4px -10px; transition-delay: .14s; --d: 3.8s; --r: -4deg; }
@@ -145,64 +149,61 @@
   .elf:hover .br, .elf:focus-visible .br { translate: 6px -22px; transition-delay: .46s; --d: 3.1s; --r: 10deg; --w: .5s; }
   @keyframes bob { 50% { transform: translateY(-5px) rotate(var(--r, 0deg)); } }
   .elf .tip { position: absolute; right: 30px; width: 176px; bottom: 3px; text-align: center; font-size: 13px; font-weight: 500; color: #2753d8; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .3s .5s, transform .5s .5s cubic-bezier(.16,1,.3,1); }
-  .elf .pile { transition: translate .9s cubic-bezier(.16,1,.3,1); } .elf:hover .pile, .elf:focus-visible .pile { translate: 0 -20px; }
   .elf:hover .tip, .elf:focus-visible .tip { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .elf .pile img, .elf .glow, .elf .tip { transition: none; } .elf:hover .pile img, .elf:hover .glow { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .elf .pile, .elf .pile img, .elf .glow, .elf .tip, .polaroid { transition: none; } .elf:hover .pile img { animation: none; } }
   @media (hover: none), (max-width: 900px) { .elf { display: none; } }
-  @media (min-width: 1600px) { .elf { right: -8px; } }
-  /* Intro: definition, counts from repo-data.js (generated by the export), how-it-works links */
-  .def p { margin: 0; } .def .stats { margin-top: .5em; color: var(--ink-2); } .def .stats b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .def .how { margin-top: .35em; } .def .how a { color: var(--ink); font-weight: 500; }
-  .in em { font-style: normal; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-left: 2px; }
-  .in li[data-pop] { cursor: default; border-radius: 12px; margin: -6px -8px; padding: 6px 8px; transition: background .2s; outline: none; }
-  .in li[data-pop]:hover, .in li[data-pop].on, .in li[data-pop]:focus-visible { background: rgba(255,255,255,.55); }
-  .in li[data-pop] b::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; vertical-align: 2px; border-right: 1.5px solid #b9b2a4; border-top: 1.5px solid #b9b2a4; transform: rotate(45deg); transition: transform .2s, border-color .2s; }
-  .in li[data-pop]:hover b::after, .in li[data-pop].on b::after { border-color: var(--ink); transform: translateX(2px) rotate(45deg); }
 
-  /* Small white terminal box (Kuba, 9. 12.: "malý ala terminál (bílý)", about half the block wide, max 10 points).
-     Slides out from the cursor on hover; on touch a tap opens it and a tap anywhere else closes it. No dimming. */
+  /* Small white terminal box from the number slip (Kuba, 9. 12.: "malý ala terminál (bílý)", max 10 points). */
   .pop { position: fixed; z-index: 50; width: 252px; padding: 10px 14px 11px; border-radius: 12px; background: #fff; color: var(--ink);
-    border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(60,40,10,.12), 0 2px 6px rgba(60,40,10,.06);
+    border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
     font: 400 12px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     opacity: 0; transform: translate(var(--tx, 0), 0) scale(.9); transform-origin: var(--ox, 0) var(--oy, 0); pointer-events: none;
     transition: opacity .18s ease, transform .32s cubic-bezier(.16,1,.3,1); }
   .pop.show { opacity: 1; transform: none; pointer-events: auto; }
   .pop .hd { display: flex; justify-content: space-between; gap: 8px; color: var(--ink-3); margin-bottom: 3px; }
   .pop .hd b { color: var(--ink); font-weight: 600; }
-  .pop .sub { margin: 0 0 6px; color: var(--ink-2); font-family: Inter, -apple-system, system-ui, sans-serif; font-size: 12.5px; line-height: 1.4; }
+  .pop .sub { margin: 0 0 6px; color: var(--ink-2); font-family: Inter, system-ui, sans-serif; font-size: 13px; line-height: 1.4; }
   .pop ul { list-style: none; margin: 0; padding: 0; }
   .pop li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pop li::before { content: "› "; color: var(--clay); }
-  .pop li a { color: var(--ink); border: 0; } .pop li a:hover { color: var(--clay); }
+  .pop a { color: var(--ink); text-decoration: none; } .pop li a:hover { color: var(--clay); }
   .pop li .n { color: var(--ink-3); }
-  .pop .more { display: block; margin-top: 5px; color: var(--ink-3); border: 0; } .pop .more:hover { color: var(--ink); }
+  .pop .more { display: block; margin-top: 5px; color: var(--ink-3); } .pop .more:hover { color: var(--ink); }
   @media (prefers-reduced-motion: reduce) { .pop { transition: opacity .15s; transform: none !important; } }
 </style>
 </head>
 <body>
-<nav class="top" id="top"><div class="wrap topin">
-    <span class="slot"><a class="me" href="https://kubanovak.cz">kubanovak.cz</a><a class="mini" href="#" aria-hidden="true" tabindex="-1"><span data-en="Kuba's">Kubovo</span> repo<i></i></a></span>
+<div class="page">
+<nav class="top">
+  <a class="brand" href="/"><span class="dot" aria-hidden="true"></span><span data-en="Kuba's repo">Kubovo repo</span></a>
+  <span class="right">
     <span class="lang" role="group" aria-label="Jazyk / Language"><button type="button" data-lang="cs" aria-pressed="true">CS</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
-  </div></nav>
-<div class="wrap herowrap">
-  <header class="hero">
-    <div><h1 id="h1"><span class="w1" data-en="Kuba's">Kubovo</span> repo<span class="wheel" id="wheel" aria-hidden="true"></span></h1></div>
-    <div class="def">
-      <p data-en="<b>repo</b> <span class=&quot;pr&quot;>[ˈriː.poʊ]</span> <i>noun.</i> Designer Kuba Novák's sandbox for working with Claude. Build your own, peek at his builds and borrow shovels and toys."><b>repo</b> <span class="pr">[re.po]</span> <i>podst. jm.</i> Pískoviště designéra Kuby Nováka pro práci s Claudem. Postav si vlastní, okoukej jeho stavby a půjč si lopatky a hračky.</p>
-      <p class="stats" id="stats"></p>
-      <p class="how" data-en="How it works: <a href=&quot;https://skritek.kubanovak.cz/technicky/&quot;>technically</a> (6 min) or <a href=&quot;https://skritek.kubanovak.cz&quot;>as a tale with elves</a> (7 min)">Jak to funguje: <a href="https://skritek.kubanovak.cz/technicky/">technicky</a> (6 min), nebo <a href="https://skritek.kubanovak.cz">jako pohádka se skřítky</a> (7 min)</p>
-    </div>
-  </header>
-</div>
-<main class="wrap grid">
-  <section class="card win" aria-label="Prompt">
-    <div class="bar1">
-      <div class="seg" role="tablist">
-        <button role="tab" aria-selected="true" aria-controls="kit-cs" id="tab-cs">Česky</button>
-        <button role="tab" aria-selected="false" aria-controls="kit-en" id="tab-en">English</button>
+    <a class="home" href="https://kubanovak.cz">kubanovak.cz</a>
+  </span>
+</nav>
+
+<main>
+  <div class="intro">
+    <h1 id="h1"><span data-en="My<br>sandbox">Moje<br>pískoviště</span><span class="wheel" id="wheel" aria-hidden="true"></span></h1>
+    <p class="lead" data-en="Build your own, peek at my builds and borrow shovels and toys. Paste one text to your Claude and pick together what suits you.">Postav si vlastní, okoukej moje stavby a půjč si lopatky a hračky. Vlož jeden text svému Claudovi a vyberete spolu, co se ti hodí.</p>
+    <p class="by" data-en="<a href=&quot;https://kubanovak.cz&quot;>Kuba Novák</a>, designer. How I work with Claude, without private things and clients."><a href="https://kubanovak.cz">Kuba Novák</a>, designér. Jak pracuju s Claudem, bez soukromých věcí a klientů.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b data-en="Copy the text and paste it to your Claude">Zkopíruj text a vlož ho svému Claudovi</b><span data-en="Cowork or Claude Code. It reads the repo through the link, you clone nothing.">Cowork nebo Claude Code. Repo si přečte sám přes odkaz, nic neklonuješ.</span></div></li>
+      <li><span class="n">2</span><div><b data-en="ChatGPT, Gemini or low limits?">ChatGPT, Gemini nebo málo limitů?</b><span data-en="Paste just <a href=&quot;https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/LEHKA-CESTA.md&quot;>this one text</a> (Czech), it goes in small steps.">Vlož jen <a href="https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/LEHKA-CESTA.md">tenhle jeden text</a>, jde po malých krocích.</span></div></li>
+      <li><span class="n">3</span><div><b data-en="Claude can't reach the files?">Claude se k souborům nedostal?</b><span data-en="<a href=&quot;https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip&quot;>Download the ZIP</a> (11 MB) and attach it to the same text."><a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">Stáhni ZIP</a> (11 MB) a přilož ho ke stejnému textu.</span></div></li>
+      <li class="how"><span class="n">·</span><div><b data-en="Want to know what it is first?">Chceš nejdřív vědět, o co jde?</b><span data-en="<a href=&quot;https://skritek.kubanovak.cz/technicky/&quot;>Technically</a> (6 min) or <a href=&quot;https://skritek.kubanovak.cz&quot;>as a tale with elves</a> (7 min)."><a href="https://skritek.kubanovak.cz/technicky/">Technicky</a> (6 min), nebo <a href="https://skritek.kubanovak.cz">jako pohádka se skřítky</a> (7 min).</span></div></li>
+    </ol>
+  </div>
+
+  <div class="desk">
+    <section class="composer" aria-labelledby="ph">
+      <div class="bar">
+        <div class="seg" role="tablist" aria-label="Jazyk textu">
+          <button role="tab" aria-selected="true" aria-controls="kit-cs" id="tab-cs">Česky</button>
+          <button role="tab" aria-selected="false" aria-controls="kit-en" id="tab-en">English</button>
+        </div>
+        <h2 id="ph" data-en="Read it and copy it to Claude">Přečti a zkopíruj Claudovi</h2>
       </div>
-      <span class="where" data-en="For Claude in Cowork or Code">Pro Clauda v Coworku nebo Code</span>
-    </div>
 <pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Tohle je sdílené repo Kuby Nováka, jeho pískoviště pro práci s Claudem. Začni rozcestníkem https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (když přiložím ZIP, čti z něj).
 
 Projdi ho se mnou podle ONBOARDING.md:
@@ -219,47 +220,49 @@ Go through it with me following ONBOARDING.md:
 3. Together, set the scope of implementation and my basic preferences for communication and documents.
 
 Run nothing without my yes and make nothing up.</pre>
-    <div class="act">
-      <span class="note"><span data-en="Only a suggestion, write your own and add">Je to jen návrh, klidně napiš po svém a přilož</span> <button type="button" class="link" id="copy-repo" data-en="the repo link">odkaz na repo</button></span>
-      <button class="copy" type="button" id="copy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-en="Copy">Zkopírovat</span></button>
+      <div class="act">
+        <span class="note" data-en="Just a suggestion, write your own. <a href=&quot;https://github.com/kuba-rndm/kuba-claude_shared&quot;>Repo on GitHub</a>">Jen návrh, klidně napiš po svém. <a href="https://github.com/kuba-rndm/kuba-claude_shared">Repo na GitHubu</a></span>
+        <button class="copy" type="button" id="copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-en="Copy">Zkopírovat</span></button>
+      </div>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </section>
+
+    <div class="tray">
+      <div class="obj slip" aria-label="Co v repu je">
+        <span data-pop="skills" tabindex="0"><b data-n="skills"></b><span class="w" data-en="skills">skillů</span></span>
+        <span data-pop="rules" tabindex="0"><b data-n="standards"></b><span class="w" data-en="rules">pravidel</span></span>
+        <span data-pop="knowledge" tabindex="0"><b data-n="knowledge"></b><span class="w" data-en="notes">poznámek</span></span>
+        <span data-pop="auto" tabindex="0"><b data-n="routines"></b><span class="w" data-en="routines">rutiny</span></span>
+      </div>
+      <div class="obj postit" id="postit" data-en="Hover over the numbers to see what is inside.">Najeď na čísla a uvidíš, co v repu je.</div>
+      <div class="below">
+        <a class="obj polaroid" href="https://skritek.kubanovak.cz"><img src="piskoviste.webp" alt="Kyanotypie pískoviště se skřítky" width="1600" height="900"><span data-en="How it works: a tale about elves">Pohádka o skřítcích, jak to funguje</span></a>
+        <div class="obj isnt" data-en="<b>Is:</b> skills, rules, know-how, workflows, automation.<br><b>Isn't:</b> personal memory, money, clients."><b>Je:</b> skilly, pravidla, know-how, postupy, automatika.<br><b>Není:</b> osobní paměť, peníze, klienti.</div>
+        <span class="pencil" aria-hidden="true"></span>
+      </div>
     </div>
-    <span class="copied" id="copied" aria-live="polite"></span>
-  </section>
-
-  <section class="card" aria-label="Co v repu je">
-    <ul class="in">
-      <li data-pop="skills" tabindex="0"><span class="ic c1"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span><b><span data-en="Skills">Skilly</span> <em data-n="skills"></em></b><span data-en="One-job recipes: brand, copy, AI images.">Návody na jednu práci: značka, texty, AI obrázky, kontrola dokumentů.</span></span></li>
-      <li data-pop="rules" tabindex="0"><span class="ic c2"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 11h5M10 15h5M10 19h3"/></svg></span><span><b><span data-en="Rules">Pravidla</span> <em data-n="standards"></em></b><span data-en="How Claude works and what it checks itself.">Jak Claude pracuje, kdy se ptá a co si ohlídá sám.</span></span></li>
-      <li data-pop="knowledge" tabindex="0"><span class="ic c3"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg></span><span><b>Know-how <em data-n="knowledge"></em></b><span id="kn-desc">Poznámky se zdrojem a jistotou.</span></span></li>
-      <li data-pop="auto" tabindex="0"><span class="ic c4"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span><b><span data-en="Automation">Automatika</span> <em data-n="routines"></em></b><span data-en="Routines that keep it alive, only on your yes.">Rutiny, které systém drží při životě. Nic se nespustí bez tvého ano.</span></span></li>
-      <li data-pop="onboarding" tabindex="0"><span class="ic c5"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><span><b>Onboarding</b><span data-en="About 10 minutes in which you and your Claude pick what suits you (and how to implement it).">Asi 10 minut, ve kterých si ty a tvůj Claude vyberete, co se vám hodí (a jak to implementovat).</span></span></li>
-    </ul>
-  </section>
-
-  <nav class="links" aria-label="Odkazy">
-    <a class="lt" href="https://skritek.kubanovak.cz/technicky/"><span class="ic c7"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 10v2.5H12V15M17.5 10v2.5H12"/></svg></span><span><b data-en="Under the hood">Pod kapotou</b><small data-en="how it works, 6 min">jak to funguje, 6 min</small></span></a>
-    <a class="lt" href="https://skritek.kubanovak.cz"><span class="ic c8"><svg viewBox="0 0 24 24"><path d="M12 2 7 13h10z"/><circle cx="12" cy="17" r="3.5"/><path d="M8.5 21h7"/></svg></span><span><b data-en="Elf tale">Pohádka</b><small data-en="as if you were 7, 7 min">jako by ti bylo 7, 7 min</small></span></a>
-    <a class="lt" href="https://github.com/kuba-rndm/kuba-claude_shared"><span class="ic c6"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></span><span><b>GitHub</b><small data-en="the repo files">repo se soubory</small></span></a>
-    <a class="lt" href="https://kubanovak.cz"><span class="ic c9"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>kubanovak.cz</b><small data-en="who made it">kdo to dělá</small></span></a>
-  </nav>
-  <p class="fine" data-en="Claude can't reach the files? Attach the <a href=&quot;https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip&quot;>ZIP</a> (11 MB). ChatGPT, Gemini or low limits? Paste just <a href=&quot;https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/LEHKA-CESTA.md&quot;>this one text</a> (Czech).">Claude se k souborům nedostal? Přilož <a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip">ZIP</a> (11 MB). ChatGPT, Gemini nebo málo limitů? Vlož jen <a href="https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/LEHKA-CESTA.md">tenhle jeden text</a>.</p>
+  </div>
 </main>
+
 <footer>
   <a class="elf" href="https://skritek.kubanovak.cz" target="_blank" rel="noopener" aria-label="Pohádka o skřítcích (nová záložka)"><span class="glow"></span><span class="hit"></span><span class="tip" data-en="Read the tale →">Přečti si pohádku →</span><span class="pile"><img class="bx" src="elf-toolbox.webp" alt=""><img class="st" src="elf-stack.webp" alt=""><img class="br" src="elf-brush.webp" alt=""><img class="g" src="elf-gnome.webp" alt=""><img class="hm" src="elf-hammer.webp" alt=""><img class="bk" src="elf-book.webp" alt=""></span></a>
   <span class="fl"><a href="/zpetna-vazba/" data-en="Feedback (2 minutes)">Zpětná vazba (2 minuty)</a><span class="soc"><a href="https://www.linkedin.com/in/kubanovak">LinkedIn</a> / <a href="https://www.instagram.com/kubanovak">Instagram</a> / <a href="mailto:me@kubanovak.cz">Mail</a></span></span>
   <q class="motto">Design makes everything possible and creativity can change the world.</q>
   <a href="https://kubanovak.cz">kubanovak.cz</a>
 </footer>
+</div>
 <div class="pop" id="pop" role="dialog" aria-modal="false" aria-live="polite"></div>
 <script src="repo-data.js"></script>
 <script>
-  // Whole page in two languages: elements with data-en swap their HTML; the CS version is stored on first switch.
+  // Two languages: elements with data-en swap their HTML; the CS version is stored on first switch.
+  // Czech by default (Kuba, 9. 12.); English only after a click on EN (remembered) or ?lang=en.
   const T = {
-    cs: { title: 'Kubovo repo: skilly, know-how a pravidla pro tvého Clauda', done: 'Zkopírováno, vlož do Clauda.', repoDone: 'Odkaz na repo zkopírován.' },
-    en: { title: "Kuba's repo: skills, know-how and rules for your Claude", done: 'Copied, paste into Claude.', repoDone: 'Repo link copied.' }
+    cs: { title: 'Moje pískoviště: Kubovo repo pro tvého Clauda', done: 'Zkopírováno, vlož do Clauda.', touch: 'Ťukni na čísla na lístečku a uvidíš seznamy.' },
+    en: { title: "My sandbox: Kuba's repo for your Claude", done: 'Copied, paste into Claude.', touch: 'Tap the numbers on the slip to see the lists.' }
   };
   let lang = 'cs', active = 'kit-cs', ready = false;
   const tabs = document.querySelectorAll('.seg button');
+  const touch = () => matchMedia('(hover: none)').matches;
   function showKit(id) {
     active = id;
     tabs.forEach(o => { const on = o.getAttribute('aria-controls') === id; o.setAttribute('aria-selected', on); document.getElementById(o.getAttribute('aria-controls')).hidden = !on; });
@@ -275,42 +278,30 @@ Run nothing without my yes and make nothing up.</pre>
     });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
     showKit(l === 'en' ? 'kit-en' : 'kit-cs');
+    if (touch()) document.getElementById('postit').textContent = T[l].touch;
     if (ready) { fillCounts(); closePop(); }
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); try { localStorage.setItem('lang-choice', b.dataset.lang); } catch {} }));
   tabs.forEach(t => t.addEventListener('click', () => showKit(t.getAttribute('aria-controls'))));
   let start = /[?&#]lang=en|#en$/.test(location.href) ? 'en' : null;
   if (!start) { try { start = localStorage.getItem('lang-choice'); } catch {} }
-  // Czech by default for now (Kuba, 9. 12.); English only after a click on EN, remembered.
-
+  if (touch()) document.getElementById('postit').textContent = T.cs.touch;
 
   // Counts and hover boxes from repo-data.js (written by kuba-claude/scripts/export-sdileni.py, never by hand).
   const R = window.REPO;
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const L = {
-    cs: { skills: 'skillů', notes: 'poznámek know-how', routines: 'rutiny', knDesc: t => 'Se zdrojem a jistotou: ' + t.join(', ') + ' a další.',
-      more: n => '+ ' + n + ' dalších ↗', open: 'otevřít na GitHubu ↗',
+    cs: { more: n => '+ ' + n + ' dalších ↗', open: 'otevřít na GitHubu ↗',
       sk: 'Návody na jednu práci. Claude si je otevře sám, když úkol sedí.', ru: 'Standardy, které Claude drží v každém rozhovoru.',
-      kn: 'Sekce knihovny, u každé poznámky zdroj a jistota.', au: 'Plánované úlohy originálu. V tvé kopii se nic nespustí samo.',
-      on: 'Vede ho tvůj Claude podle ONBOARDING.md, asi 10 minut.', steps: ['bezpečnost a sdílení', 'asi 5 věcí, k čemu ti bude', 'roadmapa s odškrtáváním', 'rozsah a preference spolu', 'bez GitHubu: Cowork a Docs'] },
-    en: { skills: 'skills', notes: 'know-how notes', routines: 'routines', knDesc: t => 'Sourced: ' + t.join(', ') + '.',
-      more: n => '+ ' + n + ' more ↗', open: 'open on GitHub ↗',
+      kn: 'Sekce knihovny, u každé poznámky zdroj a jistota.', au: 'Plánované úlohy originálu. V tvé kopii se nic nespustí samo.' },
+    en: { more: n => '+ ' + n + ' more ↗', open: 'open on GitHub ↗',
       sk: 'One-job recipes. Claude opens one on its own when the task fits.', ru: 'Standards Claude keeps in every conversation.',
-      kn: 'Library sections, each note with source and certainty.', au: 'Scheduled tasks of the original. Nothing runs on its own in your copy.',
-      on: 'Your Claude runs it from ONBOARDING.md, about 10 minutes.', steps: ['security and sharing', 'about 5 things it is good for', 'roadmap with checkboxes', 'scope and preferences together', 'no GitHub: Cowork and Docs'] }
+      kn: 'Library sections, each note with source and certainty.', au: 'Scheduled tasks of the original. Nothing runs on its own in your copy.' }
   };
   const TOP = ['brand-studio', 'writing-copy', 'designing-visuals', 'running-projects', 'kontrola-dokumentu', 'first-reader', 'prompt-architect', 'nano-banana-prompting', 'making-skills', 'thinking-out-loud'];
   const DAYS = { 'denně': 'daily', 'po': 'Mon', 'pondělí': 'Mon', 'út': 'Tue', 'úterý': 'Tue', 'st': 'Wed', 'středa': 'Wed', 'čt': 'Thu', 'čtvrtek': 'Thu', 'pá': 'Fri', 'pátek': 'Fri', 'so': 'Sat', 'sobota': 'Sat', 'ne': 'Sun', 'neděle': 'Sun' };
   const day = k => k.replace(/^\S+/, w => DAYS[w] || w);
-  const MAIN = ['remeslo', 'branding', 'claude-workflow', 'prace'];
-  function fillCounts() {
-    if (!R) return;
-    const l = L[lang], c = R.counts;
-    document.querySelectorAll('[data-n]').forEach(e => e.textContent = c[e.dataset.n]);
-    const topics = R.knowledge.filter(k => MAIN.includes(k.dir)).slice(0, 3).map(k => { const n = lang === 'en' ? k.en : k.cs; return n.charAt(0).toLowerCase() + n.slice(1); });
-    document.getElementById('stats').innerHTML = `<b>${c.skills}</b> ${l.skills}, <b>${c.knowledge}</b> ${l.notes}, <b>${c.routines}</b> ${l.routines}`;
-    document.getElementById('kn-desc').textContent = l.knDesc(topics);
-  }
+  function fillCounts() { if (R) document.querySelectorAll('[data-n]').forEach(e => e.textContent = R.counts[e.dataset.n]); }
   function body(kind) {
     const l = L[lang], t = o => lang === 'en' ? (o.en || o.cs) : o.cs, a = (u, x) => `<a href="${u}" target="_blank" rel="noopener">${x}</a>`;
     const box = (dir, n, sub, items, url) => `<div class="hd"><b>~/${dir}</b><span>${n}</span></div><p class="sub">${sub}</p><ul>` +
@@ -323,19 +314,17 @@ Run nothing without my yes and make nothing up.</pre>
     if (kind === 'rules') return box('standards', R.counts.standards, l.ru, R.standards.map(s => a(s.url, esc(s.title.replace(/^Standard: /, '')))), R.urls.standards);
     if (kind === 'knowledge') return box('knowledge', R.counts.knowledge, l.kn, R.knowledge.map(k => a(k.url, esc(t(k))) + ` <span class="n">${k.count}</span>`), R.urls.knowledge);
     if (kind === 'auto') return box('routines', R.counts.routines, l.au, R.routines.map(r => a(r.url, esc(t(r).split(':')[0])) + ` <span class="n">${esc(lang === 'en' ? day(r.kdy) : r.kdy)}</span>`), R.urls.routines);
-    if (kind === 'onboarding') return box('onboarding', '10 min', l.on, l.steps.map(x => esc(x)), R.urls.onboarding);
     return '';
   }
   const pop = document.getElementById('pop');
-  const touch = () => matchMedia('(hover: none)').matches;
-  let openLi = null, hideT = null;
-  function openPop(li, x, y) {
+  let openEl = null, hideT = null;
+  function openPop(el, x, y) {
     if (!R) return;
     clearTimeout(hideT);
-    if (openLi === li && pop.classList.contains('show')) return;
-    if (openLi) openLi.classList.remove('on');
-    openLi = li; li.classList.add('on');
-    pop.innerHTML = body(li.dataset.pop);
+    if (openEl === el && pop.classList.contains('show')) return;
+    if (openEl) openEl.classList.remove('on');
+    openEl = el; el.classList.add('on');
+    pop.innerHTML = body(el.dataset.pop);
     pop.classList.remove('show');
     // Beside the cursor, flipped and clamped so it never leaves the screen; it grows out of the cursor point.
     const w = pop.offsetWidth, h = pop.offsetHeight, m = 12;
@@ -349,50 +338,30 @@ Run nothing without my yes and make nothing up.</pre>
     pop.style.setProperty('--tx', (x < left ? -8 : 8) + 'px');
     void pop.offsetWidth; pop.classList.add('show');
   }
-  function closePop() { pop.classList.remove('show'); if (openLi) openLi.classList.remove('on'); openLi = null; }
+  function closePop() { pop.classList.remove('show'); if (openEl) openEl.classList.remove('on'); openEl = null; }
   const later = () => { clearTimeout(hideT); hideT = setTimeout(closePop, 220); };
-  document.querySelectorAll('li[data-pop]').forEach(li => {
-    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !touch()) openPop(li, e.clientX, e.clientY); });
-    li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touch()) later(); });
-    li.addEventListener('click', e => { if (touch() || e.pointerType !== 'mouse') { e.stopPropagation(); openLi === li ? closePop() : openPop(li, e.clientX, e.clientY); } });
-    li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const r = li.getBoundingClientRect(); openPop(li, r.left + 60, r.top + 20); } });
+  document.querySelectorAll('[data-pop]').forEach(el => {
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !touch()) openPop(el, e.clientX, e.clientY); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touch()) later(); });
+    el.addEventListener('click', e => { if (touch() || e.pointerType !== 'mouse') { e.stopPropagation(); openEl === el ? closePop() : openPop(el, e.clientX, e.clientY); } });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const r = el.getBoundingClientRect(); openPop(el, r.left + 30, r.bottom); } });
   });
   pop.addEventListener('pointerenter', () => clearTimeout(hideT));
   pop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touch()) later(); });
-  document.addEventListener('click', e => { if (openLi && !pop.contains(e.target) && !openLi.contains(e.target)) closePop(); });
+  document.addEventListener('click', e => { if (openEl && !pop.contains(e.target) && !openEl.contains(e.target)) closePop(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
   addEventListener('scroll', closePop, { passive: true });
   ready = true; fillCounts();
   if (start === 'en') setLang('en');
 
-  // Phone: once the big title scrolls away, the header swaps kubanovak.cz for a small "Kubovo repo".
-  const topBar = document.getElementById('top');
-  new IntersectionObserver(([e]) => topBar.classList.toggle('stuck', !e.isIntersecting), { rootMargin: '-48px 0px 0px 0px' }).observe(document.getElementById('h1'));
-  document.querySelector('.mini').addEventListener('click', ev => { ev.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
-
-  // Title fills exactly the width of the left column (one line).
-  const h1 = document.getElementById('h1');
-  /* Title fit (Kuba, 9. 12. 2026): always left-aligned at the corner-radius inset of the left card, never centred.
-     Desktop: one line or two, whichever height is closer to the definition beside it. Phone: one line, 18px in from the card edge. */
-  function fit() { const hero = h1.closest('.hero'), d = document.querySelector('.def'), pw = h1.parentElement.clientWidth;
-    hero.classList.remove('two'); h1.style.fontSize = '64px';
-    if (innerWidth <= 900) { h1.style.fontSize = Math.min(120, 64 * (pw - 36) / h1.offsetWidth) + 'px'; h1.style.marginLeft = '18px'; d.style.paddingLeft = d.style.paddingRight = '18px'; return; }
-    const inset = pw * .0375, w = pw - 2 * inset; d.style.paddingLeft = inset + 'px'; d.style.paddingRight = ''; h1.style.marginLeft = inset + 'px';
-    const f1 = Math.min(120, 64 * w / h1.offsetWidth); h1.style.fontSize = f1 + 'px'; const H1 = h1.offsetHeight, D = d.offsetHeight;
-    hero.classList.add('two'); h1.style.fontSize = '64px'; const f2 = Math.min(160, 64 * w / h1.offsetWidth, 64 * D / h1.offsetHeight); h1.style.fontSize = f2 + 'px'; const H2 = h1.offsetHeight;
-    if (Math.abs(H1 - D) <= Math.abs(H2 - D)) { hero.classList.remove('two'); h1.style.fontSize = f1 + 'px'; } }
-  fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
-  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', fit));
-
-  // The wheel: slow base spin, mouse movement speeds it up, a copy click whips it round. Still for reduced motion.
+  // The wheel after the title: slow base spin, mouse movement speeds it up, a copy click whips it round. Still for reduced motion.
   const wheel = document.getElementById('wheel');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let angle = 0, speed = 0, last = performance.now(), mx = null, my = null;
-  const BASE = 18;
   function spin(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     speed += (0 - speed) * Math.min(1, dt * 1.6);
-    angle = (angle + (BASE + speed) * dt) % 360;
+    angle = (angle + (18 + speed) * dt) % 360;
     wheel.style.transform = `rotate(${angle}deg)`;
     requestAnimationFrame(spin);
   }
@@ -409,12 +378,6 @@ Run nothing without my yes and make nothing up.</pre>
     catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
     document.getElementById('copied').textContent = T[lang].done;
     kick(1600);
-  });
-  document.getElementById('copy-repo').addEventListener('click', async () => {
-    const url = 'https://github.com/kuba-rndm/kuba-claude_shared';
-    try { await navigator.clipboard.writeText(url); } catch { prompt('Repo', url); }
-    document.getElementById('copied').textContent = T[lang].repoDone;
-    kick(600);
   });
 </script>
 </body>
