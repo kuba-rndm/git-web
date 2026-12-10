@@ -4,7 +4,7 @@ window.REPO = {
  "repo": "https://github.com/kuba-rndm/kuba-claude_shared",
  "counts": {
   "skills": 18,
-  "knowledge": 133,
+  "knowledge": 135,
   "sections": 10,
   "routines": 4,
   "workflows": 19,
@@ -126,7 +126,7 @@ window.REPO = {
    "dir": "remeslo",
    "cs": "Řemeslo",
    "en": "Craft",
-   "count": 31,
+   "count": 33,
    "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/remeslo",
    "examples": [
     {
