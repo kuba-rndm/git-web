@@ -9,7 +9,7 @@ window.REPO = {
   "routines": 4,
   "workflows": 19,
   "standards": 7,
-  "hooks": 1
+  "hooks": 2
  },
  "skills": [
   {
@@ -412,6 +412,10 @@ window.REPO = {
   {
    "cs": "Oprav příčinu, ne jen výsledek: druhá stejná výtka mění pravidlo nebo skill.",
    "en": "Fix the cause, not the instance: the same correction twice changes a rule or a skill."
+  },
+  {
+   "cs": "Pravidla jsou silný default s důvodem, ne zákon; brzdy (nic ven, peníze, mazání) platí vždy.",
+   "en": "Rules are strong defaults with a reason, not laws; safeguards (nothing outside, money, deleting) always hold."
   },
   {
    "cs": "Fakta oddělit od domněnek, neznámé číslo je XY.",
