@@ -54,7 +54,8 @@
   .bar .hint { font-size: 12.5px; color: var(--ink-3); }
   pre { margin: 0; background: #fff; border-radius: 14px; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 14px/1.55 Inter, -apple-system, system-ui, sans-serif; color: var(--ink-2); }
   pre b { color: var(--ink); font-weight: 600; }
-  .act { display: flex; justify-content: center; margin-top: 14px; }
+  .act { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 14px; }
+  .own { font-size: 12.5px; color: var(--ink-3); max-width: 150px; line-height: 1.35; }
   .copy { display: inline-flex; align-items: center; gap: 9px; border: 0; border-radius: 999px; background: var(--clay); color: #fff; font: 500 17px Inter, system-ui, sans-serif; padding: 14px 30px; min-height: 44px; cursor: pointer; transition: background .2s, transform .1s; }
   .copy:hover { background: var(--clay-2); } .copy:active { transform: scale(.97); }
   .copied { display: block; min-height: 19px; margin-top: 4px; font-size: 13px; color: var(--ink-3); text-align: center; }
@@ -121,7 +122,7 @@
     .nodes { display: none; }
     .composer { margin: 0 14px; width: auto; max-width: none; padding: 12px; border-radius: 20px; }
     .bar .hint { display: none; }
-    .copy { width: 100%; justify-content: center; }
+    .act { flex-direction: column; gap: 8px; } .copy { width: 100%; justify-content: center; } .own { max-width: none; text-align: center; }
     .tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 14px 0; }
     .tray .col { display: contents; }
     .card { width: auto; max-width: none; padding: 8px 14px 8px 10px; border-radius: 14px; box-shadow: 0 1px 0 var(--card-line); }
@@ -197,7 +198,7 @@
         <button role="tab" aria-selected="true" aria-controls="kit-cs" id="tab-cs">Česky</button>
         <button role="tab" aria-selected="false" aria-controls="kit-en" id="tab-en">English</button>
       </div>
-      <span class="hint" data-en="write your own if you like">klidně napiš po svém</span>
+      <span class="hint ver" id="ver"></span>
     </div>
 <pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Tohle je <b>sdílené repo Kuby Nováka</b> (https://github.com/kuba-rndm/kuba-claude_shared), jeho knihovna a pískoviště pro práci s Claudem. Začni <b>rozcestníkem</b> https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (když přiložím ZIP, čti z něj).
 
@@ -215,7 +216,7 @@ Nic si nedomýšlej.</pre>
 Look at ONBOARDING.md and let's set the <b>scope of implementation and my basic preferences</b> for communication and documents.
 
 Make nothing up.</pre>
-    <div class="act"><button class="copy" type="button" id="copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-en="Copy">Zkopírovat</span></button></div>
+    <div class="act"><button class="copy" type="button" id="copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-en="Copy">Zkopírovat</span></button><span class="own" data-en="or write your own, this is only a suggestion">nebo napiš po svém, tohle je jen návrh</span></div>
     <span class="copied" id="copied" aria-live="polite"></span>
   </section>
 
@@ -297,7 +298,12 @@ Make nothing up.</pre>
   const TOP = ['brand-studio', 'writing-copy', 'designing-visuals', 'running-projects', 'kontrola-dokumentu', 'first-reader', 'prompt-architect', 'nano-banana-prompting', 'making-skills', 'thinking-out-loud'];
   const DAYS = { 'denně': 'daily', 'po': 'Mon', 'pondělí': 'Mon', 'út': 'Tue', 'úterý': 'Tue', 'st': 'Wed', 'středa': 'Wed', 'čt': 'Thu', 'čtvrtek': 'Thu', 'pá': 'Fri', 'pátek': 'Fri', 'so': 'Sat', 'sobota': 'Sat', 'ne': 'Sun', 'neděle': 'Sun' };
   const day = k => k.replace(/^\S+/, w => DAYS[w] || w);
-  function fillCounts() { if (R) document.querySelectorAll('[data-n]').forEach(e => e.textContent = R.counts[e.dataset.n]); }
+  function fillCounts() {
+    if (!R) return;
+    document.querySelectorAll('[data-n]').forEach(e => e.textContent = R.counts[e.dataset.n]);
+    const v = document.getElementById('ver'), d = R.updated && R.updated.split('-');
+    if (v && d) v.textContent = lang === 'en' ? 'updated ' + new Date(R.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'aktualizace ' + (+d[2]) + '. ' + (+d[1]) + '. ' + d[0];
+  }
   function body(kind) {
     const l = L[lang], t = o => lang === 'en' ? (o.en || o.cs) : o.cs, a = (u, x) => `<a href="${u}" target="_blank" rel="noopener">${x}</a>`;
     const box = (dir, n, sub, items, url) => `<div class="hd"><b>~/${dir}</b><span>${n}</span></div><p class="sub">${sub}</p><ul>` +
