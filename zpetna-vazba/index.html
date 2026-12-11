@@ -70,11 +70,14 @@
   <section class="claude" id="claude" aria-live="polite">
     <h2>Onboarding nejlíp shrne tvůj Claude</h2>
     <p>Ví, co spolu nastavili a kde to drhlo. Napiš mu tohle: zeptá se tě pár klikacími otázkami, ukáže ti celý text a pošle ho jako issue na GitHub, až řekneš ano.</p>
-    <pre id="prompt">Chci dát Kubovi Novákovi zpětnou vazbu k jeho repu a onboardingu. Postupuj podle ZPETNA-VAZBA.md v https://github.com/kuba-rndm/kuba-claude_shared (část A, nebo B, když jsem pokročilý): zeptej se mě klikacími otázkami, přidej, co jsi viděl ty, ukaž mi celý text a pošli ho jako issue na GitHub, až řeknu ano. Když GitHub nemám, dej mi text k vložení na git.kubanovak.cz/zpetna-vazba.</pre>
+    <pre id="prompt">Chci dát Kubovi Novákovi zpětnou vazbu k jeho repu a onboardingu. Postupuj podle ZPETNA-VAZBA.md v https://github.com/kuba-rndm/kuba-claude_shared (část A, nebo B, když jsem pokročilý): zeptej se mě klikacími otázkami, přidej, co jsi viděl ty, ukaž mi celý text a pošli ho jako issue na GitHub, až řeknu ano. Když GitHub nemám, dej mi text k vložení na git.kubanovak.cz/zpetna-vazba (odtud jde poslat mailem).</pre>
     <div class="row"><button class="btn" type="button" id="copyPrompt">Zkopírovat pro Clauda</button><span class="note">K webu níž stačí pár kliknutí, nepovinné.</span></div>
   </section>
 
   <div class="card">
+    <div class="q"><b>Co děláš za práci?</b><div class="chips" data-q="Práce" data-k="obor" data-o="Design a kreativa|Marketing a texty|Vývoj a data|Provoz, finance, admin|Něco jiného"></div></div>
+    <div class="q"><b>Jak používáš AI</b><div class="chips" data-q="Zkušenost" data-k="zkusenost" data-o="Začínám|Pár věcí týdně|Denně|Denně a mám vlastní nastavení"></div></div>
+    <div class="q"><b>Kterou AI a jaký tarif <small>víc možností</small></b><div class="chips" data-q="AI" data-k="ai" data-multi data-o="Claude zdarma|Claude placený|ChatGPT zdarma|ChatGPT placený|Gemini nebo jiná"></div></div>
     <div class="q"><b>Pochopil/a jsi z webu hned, o co jde?</b><div class="chips" data-q="Pochopil/a z webu" data-k="pochopil" data-o="Hned|Po chvíli|Ne úplně"></div></div>
     <div class="q"><b>Dává ti ten nápad smysl?</b><div class="chips" data-q="Nápad" data-k="napad" data-o="Jo, zkusím to|Zajímavé, ale pro mě ne|Nevím"></div></div>
     <div class="q"><b>Co je na tebe moc <small>víc možností</small></b><div class="chips" data-q="Moc" data-k="moc" data-multi data-o="Moc textu|Moc techniky (git, terminál)|Nevím, co z toho mám mít|Nic"></div></div>
@@ -85,8 +88,8 @@
   </div>
 
   <div class="send">
-    <div class="row"><button class="btn" type="button" id="submit" hidden>Odeslat Kubovi</button><button class="btn" type="button" id="issue">Poslat jako issue na GitHubu</button><button class="btn ghost" type="button" id="copy">Zkopírovat odpovědi</button><span id="status" aria-live="polite"></span></div>
-    <span class="note" id="sendNote">Issue potřebuje účet na GitHubu (otevře se předvyplněné, odešleš ho sám). Bez GitHubu odpovědi zkopíruj a pošli Kubovi přes <a href="https://kubanovak.cz">kubanovak.cz</a>.</span>
+    <div class="row"><button class="btn" type="button" id="submit" hidden>Odeslat Kubovi</button><button class="btn" type="button" id="mail">Poslat mailem</button><button class="btn ghost" type="button" id="issue">Poslat jako issue na GitHubu</button><button class="btn ghost" type="button" id="copy">Zkopírovat odpovědi</button><span id="status" aria-live="polite"></span></div>
+    <span class="note" id="sendNote">Mail se otevře předvyplněný na me@kubanovak.cz, odešleš ho sám. Dlouhý text se zkopíruje a do mailu ho vložíš. Bez poštovní aplikace odpovědi zkopíruj a pošli na tu adresu. GitHub issue je veřejné.</span>
     <div class="done" id="done" hidden><h2>Díky, mám to.</h2><p class="lead">Kuba si to přečte. Kdyby tě napadlo něco dalšího, pošli to klidně znovu.</p></div>
   </div>
 </div>
@@ -122,7 +125,7 @@
   };
   const empty = () => { if (!text().trim()) { $('status').textContent = 'Naklikej aspoň něco, nebo napiš pár vět.'; return true; } $('status').textContent = ''; return false; };
   if (SUBMIT_URL) {
-    $('submit').hidden = false; $('issue').classList.add('ghost');
+    $('submit').hidden = false; $('mail').classList.add('ghost');
     $('sendNote').innerHTML = 'Odpověď přijde rovnou Kubovi, vidí ji jen on. Kdo chce veřejně, může místo toho založit issue na GitHubu.';
   }
   $('submit').addEventListener('click', async () => {
@@ -136,6 +139,13 @@
   });
   $('copyPrompt').addEventListener('click', e => copy($('prompt').textContent, e.currentTarget, 'Zkopírováno, vlož Claudovi'));
   $('copy').addEventListener('click', e => { if (!empty()) copy(text(), e.currentTarget, 'Zkopírováno'); });
+  $('mail').addEventListener('click', () => {
+    if (empty()) return;
+    const who = $('jmeno').value.trim();
+    let body = text() + (who ? `\n\n(${who})` : '');
+    if (encodeURIComponent(body).length > 1800) { copy(body, $('mail'), 'Zkopírováno, vlož do mailu'); body = '(Sem vlož zkopírovaný text: Cmd+V nebo Ctrl+V.)'; }
+    location.href = `mailto:me@kubanovak.cz?subject=${encodeURIComponent('Zpětná vazba: ' + (who || 'web a nápad'))}&body=${encodeURIComponent(body)}`;
+  });
   $('issue').addEventListener('click', () => {
     if (empty()) return;
     const who = $('jmeno').value.trim();

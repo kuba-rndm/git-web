@@ -65,6 +65,7 @@
   .seg button[aria-selected=true] { color: var(--ink); }
   .seg button[aria-selected=true]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--wheel); }
   pre { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 15px/1.5 Inter, -apple-system, system-ui, sans-serif; color: var(--ink); }
+  @media (min-width: 901px) { pre { font-size: 14px; line-height: 1.45; } }
   .act { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
   .note { font-size: 13px; color: var(--ink-3); }
   .note a { color: var(--ink-2); }
@@ -204,22 +205,22 @@
         </div>
         <h2 id="ph" data-en="Read it and copy it to Claude">Přečti a zkopíruj Claudovi</h2>
       </div>
-<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Tohle je sdílené repo Kuby Nováka, jeho pískoviště pro práci s Claudem. Začni rozcestníkem https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (když přiložím ZIP, čti z něj).
+<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Tohle je <b>sdílené repo Kuby Nováka</b>, jeho knihovna a pískoviště pro práci s Claudem. Začni <b>rozcestníkem</b> https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (když přiložím ZIP, čti z něj).
 
-Projdi ho se mnou podle ONBOARDING.md:
-1. Bezpečnost a sdílení: co se spouští, co jde ven, co v repu je a není.
-2. K čemu mi bude: asi 5 věcí sem do chatu a k tomu dokument s podrobným přehledem, co a jak můžu převzít, s odškrtáváním.
-3. Spolu nastavme rozsah implementace a základní preference v komunikaci a tvorbě dokumentů.
+1. <b>Bezpečnost a sdílení</b>: audituj celé repo. Co se spouští, co jde ven, co v repu je a není. <b>Nic nespouštěj a neupravuj bez mého svolení.</b>
+2. <b>K čemu mi bude</b>: cca 5 věcí sem do chatu a k tomu dokument s podrobným přehledem, co a jak můžu převzít, s odškrtáváním.
 
-Nic nespouštěj bez mého ano, nic si nedomýšlej.</pre>
-<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>This is Kuba Novák's shared repo, his sandbox for working with Claude (mostly in Czech). Start here: https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (or my ZIP).
+Podívej se na ONBOARDING.md a nastavme spolu <b>rozsah implementace a základní preference</b> v komunikaci a tvorbě dokumentů.
 
-Go through it with me following ONBOARDING.md:
-1. Security and sharing: what runs, what goes out, what is in.
-2. What it is good for: about 5 things here, plus a document of what I can take over and how, with checkboxes.
-3. Together, set the scope of implementation and my basic preferences for communication and documents.
+Nic si nedomýšlej.</pre>
+<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>This is <b>Kuba Novák's shared repo</b>, his library and sandbox for working with Claude (mostly in Czech). Start with the <b>index</b> https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/PRO-CLAUDA.md (if I attach the ZIP, read from it).
 
-Run nothing without my yes and make nothing up.</pre>
+1. <b>Security and sharing</b>: audit the whole repo. What runs, what goes out, what is in and what is not. <b>Run and change nothing without my permission.</b>
+2. <b>What it is good for</b>: about 5 things here in chat, plus a detailed document of what I can take over and how, with checkboxes.
+
+Look at ONBOARDING.md and let's set the <b>scope of implementation and my basic preferences</b> for communication and documents.
+
+Make nothing up.</pre>
       <div class="act">
         <span class="note" data-en="Just a suggestion, write your own. <a href=&quot;https://github.com/kuba-rndm/kuba-claude_shared&quot;>Repo on GitHub</a>">Jen návrh, klidně napiš po svém. <a href="https://github.com/kuba-rndm/kuba-claude_shared">Repo na GitHubu</a></span>
         <button class="copy" type="button" id="copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-en="Copy">Zkopírovat</span></button>
