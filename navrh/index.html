@@ -34,13 +34,15 @@
   .lang { display: inline-flex; background: rgba(255,255,255,.6); border-radius: 8px; padding: 2px; font-size: 12px; }
   .lang button { font: 500 12px Inter, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
   .lang button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
-  .hero { text-align: center; padding: 10px 24px 0; }
-  .hero h1 { margin: 0; font-size: clamp(40px, 4.6vw, 62px); line-height: 1; letter-spacing: -.045em; font-weight: 700; display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
-  .hero h1 .ph { font-size: 18px; letter-spacing: 0; font-weight: 400; color: var(--ink-3); font-family: Literata, Georgia, serif; font-style: italic; }
-  .hero .def { margin: 12px auto 0; max-width: 720px; font-size: 18px; line-height: 1.4; color: var(--ink); font-weight: 500; }
-  .hero .note { margin: 8px auto 0; max-width: 640px; font-size: 13px; color: var(--ink-3); }
-  .stage { position: relative; flex: 1; padding: 22px 24px 0; }
-  .nodes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; max-width: 1180px; margin: 0 auto; padding: 14px 32px 0; position: relative; z-index: 2; }
+  .hero h1 { margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.06; letter-spacing: -.035em; font-weight: 700; }
+  .hero .def { margin: 12px 0 0; font-size: 17px; color: var(--ink-2); max-width: 640px; }
+  .gloss { background: #fff; border-radius: 16px; padding: 12px 16px 14px; box-shadow: 0 1px 0 var(--card-line), 0 14px 34px rgba(70,50,20,.10); transform: rotate(1deg); font-size: 13px; line-height: 1.45; color: var(--ink-2); margin-top: 4px; }
+  .gloss b { font-size: 20px; letter-spacing: -.02em; color: var(--ink); } .gloss i { font-family: Literata, Georgia, serif; color: var(--ink-3); margin-left: 6px; }
+  .gloss span, .gloss em { display: block; } .gloss span { margin-top: 4px; } .gloss em { margin-top: 6px; font-style: normal; color: var(--ink-3); }
+  .stage { position: relative; flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 22px 32px 0; display: flex; flex-direction: column; }
+  .nodes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+  .side { order: 1; position: relative; z-index: 3; } .main { order: 2; position: relative; z-index: 2; }
   .sec { margin: 0 0 8px; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-3); }
   .tray { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 auto; max-width: 1200px; }
   .card { display: flex; gap: 11px; align-items: center; width: 212px; background: #fff; border: 0; border-radius: 16px; padding: 11px 14px; box-shadow: 0 1px 0 var(--card-line), 0 14px 34px rgba(70,50,20,.10); transition: transform .25s cubic-bezier(.16,1,.3,1); outline: none; }
@@ -72,13 +74,20 @@
   footer .fb { text-align: center; } footer .mail { text-align: right; }
   footer .mail a { color: var(--ink-2); text-decoration: underline; text-decoration-color: #b9b2a4; text-underline-offset: 2px; }
   .motto { quotes: none; font-family: Inter, -apple-system, system-ui, sans-serif; color: var(--ink-3); }
+  @media (min-width: 901px) and (max-width: 1180px) {
+    .stage { display: grid; grid-template-columns: minmax(0, 1fr) 176px; column-gap: 36px; align-items: start; }
+    .main { grid-column: 1; grid-row: 1; order: 0; } .side { grid-column: 2; grid-row: 1; order: 0; padding-top: 34px; }
+    .tray { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 10px; }
+    .sec { text-align: left; } .composer { width: auto; margin: 0; } .ask { margin: 0 0 10px; text-align: left; padding: 0; }
+    .hero { grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; }
+  }
   @media (max-width: 1060px) { .card { width: auto; padding: 9px 14px 9px 10px; } .card .tx > span, .card .tx b i { display: none; } }
   @media (max-height: 840px) and (min-width: 901px) { .stage { padding-top: 14px; } .ask { margin-top: 38px; } pre { font-size: 13px; line-height: 1.45; padding: 10px 14px; } .card { padding: 9px 14px; } }
   @media (max-width: 900px) {
     nav.top { padding: 0 16px; }
-    .hero h1 { font-size: 40px; } .hero .def { font-size: 16px; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 8px 16px 0; } .hero h1 { font-size: 30px; } .hero .def { font-size: 16px; } .gloss { transform: none; }
     .nodes { display: none; }
-    .stage { padding: 18px 14px 0; display: flex; flex-direction: column; }
+    .stage { padding: 18px 14px 0; }
     .ask { margin: 22px auto 10px; }
     .composer { padding: 12px; border-radius: 20px; }
     .act { flex-direction: column; gap: 8px; } .copy { width: 100%; justify-content: center; } .own { max-width: none; text-align: center; }
@@ -133,18 +142,21 @@
 <body>
 <div class="page">
 <nav class="top">
-  <a class="brand" href="https://kubanovak.cz"><span class="dot" id="wheel" aria-hidden="true"></span><span>kubanovak.cz</span></a>
+  <a class="brand" href="/"><span class="dot" id="wheel" aria-hidden="true"></span><span data-en="Kuba's repo">Kubovo repo</span></a>
   <span class="lang" role="group" aria-label="Jazyk / Language"><button type="button" data-lang="cs" aria-pressed="true">CS</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
 </nav>
 
 <div class="hero">
-  <h1><span class="hw" data-en="Kuba's repo">Kubovo repo</span><span class="ph" data-en="/ˈkuːbəz ˈriːpoʊ/">/ˈku·bo·vo ˈre·po/</span></h1>
-  <p class="def" data-en="a collection of know-how for working with Claude by Kuba Novák, designer and creative. Free to use or to take inspiration from. No private things, no clients.">sbírka znalostí designéra a kreativce Kuby Nováka pro práci s Claudem. Volně k využití, nebo jako inspirace. Bez soukromých věcí a klientů.</p>
-  <p class="note" data-en="repo = short for repository, a folder that remembers every change. Not to be confused with Kuba's rap: Kuba hardly raps, so if you are looking for Kuba's rap, you are probably looking for another Kuba.">repo = zkratka pro repozitář, složku, která si pamatuje každou změnu. Nepleť si s Kubovým rapem: Kuba moc nerapuje, takže pokud hledáš Kubův rap, nejspíš hledáš jiného Kubu.</p>
+  <div class="hl">
+    <h1 data-en="A collection of know-how, rules and skills for working with Claude.">Sbírka znalostí, pravidel a schopností pro práci s Claudem.</h1>
+    <p class="def" data-en="By Kuba Novák, designer and creative. Free to use or to take inspiration from. No private things, no clients.">Od Kuby Nováka, designéra a kreativce. Volně k využití, nebo jako inspirace. Bez soukromých věcí a klientů.</p>
+  </div>
+  <aside class="gloss" id="gloss"><b data-en="repo">repo</b> <i data-en="/ˈriː·poʊ/">/ˈre·po/</i><span data-en="short for repository, a folder that remembers every change.">zkratka pro repozitář, složku, která si pamatuje každou změnu.</span><em data-en="Not to be confused with Kuba's rap: Kuba hardly raps, so if you are looking for Kuba's rap, you are probably looking for another Kuba.">Nepleť si s Kubovým rapem: Kuba moc nerapuje, takže pokud hledáš Kubův rap, nejspíš hledáš jiného Kubu.</em></aside>
 </div>
 
+<svg class="nodes" id="nodes" aria-hidden="true"></svg>
 <div class="stage" id="stage">
-  <svg class="nodes" id="nodes" aria-hidden="true"></svg>
+  <div class="side">
   <div class="sec" data-en="What is inside">Co je uvnitř</div>
   <div class="tray">
       <a class="card c1" href="https://github.com/kuba-rndm/kuba-claude_shared/tree/main/.claude/skills" target="_blank" rel="noopener" data-pop="skills" tabindex="0"><span class="ic" style="background:linear-gradient(160deg,#ffb347,#ff7a3d)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="tx"><b><span data-en="Skills">Skilly</span><i data-n="skills"></i></b><span data-en="one-job recipes">návody na jednu práci</span></span></a>
@@ -153,7 +165,9 @@
       <a class="card c4" href="https://github.com/kuba-rndm/kuba-claude_shared/tree/main/routines" target="_blank" rel="noopener" data-pop="auto" tabindex="0"><span class="ic" style="background:linear-gradient(160deg,#a1a1a6,#636366)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span class="tx"><b><span data-en="Automation">Automatizace</span><i data-n="routines"></i></b><span data-en="routines, only with your yes">rutiny, jen s tvým ano</span></span></a>
       <a class="card c5" href="https://github.com/kuba-rndm/kuba-claude_shared/blob/main/ONBOARDING.md" target="_blank" rel="noopener" data-pop="onb" tabindex="0"><span class="ic" style="background:linear-gradient(160deg,#ff8ac4,#e5402f)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span><span class="tx"><b><span data-en="Onboarding">Onboarding</span><i>10 min</i></b><span data-en="you pick what fits">vyberete, co se hodí</span></span></a>
   </div>
+  </div>
 
+  <div class="main">
   <p class="ask" data-en="If it interests you, send your Claude (or another LLM) a prompt like this:">Jestli tě to zajímá, pošli svému Claudovi (nebo jinému LLM) třeba tenhle prompt:</p>
   <section class="composer" id="composer" aria-label="Prompt">
     <div class="bar">
@@ -163,9 +177,9 @@
       </div>
       <span class="ver" id="ver"></span>
     </div>
-<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Tohle je <b>sdílené repo Kuby Nováka</b>, jeho knihovna a pískoviště pro práci s Claudem: https://github.com/kuba-rndm/kuba-claude_shared
+<pre id="kit-cs" role="tabpanel" aria-labelledby="tab-cs">Tohle je <b>sdílené repo Kuby Nováka</b>, jeho knihovna a pravidla pro práci s Claudem: https://github.com/kuba-rndm/kuba-claude_shared
 
-<b>Projdi ho se mnou po krocích:</b>
+<b>Projdi ho a zaměř se na:</b>
 
 <b>1. Bezpečnost a sdílení</b>
 Audituj celé repo: co se spouští, co jde ven, co v repu je a není. <b>Nic nespouštěj a neupravuj bez mého svolení.</b>
@@ -175,9 +189,9 @@ Cca 5 věcí sem do chatu a k tomu dokument s podrobným přehledem, co a jak m�
 
 <b>3. Rozsah a preference</b>
 Podívej se na ONBOARDING.md a <b>nastavme spolu rozsah implementace a základní preference</b> v komunikaci a tvorbě dokumentů.</pre>
-<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>This is <b>Kuba Novák's shared repo</b>, his library and sandbox for working with Claude (mostly in Czech): https://github.com/kuba-rndm/kuba-claude_shared
+<pre id="kit-en" role="tabpanel" aria-labelledby="tab-en" hidden>This is <b>Kuba Novák's shared repo</b>, his library and rules for working with Claude (mostly in Czech): https://github.com/kuba-rndm/kuba-claude_shared
 
-<b>Go through it with me, step by step:</b>
+<b>Go through it and focus on:</b>
 
 <b>1. Security and sharing</b>
 Audit the whole repo: what runs, what goes out, what is in and what is not. <b>Run and change nothing without my permission.</b>
@@ -197,6 +211,7 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
     <a href="https://github.com/kuba-rndm/kuba-claude_shared" data-en="GitHub">GitHub</a>
     <a href="https://github.com/kuba-rndm/kuba-claude_shared/archive/refs/heads/main.zip" data-en="ZIP (11 MB)">ZIP (11 MB)</a>
     <span class="help" data-en="ChatGPT, Gemini or low limits? <a href=&quot;https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/LEHKA-CESTA.md&quot;>Paste this one text instead</a> (Czech).">ChatGPT, Gemini nebo málo limitů? <a href="https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/LEHKA-CESTA.md">Vlož místo toho tenhle jeden text.</a></span>
+  </div>
   </div>
 </div>
 
@@ -314,17 +329,23 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
   document.addEventListener('click', e => { if (openEl && !pop.contains(e.target) && !openEl.contains(e.target)) closePop(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
   addEventListener('scroll', closePop, { passive: true });
-  // Dotted nodes from each card down to the top edge of the prompt (not on phones).
+  // Dotted nodes: cards to the prompt (down on wide screens, sideways when the cards stand beside it) and the "repo" note to the headline.
   function drawNodes() {
-    const svg = document.getElementById('nodes'), st = document.getElementById('stage'), cp = document.getElementById('composer');
+    const svg = document.getElementById('nodes'), pg = document.querySelector('.page');
     if (!svg || matchMedia('(max-width: 900px)').matches) { if (svg) svg.innerHTML = ''; return; }
-    const sr = st.getBoundingClientRect(), cr = cp.getBoundingClientRect(), cards = [...document.querySelectorAll('.card')];
+    const pr = pg.getBoundingClientRect(), cr = document.getElementById('composer').getBoundingClientRect();
+    const cards = [...document.querySelectorAll('.card')], side = document.querySelector('.side').getBoundingClientRect().left >= cr.right - 5;
+    const path = (x1, y1, x2, y2, hz) => { const m = hz ? (x1 + x2) / 2 : (y1 + y2) / 2;
+      return `<path d="M${x1} ${y1} C${hz ? m : x1} ${hz ? y1 : m} ${hz ? m : x2} ${hz ? y2 : m} ${x2} ${y2}" fill="none" stroke="#d6cdbb" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="${x2}" cy="${y2}" r="4" fill="#c96442"/><circle cx="${x1}" cy="${y1}" r="3" fill="#b9b2a4"/>`; };
     let h = '';
     cards.forEach((c, i) => {
-      const r = c.getBoundingClientRect(), x1 = r.left + r.width / 2 - sr.left, y1 = r.bottom - sr.top;
-      const x2 = cr.left - sr.left + cr.width * (i + 1) / (cards.length + 1), y2 = cr.top - sr.top, my = (y1 + y2) / 2;
-      h += `<path d="M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}" fill="none" stroke="#d6cdbb" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="${x2}" cy="${y2}" r="4" fill="#c96442"/><circle cx="${x1}" cy="${y1}" r="3" fill="#b9b2a4"/>`;
+      const r = c.getBoundingClientRect(), f = (i + 1) / (cards.length + 1);
+      h += side ? path(r.left - pr.left, r.top + r.height / 2 - pr.top, cr.right - pr.left, cr.top - pr.top + cr.height * f, true)
+                : path(r.left + r.width / 2 - pr.left, r.bottom - pr.top, cr.left - pr.left + cr.width * f, cr.top - pr.top, false);
     });
+    const g = document.getElementById('gloss').getBoundingClientRect(), t = document.querySelector('.hero h1'), rg = document.createRange();
+    rg.selectNodeContents(t); const rs = rg.getClientRects(), last = rs[rs.length - 1];
+    if (last && g.left > last.right) h += path(g.left - pr.left, g.top + 26 - pr.top, last.right + 8 - pr.left, last.top + last.height / 2 - pr.top, true);
     svg.innerHTML = h;
   }
   addEventListener('resize', drawNodes); addEventListener('load', drawNodes);
