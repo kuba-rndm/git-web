@@ -39,6 +39,9 @@
   .lang button { font: 500 12px Inter, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
   .lang button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
   .hero { max-width: 1180px; width: 100%; margin: 0 auto; padding: 6px 32px 0; position: relative; z-index: 2; }
+  /* Kuba 13. 12.: the title and line centred, as wide as the prompt box */
+  .hero { max-width: 704px; text-align: center; } .hero h1 { margin-inline: auto; font-size: clamp(30px, 3vw, 40px); } .hero .def { margin-inline: auto; }
+  .seg button { white-space: nowrap; } @media (max-width: 520px) { .bar .ver { display: none; } }
   .hero h1 { margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.06; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; max-width: 980px; }
   .hero .def { margin: 12px 0 0; font-size: 17px; color: var(--ink-2); max-width: 640px; }
   .gloss { position: absolute; left: -4px; top: calc(100% + 6px); z-index: 60; width: 300px; background: #fff; border-radius: 16px; padding: 12px 16px 14px; box-shadow: 0 1px 0 var(--card-line), 0 14px 34px rgba(70,50,20,.14); font-size: 12px; line-height: 1.45; color: var(--ink-2);
