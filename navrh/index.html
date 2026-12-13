@@ -25,22 +25,23 @@
     --wheel:conic-gradient(#f6c431,#ff8a3d,#e5402f,#ff7eb6,#8b5cf6,#2753d8,#7cc4ff,#1a9a5c,#f6c431); --clay:#c96442; --clay-2:#b5573a; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
   a { color: var(--ink); text-decoration: none; border-bottom: 1px solid #c7c2b6; } a:hover { border-color: var(--ink); }
   a.elf, .pop a, .card { border-bottom: 0; }
   .page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; position: relative; }
   nav.top { display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 32px; }
+  nav.top { position: relative; z-index: 70; }
   .bw { position: relative; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; font: 700 16px Inter, system-ui, sans-serif; letter-spacing: -.02em; color: var(--ink); border: 0; background: none; padding: 6px 0; cursor: help; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font: 700 17px Inter, system-ui, sans-serif; letter-spacing: -.02em; color: var(--ink); border: 0; background: none; padding: 6px 0; cursor: help; }
   .brand u { text-decoration: underline dotted #b9b2a4; text-underline-offset: 4px; }
   .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--wheel); flex: none; cursor: pointer; }
   .lang { display: inline-flex; background: rgba(255,255,255,.6); border-radius: 8px; padding: 2px; font-size: 12px; }
   .lang button { font: 500 12px Inter, system-ui, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 4px 10px; border-radius: 6px; cursor: pointer; }
   .lang button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.1); }
-  .hero { max-width: 1180px; width: 100%; margin: 0 auto; padding: 14px 32px 0; position: relative; z-index: 2; }
-  .hero h1 { margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.06; letter-spacing: -.035em; font-weight: 700; }
+  .hero { max-width: 1180px; width: 100%; margin: 0 auto; padding: 6px 32px 0; position: relative; z-index: 2; }
+  .hero h1 { margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.06; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; max-width: 980px; }
   .hero .def { margin: 12px 0 0; font-size: 17px; color: var(--ink-2); max-width: 640px; }
-  .gloss { position: absolute; left: -4px; top: calc(100% + 6px); z-index: 60; width: 300px; background: #fff; border-radius: 16px; padding: 12px 16px 14px; box-shadow: 0 1px 0 var(--card-line), 0 14px 34px rgba(70,50,20,.14); font-size: 13px; line-height: 1.45; color: var(--ink-2);
+  .gloss { position: absolute; left: -4px; top: calc(100% + 6px); z-index: 60; width: 300px; background: #fff; border-radius: 16px; padding: 12px 16px 14px; box-shadow: 0 1px 0 var(--card-line), 0 14px 34px rgba(70,50,20,.14); font-size: 12px; line-height: 1.45; color: var(--ink-2);
     opacity: 0; transform: translateY(-4px) rotate(-1deg); pointer-events: none; transition: opacity .18s ease, transform .3s cubic-bezier(.16,1,.3,1); }
   .bw:hover .gloss, .bw:focus-within .gloss, .bw.open .gloss { opacity: 1; transform: rotate(-1deg); pointer-events: auto; }
   .gloss b { font-size: 20px; letter-spacing: -.02em; color: var(--ink); } .gloss i { font-family: Literata, Georgia, serif; color: var(--ink-3); margin-left: 6px; }
@@ -53,27 +54,27 @@
   .card:hover, .card.on, .card:focus-visible { transform: translateY(-3px); }
   .card .ic { width: 28px; height: 28px; flex: none; border-radius: 8px; display: grid; place-items: center; }
   .card .tx { line-height: 1.3; min-width: 0; }
-  .card .tx b { display: flex; align-items: baseline; gap: 6px; font-weight: 600; font-size: 14.5px; white-space: nowrap; }
-  .card .tx b i { font-style: normal; font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
-  .card .tx > span { display: block; font-size: 12.5px; color: var(--ink-3); }
-  .ask { position: relative; z-index: 2; margin: 46px auto 10px; text-align: center; font-size: 15px; font-weight: 600; letter-spacing: -.01em; max-width: 640px; padding: 0 12px; }
+  .card .tx b { display: flex; align-items: baseline; gap: 6px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .card .tx b i { font-style: normal; font-weight: 500; font-size: 12px; color: var(--ink-3); }
+  .card .tx > span { display: block; font-size: 12px; color: var(--ink-3); }
+  .ask { position: relative; z-index: 2; margin: 34px auto 10px; text-align: center; font-size: 14px; font-weight: 600; letter-spacing: -.01em; max-width: 640px; padding: 0 12px; }
   .composer { position: relative; z-index: 2; width: 640px; max-width: 100%; margin: 0 auto; background: var(--panel); border-radius: 22px; padding: 12px 16px 14px; }
   .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px; }
   .seg { display: inline-flex; background: rgba(255,255,255,.6); border-radius: 9px; padding: 2px; }
-  .seg button { font: 500 13px Inter, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 5px 14px; border-radius: 7px; cursor: pointer; }
+  .seg button { font: 500 12px Inter, sans-serif; border: 0; background: none; color: var(--ink-3); padding: 5px 14px; border-radius: 7px; cursor: pointer; }
   .seg button[aria-selected=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-  .ver { font-size: 12.5px; color: var(--ink-3); }
-  pre { margin: 0; background: #fff; border-radius: 14px; padding: 12px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 13.5px/1.5 Inter, -apple-system, system-ui, sans-serif; color: var(--ink-2); }
+  .ver { font-size: 12px; color: var(--ink-3); }
+  pre { margin: 0; background: #fff; border-radius: 14px; padding: 12px 16px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 14px/1.42 Inter, -apple-system, system-ui, sans-serif; color: var(--ink-2); }
   pre b { color: var(--ink); font-weight: 600; }
-  pre .ln { color: var(--ink-3); font-size: 12.5px; }
+  pre .ln { color: var(--ink-3); font-size: 12px; }
   .act { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 12px; }
-  .own { font-size: 12.5px; color: var(--ink-3); max-width: 150px; line-height: 1.35; }
+  .own { font-size: 12px; color: var(--ink-3); max-width: 150px; line-height: 1.35; }
   .copy { display: inline-flex; align-items: center; gap: 9px; border: 0; border-radius: 999px; background: var(--clay); color: #fff; font: 500 17px Inter, system-ui, sans-serif; padding: 12px 28px; min-height: 44px; cursor: pointer; transition: background .2s, transform .1s; }
   .copy:hover { background: var(--clay-2); } .copy:active { transform: scale(.97); }
-  .copied { display: block; min-height: 16px; margin-top: 2px; font-size: 13px; color: var(--ink-3); text-align: center; }
+  .copied { display: block; min-height: 16px; margin-top: 2px; font-size: 12px; color: var(--ink-3); text-align: center; }
   .row { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 6px auto 0; padding: 0 20px; font-size: 14px; }
-  .facts { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--ink-3); }
-  .row .help { flex-basis: 100%; text-align: center; font-size: 13px; color: var(--ink-3); }
+  .facts { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--ink-3); }
+  .row .help { flex-basis: 100%; text-align: center; font-size: 12px; color: var(--ink-3); }
   .row .help a { color: var(--ink-2); }
   footer { position: relative; max-width: 1080px; margin: 0 auto; width: 100%; padding: 10px 32px 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; font-size: 12px; color: var(--ink-3); }
   footer a { color: var(--ink-3); border: 0; } footer a:hover { color: var(--ink); }
@@ -87,10 +88,10 @@
     .composer { width: auto; margin: 0; } .ask { margin: 0 0 10px; text-align: left; padding: 0; }
   }
   @media (max-width: 1060px) { .card { width: auto; padding: 9px 14px 9px 10px; } .card .tx > span, .card .tx b i { display: none; } }
-  @media (max-height: 840px) and (min-width: 901px) { .stage { padding-top: 14px; } .ask { margin-top: 38px; } pre { font-size: 13px; line-height: 1.45; padding: 10px 14px; } .card { padding: 9px 14px; } }
+  @media (max-height: 840px) and (min-width: 901px) { .stage { padding-top: 10px; } .ask { margin-top: 22px; } .hero .def { margin-top: 8px; } .bar { margin-bottom: 8px; } pre { font-size: 14px; line-height: 1.4; padding: 10px 14px; } .card { padding: 9px 14px; } }
   @media (max-width: 900px) {
     nav.top { padding: 0 16px; }
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 8px 16px 0; } .hero h1 { font-size: 30px; } .hero .def { font-size: 16px; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 8px 16px 0; } .hero h1 { font-size: 30px; } .hero .def { font-size: 17px; }
     .nodes { display: none; }
     .stage { padding: 18px 14px 0; }
     .ask { margin: 22px auto 10px; }
@@ -120,10 +121,11 @@
   .elf:hover .bk, .elf:focus-visible .bk { translate: 4px -10px; transition-delay: .38s; --d: 3.6s; --r: -5deg; --w: .7s; }
   .elf:hover .br, .elf:focus-visible .br { translate: 6px -22px; transition-delay: .46s; --d: 3.1s; --r: 10deg; --w: .5s; }
   @keyframes bob { 50% { transform: translateY(-5px) rotate(var(--r, 0deg)); } }
-  .elf .tip { position: absolute; right: 30px; width: 176px; bottom: 3px; text-align: center; font-size: 13px; font-weight: 500; color: #2753d8; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .3s .5s, transform .5s .5s cubic-bezier(.16,1,.3,1); }
+  .elf .tip { position: absolute; right: 30px; width: 176px; bottom: 3px; text-align: center; font-size: 12px; font-weight: 500; color: #2753d8; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .3s .5s, transform .5s .5s cubic-bezier(.16,1,.3,1); }
   .elf:hover .tip, .elf:focus-visible .tip { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .elf .pile, .elf .pile img, .elf .glow, .elf .tip, .polaroid { transition: none; } .elf:hover .pile img { animation: none; } }
   @media (hover: none), (max-width: 900px) { .elf { display: none; } }
+  @media (max-width: 1112px) { .elf { right: 0; } }
 
   /* Small white terminal box from the number slip (Kuba, 9. 12.: "malý ala terminál (bílý)", max 10 points). */
   .pop { position: fixed; z-index: 50; width: 252px; padding: 10px 14px 11px; border-radius: 12px; background: #fff; color: var(--ink);
@@ -134,7 +136,7 @@
   .pop.show { opacity: 1; transform: none; pointer-events: auto; }
   .pop .hd { display: flex; justify-content: space-between; gap: 8px; color: var(--ink-3); margin-bottom: 3px; }
   .pop .hd b { color: var(--ink); font-weight: 600; }
-  .pop .sub { margin: 0 0 6px; color: var(--ink-2); font-family: Inter, system-ui, sans-serif; font-size: 13px; line-height: 1.4; }
+  .pop .sub { margin: 0 0 6px; color: var(--ink-2); font-family: Inter, system-ui, sans-serif; font-size: 12px; line-height: 1.4; }
   .pop ul { list-style: none; margin: 0; padding: 0; }
   .pop li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pop li::before { content: "› "; color: var(--clay); }
@@ -154,7 +156,7 @@
 
 <div class="hero">
   <div class="hl">
-    <h1 data-en="A collection of know-how, rules and skills for working&nbsp;with Claude.">Sbírka znalostí, pravidel a schopností pro&nbsp;práci s Claudem.</h1>
+    <h1 data-en="A collection of know-how, rules and skills for working&nbsp;with Claude.">Sbírka znalostí, pravidel a schopností pro&nbsp;práci s&nbsp;Claudem.</h1>
     <p class="def" data-en="By Kuba Novák, designer and creative. Free to use or to take inspiration from.<br>No private things, no clients.">Od Kuby Nováka, designéra a kreativce. Volně k využití, nebo jako inspirace.<br>Bez soukromých věcí a klientů.</p>
   </div>
 
@@ -173,7 +175,7 @@
   </div>
 
   <div class="main">
-  <p class="ask" data-en="If it interests you, send your Claude (or another LLM) a prompt like this:">Jestli tě to zajímá, pošli svému Claudovi (nebo jinému LLM) třeba tenhle prompt:</p>
+  <p class="ask" data-en="If it interests you, send your AI this text:">Jestli tě to zajímá, pošli svému AI tenhle text:</p>
   <section class="composer" id="composer" aria-label="Prompt">
     <div class="bar">
       <div class="seg" role="tablist" aria-label="Jaké AI používáš" data-en-label="Which AI do you use">
@@ -246,15 +248,22 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
   // Two languages: elements with data-en swap their HTML; the CS version is stored on first switch.
   // Czech by default (Kuba, 9. 12.); English only after a click on EN (remembered) or ?lang=en.
   const T = {
-    cs: { title: 'Kubovo repo: sbírka znalostí pro práci s Claudem', done: 'Zkopírováno, vlož do Clauda.', touch: 'Ťukni na čísla na lístečku a uvidíš seznamy.' },
-    en: { title: "Kuba's repo: a collection of know-how for working with Claude", done: 'Copied, paste into Claude.', touch: 'Tap the numbers on the slip to see the lists.' }
+    cs: { title: 'Kubovo repo: sbírka znalostí pro práci s Claudem', done: 'Zkopírováno, vlož do Clauda.', doneL: 'Zkopírováno, vlož celé do chatu.', copyL: 'Zkopírovat celý text', len: n => 'Celý text má ' + n + ' znaků. Když se kopírování nepovede, <a href="' + LIGHT + '">otevři ho tady</a>.', touch: 'Ťukni na čísla na lístečku a uvidíš seznamy.' },
+    en: { title: "Kuba's repo: a collection of know-how for working with Claude", done: 'Copied, paste into Claude.', doneL: 'Copied, paste all of it into the chat.', copyL: 'Copy the whole text', len: n => 'The whole text has ' + n + ' characters. If copying fails, <a href="' + LIGHT + '">open it here</a>.', touch: 'Tap the numbers on the slip to see the lists.' }
   };
-  let lang = 'cs', active = 'kit-cs', ready = false;
+  const LIGHT = 'https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/LEHKA-CESTA.md';
+  let lang = 'cs', mode = 'claude', active = 'kit-cs', ready = false, light = '';
   const tabs = document.querySelectorAll('.seg button');
   const touch = () => matchMedia('(hover: none)').matches;
-  function showKit(id) {
-    active = id;
-    tabs.forEach(o => { const on = o.getAttribute('aria-controls') === id; o.setAttribute('aria-selected', on); document.getElementById(o.getAttribute('aria-controls')).hidden = !on; });
+  // Switch "Mám Claude" / "ChatGPT, Gemini": Claude gets the prompt (in the page language), the others the one-text light path.
+  function showKit() {
+    active = mode === 'light' ? 'kit-light' : (lang === 'en' ? 'kit-en' : 'kit-cs');
+    ['kit-cs', 'kit-en', 'kit-light'].forEach(id => document.getElementById(id).hidden = id !== active);
+    tabs.forEach(o => o.setAttribute('aria-selected', o.dataset.mode === mode));
+    const lb = document.querySelector('#copy span'); if (lb.dataset.cs === undefined) lb.dataset.cs = lb.innerHTML;
+    lb.innerHTML = mode === 'light' ? T[lang].copyL : (lang === 'en' ? lb.dataset.en : lb.dataset.cs);
+    document.querySelector('.own').style.visibility = mode === 'light' ? 'hidden' : '';
+    document.getElementById('lightlen').innerHTML = light ? T[lang].len(light.length.toLocaleString(lang === 'en' ? 'en-GB' : 'cs-CZ')) : '';
     document.getElementById('copied').textContent = '';
   }
   function setLang(l) {
@@ -266,11 +275,17 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
       el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.cs;
     });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
-    showKit(l === 'en' ? 'kit-en' : 'kit-cs');
+    showKit();
     if (ready) { fillCounts(); closePop(); drawNodes(); }
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.lang); try { localStorage.setItem('lang-choice', b.dataset.lang); } catch {} }));
-  tabs.forEach(t => t.addEventListener('click', () => showKit(t.getAttribute('aria-controls'))));
+  tabs.forEach(t => t.addEventListener('click', () => { mode = t.dataset.mode; showKit(); }));
+  // The light path is fetched from the shared repo, so the copy is always the current export.
+  fetch(LIGHT).then(r => r.ok ? r.text() : Promise.reject()).then(t => { light = t; showKit(); }).catch(() => {});
+  // Kubovo repo: the gloss is a tooltip on hover and focus, a tap toggles it on touch.
+  const bw = document.getElementById('bw'), bb = bw.querySelector('.brand');
+  bb.addEventListener('click', e => { e.stopPropagation(); bw.classList.toggle('open'); bb.setAttribute('aria-expanded', bw.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!bw.contains(e.target)) { bw.classList.remove('open'); bb.setAttribute('aria-expanded', 'false'); } });
   let start = /[?&#]lang=en|#en$/.test(location.href) ? 'en' : null;
   if (!start) { try { start = localStorage.getItem('lang-choice'); } catch {} }
 
@@ -345,7 +360,7 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
   pop.addEventListener('pointerenter', () => clearTimeout(hideT));
   pop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !touch()) later(); });
   document.addEventListener('click', e => { if (openEl && !pop.contains(e.target) && !openEl.contains(e.target)) closePop(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closePop(); document.getElementById('bw').classList.remove('open'); } });
   addEventListener('scroll', closePop, { passive: true });
   // Dotted nodes: cards to the prompt (down on wide screens, sideways when the cards stand beside it) and the "repo" note to the headline.
   function drawNodes() {
@@ -361,9 +376,6 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
       h += side ? path(r.left - pr.left, r.top + r.height / 2 - pr.top, cr.right - pr.left, cr.top - pr.top + cr.height * f, true)
                 : path(r.left + r.width / 2 - pr.left, r.bottom - pr.top, cr.left - pr.left + cr.width * f, cr.top - pr.top, false);
     });
-    const g = document.getElementById('gloss').getBoundingClientRect(), t = document.querySelector('.hero h1'), rg = document.createRange();
-    rg.selectNodeContents(t); const rs = rg.getClientRects(), last = rs[rs.length - 1];
-    if (last && g.left > last.right) h += path(g.left - pr.left, g.top + 26 - pr.top, last.right + 8 - pr.left, last.top + last.height / 2 - pr.top, true);
     svg.innerHTML = h;
   }
   addEventListener('resize', drawNodes); addEventListener('load', drawNodes);
@@ -407,10 +419,11 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
   }
 
   document.getElementById('copy').addEventListener('click', async () => {
-    const el = document.getElementById(active);
-    try { await navigator.clipboard.writeText(el.textContent); }
+    const el = document.getElementById(active), lt = active === 'kit-light';
+    if (lt && !light) { location.href = LIGHT; return; }
+    try { await navigator.clipboard.writeText(lt ? light : el.textContent); }
     catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
-    document.getElementById('copied').textContent = T[lang].done;
+    document.getElementById('copied').textContent = lt ? T[lang].doneL : T[lang].done;
     kick(1600);
   });
 </script>
