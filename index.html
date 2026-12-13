@@ -74,6 +74,7 @@
   .copied { display: block; min-height: 16px; margin-top: 2px; font-size: 12px; color: var(--ink-3); text-align: center; }
   .row { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 6px auto 0; padding: 0 20px; font-size: 14px; }
   .facts { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--ink-3); }
+  .litebtn { font: 600 12px Inter, system-ui, sans-serif; color: var(--clay); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
   .row .help { flex-basis: 100%; text-align: center; font-size: 12px; color: var(--ink-3); }
   .row .help a { color: var(--ink-2); }
   footer { position: relative; max-width: 1080px; margin: 0 auto; width: 100%; padding: 10px 32px 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; font-size: 12px; color: var(--ink-3); }
@@ -219,22 +220,29 @@ About 5 things here in chat, plus a detailed document of what I can take over an
 
 <b>3. Scope and preferences</b>
 Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic preferences</b> for communication and documents.</pre>
-<pre id="kit-light" role="tabpanel" aria-labelledby="tab-light" hidden><b data-en="One text for ChatGPT, Gemini or when you are low on limits">Jeden text pro ChatGPT, Gemini nebo když ti docházejí limity</b>
-<span data-en="Your AI does not have to open anything. Paste the whole text into the chat and it goes in small steps, with a short summary after each one, so you can carry on tomorrow (the text is in Czech).">AI nemusí nic otevírat. Vlož celý text do chatu a jde se po malých krocích, po každém krátké shrnutí, takže můžeš pokračovat i zítra.</span>
+<pre id="kit-light" role="tabpanel" aria-labelledby="tab-light" hidden><span data-en="This is &lt;b&gt;Kuba Novák's shared repo&lt;/b&gt;, his library and rules for working with AI (mostly in Czech): https://github.com/kuba-rndm/kuba-claude_shared">Tohle je <b>sdílené repo Kuby Nováka</b>, jeho knihovna a pravidla pro práci s AI: https://github.com/kuba-rndm/kuba-claude_shared</span>
 
-<b data-en="What it does with you:">Co s tebou udělá:</b>
-<span data-en="1. Safety and who you are: what you do, which AI and plan you use.
-2. Picks 3 to 5 of the skills for your work and tries one on your text.
-3. Shows where to put them in ChatGPT, Gemini or Claude.
-4. Offers 6 rules for working together, memory and the end.">1. Bezpečnost a kdo jsi: co děláš, jaké AI a tarif používáš.
-2. Vybere 3 až 5 skillů pro tvou práci a jeden hned zkusí na tvém textu.
-3. Ukáže, kam je dát v ChatGPT, Gemini nebo Claudovi.
-4. Nabídne 6 pravidel spolupráce, paměť a závěr.</span>
+<span data-en="&lt;b&gt;First, honestly:&lt;/b&gt; can you open it and read its files (not just the README)? If not, say so straight away and make nothing up; I will paste you one text with everything you need."><b>Nejdřív upřímně:</b> umíš ho otevřít a číst jeho soubory (nejen README)? Když ne, řekni to hned a nic si nedomýšlej, vložím ti jeden text se vším potřebným.</span>
 
-<span class="ln" id="lightlen"></span></pre>
+<span data-en="&lt;b&gt;1. Safety and sharing&lt;/b&gt;
+What runs, what goes out, what is in and what is not. &lt;b&gt;Run and change nothing without my permission.&lt;/b&gt;
+
+&lt;b&gt;2. What it is good for&lt;/b&gt;
+Ask me what I do and which AI and plan I use, then pick 3 to 5 things for me, with checkboxes.
+
+&lt;b&gt;3. How to take it over&lt;/b&gt;
+Where to put it in my AI (projects, custom GPT, Gem or instructions) and how to try it today."><b>1. Bezpečnost a sdílení</b>
+Co se spouští, co jde ven, co v repu je a není. <b>Nic nespouštěj a neupravuj bez mého svolení.</b>
+
+<b>2. K čemu mi bude</b>
+Zeptej se, co dělám a jaké AI a tarif používám, a vyber mi 3 až 5 věcí s odškrtáváním.
+
+<b>3. Jak to převzít</b>
+Kam to dát v mém AI (projekt, vlastní GPT, Gem nebo instrukce) a jak to dnes vyzkoušet.</span></pre>
     <div class="act"><button class="copy" type="button" id="copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-en="Copy">Zkopírovat</span></button><span class="own" data-en="or write your own, this is only a suggestion">nebo napiš po svém, tohle je jen návrh</span></div>
     <span class="copied" id="copied" aria-live="polite"></span>
   </section>
+  <p class="facts lite" id="lite" hidden><span data-en="Not working?">Nejde to?</span> <button type="button" class="litebtn" id="litebtn" data-en="Copy the whole text">Zkopíruj celý text</button> <span id="lightlen"></span></p>
   <p class="facts" data-en="10 minutes · nothing is sent anywhere · nothing runs without your yes · a browser is enough">10 minut · nic se nikam neposílá · nic se nespustí bez tvého ano · stačí prohlížeč</p>
 
   <div class="row">
@@ -259,8 +267,8 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
   // Two languages: elements with data-en swap their HTML; the CS version is stored on first switch.
   // Czech by default (Kuba, 9. 12.); English only after a click on EN (remembered) or ?lang=en.
   const T = {
-    cs: { title: 'Kubovo repo: sbírka znalostí pro práci s Claudem', done: 'Zkopírováno, vlož do Clauda.', doneL: 'Zkopírováno, vlož celé do chatu.', copyL: 'Zkopírovat celý text', len: n => 'Celý text má ' + n + ' znaků. Když se kopírování nepovede, <a href="' + LIGHT + '">otevři ho tady</a>.', touch: 'Ťukni na čísla na lístečku a uvidíš seznamy.' },
-    en: { title: "Kuba's repo: a collection of know-how for working with Claude", done: 'Copied, paste into Claude.', doneL: 'Copied, paste all of it into the chat.', copyL: 'Copy the whole text', len: n => 'The whole text has ' + n + ' characters. If copying fails, <a href="' + LIGHT + '">open it here</a>.', touch: 'Tap the numbers on the slip to see the lists.' }
+    cs: { title: 'Kubovo repo: sbírka znalostí pro práci s Claudem', done: 'Zkopírováno, vlož do Clauda.', doneL: 'Zkopírováno, vlož celé do chatu.', copyL: 'Zkopírovat celý text', len: n => '(' + n + ' znaků, AI nemusí nic otevírat, <a href="' + LIGHT + '">nebo otevři tady</a>)', touch: 'Ťukni na čísla na lístečku a uvidíš seznamy.' },
+    en: { title: "Kuba's repo: a collection of know-how for working with Claude", done: 'Copied, paste into Claude.', doneL: 'Copied, paste all of it into the chat.', copyL: 'Copy the whole text', len: n => '(' + n + ' characters, your AI opens nothing, <a href="' + LIGHT + '">or open it here</a>)', touch: 'Tap the numbers on the slip to see the lists.' }
   };
   const LIGHT = 'https://raw.githubusercontent.com/kuba-rndm/kuba-claude_shared/main/LEHKA-CESTA.md';
   let lang = 'cs', mode = 'claude', active = 'kit-cs', ready = false, light = '';
@@ -272,8 +280,8 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
     ['kit-cs', 'kit-en', 'kit-light'].forEach(id => document.getElementById(id).hidden = id !== active);
     tabs.forEach(o => o.setAttribute('aria-selected', o.dataset.mode === mode));
     const lb = document.querySelector('#copy span'); if (lb.dataset.cs === undefined) lb.dataset.cs = lb.innerHTML;
-    lb.innerHTML = mode === 'light' ? T[lang].copyL : (lang === 'en' ? lb.dataset.en : lb.dataset.cs);
-    document.querySelector('.own').style.visibility = mode === 'light' ? 'hidden' : '';
+    lb.innerHTML = lang === 'en' ? lb.dataset.en : lb.dataset.cs;
+    document.getElementById('lite').hidden = mode !== 'light';
     document.getElementById('lightlen').innerHTML = light ? T[lang].len(light.length.toLocaleString(lang === 'en' ? 'en-GB' : 'cs-CZ')) : '';
     document.getElementById('copied').textContent = '';
   }
@@ -434,12 +442,17 @@ Look at ONBOARDING.md and <b>let's set the scope of implementation and my basic 
   }
 
   document.getElementById('copy').addEventListener('click', async () => {
-    const el = document.getElementById(active), lt = active === 'kit-light';
-    if (lt && !light) { location.href = LIGHT; return; }
-    try { await navigator.clipboard.writeText(lt ? light : el.textContent); }
+    const el = document.getElementById(active), lt = false;
+    try { await navigator.clipboard.writeText(el.textContent); }
     catch { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
     document.getElementById('copied').textContent = lt ? T[lang].doneL : T[lang].done;
     kick(1600);
+  });
+  // "Nejde to?": the whole light path as one text (fetched from the repo), for an AI that cannot open GitHub.
+  document.getElementById('litebtn').addEventListener('click', async () => {
+    if (!light) { location.href = LIGHT; return; }
+    try { await navigator.clipboard.writeText(light); } catch { location.href = LIGHT; return; }
+    document.getElementById('copied').textContent = T[lang].doneL;
   });
 </script>
 </body>
