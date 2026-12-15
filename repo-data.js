@@ -4,7 +4,7 @@ window.REPO = {
  "repo": "https://github.com/kuba-rndm/kuba-claude_shared",
  "counts": {
   "skills": 23,
-  "knowledge": 138,
+  "knowledge": 123,
   "sections": 10,
   "routines": 4,
   "workflows": 19,
@@ -195,31 +195,10 @@ window.REPO = {
    ]
   },
   {
-   "dir": "vypisky",
-   "cs": "Výpisky z rešerší",
-   "en": "Research notes",
-   "count": 23,
-   "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/vypisky",
-   "examples": [
-    {
-     "title": "GitHub top repa o Claudovi a agentech: co z nich pro Kubu",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/vypisky/GitHub%20top%20repa%20o%20Claudovi%20a%20agentech%20%282026-11-30%29.md"
-    },
-    {
-     "title": "Obsidian repa od kepana (stav 30. 11. 2026)",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/vypisky/Obsidian%20repa%20od%20kepana%20%282026-11-30%29.md"
-    },
-    {
-     "title": "Awesome LLM Apps: co z toho pro nás",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/vypisky/Awesome%20LLM%20Apps%2C%20agent%20skills%20%282026-11-30%29.md"
-    }
-   ]
-  },
-  {
    "dir": "nastroje",
    "cs": "Nástroje",
    "en": "Tools",
-   "count": 20,
+   "count": 17,
    "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/nastroje",
    "examples": [
     {
@@ -227,12 +206,33 @@ window.REPO = {
      "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/nastroje/Backlog%20n%C3%A1stroj%C5%AF.md"
     },
     {
-     "title": "Prompt: audit design manuálu jako senior art director",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/nastroje/AI%20prompty/Prompt%20audit%20design%20manu%C3%A1lu.md"
+     "title": "Obsidian repa od kepana (stav 30. 11. 2026)",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/nastroje/Obsidian/Obsidian%20repa%20od%20kepana%20%282026-11-30%29.md"
     },
     {
-     "title": "Prompt: kreativní profil (creative DNA) z projektu",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/nastroje/AI%20prompty/Prompt%20kreativn%C3%AD%20profil%20z%20projektu.md"
+     "title": "Třídění fotek přes Claude Code",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/nastroje/T%C5%99%C3%ADd%C4%9Bn%C3%AD%20fotek%20p%C5%99es%20Claude%20Code%20%28LGA%2C%202026-11%29.md"
+    }
+   ]
+  },
+  {
+   "dir": "vypisky",
+   "cs": "Výpisky z rešerší",
+   "en": "Research notes",
+   "count": 16,
+   "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/vypisky",
+   "examples": [
+    {
+     "title": "GitHub top repa o Claudovi a agentech: co z nich pro Kubu",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/vypisky/GitHub%20top%20repa%20o%20Claudovi%20a%20agentech%20%282026-11-30%29.md"
+    },
+    {
+     "title": "LongHorizon-Harness",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/vypisky/LongHorizon-Harness%20%28AMAP-ML%2C%202026-11%29.md"
+    },
+    {
+     "title": "Threads: AI posty a digitální produkty, výpisky",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/vypisky/Threads%20AI%20a%20digit%C3%A1ln%C3%AD%20produkty%2C%20v%C3%BDpisky%20%282026-11-30%29.md"
     }
    ]
   },
@@ -240,7 +240,7 @@ window.REPO = {
    "dir": "claude-workflow",
    "cs": "Práce s Claudem",
    "en": "Working with Claude",
-   "count": 14,
+   "count": 12,
    "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/claude-workflow",
    "examples": [
     {
@@ -252,29 +252,8 @@ window.REPO = {
      "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/claude-workflow/Anthropic%20blog%20a%20engineering%2C%20v%C3%BDpisky%20%282026-11%29.md"
     },
     {
-     "title": "Stavba a testování skillů: poučení",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/claude-workflow/Skilly/Stavba%20a%20testov%C3%A1n%C3%AD%20skill%C5%AF%2C%20pou%C4%8Den%C3%AD.md"
-    }
-   ]
-  },
-  {
-   "dir": "prace",
-   "cs": "Zakázky a nabídky",
-   "en": "Client work and offers",
-   "count": 5,
-   "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/prace",
-   "examples": [
-    {
-     "title": "Workflow zakázky s AI: postupy a checklisty",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/prace/Workflow%20zak%C3%A1zky%20s%20AI%2C%20postupy%20a%20checklisty.md"
-    },
-    {
-     "title": "Pasti z AI práce na zakázkách",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/prace/Pasti%20z%20AI%20pr%C3%A1ce%20na%20zak%C3%A1zk%C3%A1ch.md"
-    },
-    {
-     "title": "Nabídky a decky: pravidla a struktury",
-     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/prace/Nab%C3%ADdky%20a%20decky%2C%20pravidla%20a%20struktury.md"
+     "title": "Claude Code dokumentace, výpisky (2026-11)",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/claude-workflow/Claude%20Code%20dokumentace%2C%20v%C3%BDpisky%20%282026-11%29.md"
     }
    ]
   },
@@ -336,7 +315,7 @@ window.REPO = {
      "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/pasti/system-a-nastroje.md"
     },
     {
-     "title": "Pasti: Čísla, měření, skilly a šablony (hlavně FVE)",
+     "title": "Pasti: Čísla, měření, skilly a šablony",
      "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/pasti/cisla-skilly-a-sablony.md"
     }
    ]
@@ -359,6 +338,23 @@ window.REPO = {
     {
      "title": "AI education playbook",
      "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/uceni/AI%20education%20playbook.md"
+    }
+   ]
+  },
+  {
+   "dir": "prace",
+   "cs": "Zakázky a nabídky",
+   "en": "Client work and offers",
+   "count": 2,
+   "url": "https://github.com/kuba-rndm/kuba-claude_shared/tree/main/knowledge/prace",
+   "examples": [
+    {
+     "title": "Agentní běh s kritiky (šablona promptu)",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/prace/Agentn%C3%AD%20b%C4%9Bh%20s%20kritiky%20%28%C5%A1ablona%20promptu%29.md"
+    },
+    {
+     "title": "Reference kampaní k ověření",
+     "url": "https://github.com/kuba-rndm/kuba-claude_shared/blob/main/knowledge/prace/Reference%20kampan%C3%AD/Reference%20kampan%C3%AD%20k%20ov%C4%9B%C5%99en%C3%AD.md"
     }
    ]
   }
