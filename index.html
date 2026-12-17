@@ -171,6 +171,8 @@
      Elf = the warm paper default, dolphin = old sea chart (washi, sea blue line, vermilion buoy), robot = 1-bit print (black, one hot pink line). */
   body, .card, .composer, pre, .copy, .seg button, .card .ic { transition: background-color .45s ease, color .45s ease, border-radius .45s ease, box-shadow .45s ease; }
   /* Kuba 16. 12. evening: the dolphin and the robot take the place of the floating tools, the group no wider than the elf with his things was; no labels, each glows in its skin's colour on hover. */
+  .elf::before { content: ""; position: absolute; right: 24px; bottom: 0; width: 176px; height: 130px; pointer-events: none; }
+  .elf:hover::before, .elf:focus-within::before { pointer-events: auto; }
   .elf .fig { position: absolute; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; translate: 0 120px; transition: translate .9s cubic-bezier(.16,1,.3,1); }
   .elf .fig img { display: block; width: 100%; height: auto; transition: transform .25s cubic-bezier(.16,1,.3,1), filter .3s ease; }
   .elf .fig::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #2753d8; opacity: 0; transition: opacity .2s; }
@@ -204,10 +206,10 @@
   .row a.tale-on:hover { background: var(--clay-2); }
 
   html[data-skin=delfin] { --bg:#f3eee2; --panel:#dbe5e3; --ink:#1c1a17; --ink-2:#4b463d; --ink-3:#756d5f; --line:#d3c8b2; --card-line:#c9bda4; --clay:#235e86; --clay-2:#18476a; }
-  html[data-skin=delfin] .card { background: url(/skin/papir-washi.webp) center/cover, #f6f2e8; border-radius: 6px; box-shadow: 0 0 0 1px #c9bda4, 0 12px 26px rgba(35,72,100,.10); }
-  html[data-skin=delfin] .card .ic { background: #f6f2e8 !important; border-radius: 50%; box-shadow: 0 0 0 1px #c9bda4; overflow: hidden; }
-  html[data-skin=delfin] .composer { border-radius: 8px; background: repeating-linear-gradient(0deg, transparent 0 9px, rgba(35,94,134,.07) 9px 10px), #dbe5e3; box-shadow: 0 0 0 1px #b3c4c4, 0 0 0 5px #f3eee2, 0 0 0 6px #c9bda4; }
-  html[data-skin=delfin] pre { border-radius: 4px; background: url(/skin/papir-washi.webp) center/cover, #f6f2e8; box-shadow: 0 0 0 1px #c9bda4; }
+  html[data-skin=delfin] .card { background: url(/skin/mapa-karta.webp) center/cover, #ead9b4; border-radius: 6px; box-shadow: 0 0 0 1px #c9bda4, 0 12px 26px rgba(35,72,100,.10); }
+  html[data-skin=delfin] .card .ic { background: none !important; border-radius: 0; box-shadow: none; }
+  html[data-skin=delfin] .composer { border-radius: 8px; background: url(/skin/mapa.webp) center/cover, #e6d3a8; box-shadow: 0 0 0 1px #b89b67, 0 0 0 5px #f3eee2, 0 0 0 6px #c9b48a, 0 14px 30px rgba(90,60,20,.12); }
+  html[data-skin=delfin] pre { border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px #c9b48a; }
   html[data-skin=delfin] .copy { border-radius: 6px; }
   html[data-skin=delfin] .seg, html[data-skin=delfin] .lang { border-radius: 6px; } html[data-skin=delfin] .seg button, html[data-skin=delfin] .lang button { border-radius: 4px; }
   html[data-skin=delfin] .gloss, html[data-skin=delfin] .pop { border-radius: 6px; background: url(/skin/papir-washi.webp) center/cover, #f6f2e8; }
@@ -232,7 +234,7 @@
   html[data-skin=skritek] .pop li::before { color: #2753d8; } html[data-skin=skritek] .pop li a:hover { color: #2753d8; }
   html[data-skin=skritek] .sit img, html[data-skin=skritek] .elf .pile img, html[data-skin=skritek] .elf .fig img { filter: drop-shadow(0 0 1px rgba(233,238,247,.9)) drop-shadow(0 0 8px rgba(233,238,247,.35)); }
   html[data-skin=robot] .card.c2 .ic path { fill: #fff; }
-  .card .ic img { display: block; width: 72%; height: 72%; } html[data-skin=delfin] .card .ic img { width: 100%; height: 100%; }
+  .card .ic img { display: block; width: 72%; height: 72%; } html[data-skin=delfin] .card .ic img { width: 112%; height: 112%; margin: -6%; }
 
   html[data-skin=robot] { --bg:#f4efe4; --panel:#fbf8f1; --ink:#141414; --ink-2:#2c2b28; --ink-3:#55524b; --line:#141414; --card-line:#141414; --clay:#2f4bff; --clay-2:#141414; }
   html[data-skin=robot] .card { background: #fff; border-radius: 0; box-shadow: 0 0 0 2px #141414, 4px 4px 0 2px #141414; }
