@@ -206,9 +206,9 @@
   .row a.tale-on:hover { background: var(--clay-2); }
 
   html[data-skin=delfin] { --bg:#f3eee2; --panel:#dbe5e3; --ink:#1c1a17; --ink-2:#4b463d; --ink-3:#756d5f; --line:#d3c8b2; --card-line:#c9bda4; --clay:#235e86; --clay-2:#18476a; }
-  html[data-skin=delfin] .card { background: url(/skin/mapa-karta.webp) center/cover, #ead9b4; border-radius: 6px; box-shadow: 0 0 0 1px #c9bda4, 0 12px 26px rgba(35,72,100,.10); }
+  html[data-skin=delfin] .card { background: linear-gradient(rgba(248,241,224,.84), rgba(248,241,224,.84)), url(/skin/mapa-karta.webp) center/cover, #f3e9d2; border-radius: 6px; box-shadow: 0 0 0 1px #c9bda4, 0 12px 26px rgba(35,72,100,.10); }
   html[data-skin=delfin] .card .ic { background: none !important; border-radius: 0; box-shadow: none; }
-  html[data-skin=delfin] .composer { border-radius: 8px; background: url(/skin/mapa.webp) center/cover, #e6d3a8; box-shadow: 0 0 0 1px #b89b67, 0 0 0 5px #f3eee2, 0 0 0 6px #c9b48a, 0 14px 30px rgba(90,60,20,.12); }
+  html[data-skin=delfin] .composer { border-radius: 8px; background: linear-gradient(rgba(246,237,214,.74), rgba(246,237,214,.74)), url(/skin/mapa.webp) center/cover, #efe3c6; box-shadow: 0 0 0 1px #b89b67, 0 0 0 5px #f3eee2, 0 0 0 6px #c9b48a, 0 14px 30px rgba(90,60,20,.12); }
   html[data-skin=delfin] pre { border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px #c9b48a; }
   html[data-skin=delfin] .copy { border-radius: 6px; }
   html[data-skin=delfin] .seg, html[data-skin=delfin] .lang { border-radius: 6px; } html[data-skin=delfin] .seg button, html[data-skin=delfin] .lang button { border-radius: 4px; }
@@ -423,7 +423,8 @@ Kam to dát v mém AI (projekt, vlastní GPT, Gem nebo instrukce) a jak to dnes 
     if (!R) return;
     document.querySelectorAll('[data-n]').forEach(e => e.textContent = R.counts[e.dataset.n]);
     const v = document.getElementById('ver'), d = R.updated && R.updated.split('-');
-    if (v && d) v.textContent = lang === 'en' ? 'updated ' + new Date(R.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'aktualizace ' + (+d[2]) + '. ' + (+d[1]) + '. ' + d[0];
+    // Version of the shared repo, not of this page (Kuba 17. 12.: "vX.Y (17/12/26)"), written by the export.
+    if (v && d) v.textContent = (R.version ? 'v' + R.version + ' ' : '') + '(' + d[2] + '/' + d[1] + '/' + d[0].slice(2) + ')';
   }
   function body(kind) {
     const l = L[lang], t = o => lang === 'en' ? (o.en || o.cs) : o.cs, a = (u, x) => `<a href="${u}" target="_blank" rel="noopener">${x}</a>`;
