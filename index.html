@@ -204,31 +204,51 @@
   .row a.tale-on:hover { background: var(--clay-2); }
 
   html[data-skin=delfin] { --bg:#f3eee2; --panel:#dbe5e3; --ink:#1c1a17; --ink-2:#4b463d; --ink-3:#756d5f; --line:#d3c8b2; --card-line:#c9bda4; --clay:#235e86; --clay-2:#18476a; }
-  html[data-skin=delfin] .card { background: #fbf8ef; border-radius: 6px; box-shadow: 0 0 0 1px #c9bda4, 0 12px 26px rgba(35,72,100,.10); }
-  html[data-skin=delfin] .card .ic { background: #fbf8ef !important; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #235e86; }
-  html[data-skin=delfin] .card.c5 .ic { box-shadow: inset 0 0 0 1.5px #c8402a; }
+  html[data-skin=delfin] .card { background: url(/skin/papir-washi.webp) center/cover, #f6f2e8; border-radius: 6px; box-shadow: 0 0 0 1px #c9bda4, 0 12px 26px rgba(35,72,100,.10); }
+  html[data-skin=delfin] .card .ic { background: #f6f2e8 !important; border-radius: 50%; box-shadow: 0 0 0 1px #c9bda4; overflow: hidden; }
   html[data-skin=delfin] .composer { border-radius: 8px; background: repeating-linear-gradient(0deg, transparent 0 9px, rgba(35,94,134,.07) 9px 10px), #dbe5e3; box-shadow: 0 0 0 1px #b3c4c4, 0 0 0 5px #f3eee2, 0 0 0 6px #c9bda4; }
-  html[data-skin=delfin] pre { border-radius: 4px; background: #fbf8ef; box-shadow: 0 0 0 1px #c9bda4; }
+  html[data-skin=delfin] pre { border-radius: 4px; background: url(/skin/papir-washi.webp) center/cover, #f6f2e8; box-shadow: 0 0 0 1px #c9bda4; }
   html[data-skin=delfin] .copy { border-radius: 6px; }
   html[data-skin=delfin] .seg, html[data-skin=delfin] .lang { border-radius: 6px; } html[data-skin=delfin] .seg button, html[data-skin=delfin] .lang button { border-radius: 4px; }
-  html[data-skin=delfin] .gloss, html[data-skin=delfin] .pop { border-radius: 6px; background: #fbf8ef; }
+  html[data-skin=delfin] .gloss, html[data-skin=delfin] .pop { border-radius: 6px; background: url(/skin/papir-washi.webp) center/cover, #f6f2e8; }
   html[data-skin=delfin] .pop li::before { color: #c8402a; }
 
-  html[data-skin=robot] { --bg:#f4efe4; --panel:#fbf8f1; --ink:#141414; --ink-2:#2c2b28; --ink-3:#55524b; --line:#141414; --card-line:#141414; --clay:#141414; --clay-2:#ec1e79; }
+  /* Elf skin (Kuba 17. 12.: "přebarvit do kyanotypu, modré, bílé, klidně někde kousek textury, generované ikony"): cobalt page, white paper boxes. */
+  html[data-skin=skritek] { --bg:#173f7d; --panel:#1f4d8f; --ink:#13213b; --ink-2:#3a4866; --ink-3:#5d6a86; --line:rgba(233,238,247,.28); --card-line:rgba(5,18,48,.3); --clay:#ffffff; --clay-2:#e3eaf6; }
+  html[data-skin=skritek] .hero, html[data-skin=skritek] .ask, html[data-skin=skritek] .brand, html[data-skin=skritek] .facts, html[data-skin=skritek] .row .help, html[data-skin=skritek] footer, html[data-skin=skritek] .own, html[data-skin=skritek] .ver, html[data-skin=skritek] .copied { color: #e9eef7; }
+  html[data-skin=skritek] .hero .def, html[data-skin=skritek] .facts, html[data-skin=skritek] .own, html[data-skin=skritek] .ver, html[data-skin=skritek] footer, html[data-skin=skritek] .copied, html[data-skin=skritek] .row .help { color: #b9c7e2; }
+  html[data-skin=skritek] .row a, html[data-skin=skritek] .row .help a, html[data-skin=skritek] footer a, html[data-skin=skritek] footer .mail a, html[data-skin=skritek] .motto { color: #e9eef7; border-color: rgba(233,238,247,.4); text-decoration-color: rgba(233,238,247,.4); }
+  html[data-skin=skritek] .brand u { text-decoration-color: rgba(233,238,247,.5); }
+  html[data-skin=skritek] .card { background: url(/skin/papir-bily.webp) center/cover, #f7f8fb; box-shadow: 0 1px 0 rgba(5,18,48,.25), 0 16px 34px rgba(5,18,48,.35); }
+  html[data-skin=skritek] .card .ic { background: #173f7d !important; }
+  html[data-skin=skritek] .composer { box-shadow: inset 0 0 0 1px rgba(233,238,247,.18), 0 20px 50px rgba(5,18,48,.35); }
+  html[data-skin=skritek] pre { background: url(/skin/papir-bily.webp) center/cover, #f7f8fb; }
+  html[data-skin=skritek] .seg, html[data-skin=skritek] .lang { background: rgba(233,238,247,.14); }
+  html[data-skin=skritek] .seg button, html[data-skin=skritek] .lang button { color: #c9d4ea; }
+  html[data-skin=skritek] .seg button[aria-selected=true], html[data-skin=skritek] .lang button[aria-pressed=true] { background: #f7f8fb; color: #13213b; }
+  html[data-skin=skritek] .copy { color: #173f7d; box-shadow: 0 8px 22px rgba(5,18,48,.35); } html[data-skin=skritek] .copy svg { stroke: #173f7d; }
+  html[data-skin=skritek] .row a.tale-on { color: #173f7d; border: 0; }
+  html[data-skin=skritek] .gloss, html[data-skin=skritek] .pop { background: url(/skin/papir-bily.webp) center/cover, #f7f8fb; }
+  html[data-skin=skritek] .pop li::before { color: #2753d8; } html[data-skin=skritek] .pop li a:hover { color: #2753d8; }
+  html[data-skin=skritek] .sit img, html[data-skin=skritek] .elf .pile img, html[data-skin=skritek] .elf .fig img { filter: drop-shadow(0 0 1px rgba(233,238,247,.9)) drop-shadow(0 0 8px rgba(233,238,247,.35)); }
+  html[data-skin=robot] .card.c2 .ic path { fill: #fff; }
+  .card .ic img { display: block; width: 72%; height: 72%; } html[data-skin=delfin] .card .ic img { width: 100%; height: 100%; }
+
+  html[data-skin=robot] { --bg:#f4efe4; --panel:#fbf8f1; --ink:#141414; --ink-2:#2c2b28; --ink-3:#55524b; --line:#141414; --card-line:#141414; --clay:#2f4bff; --clay-2:#141414; }
   html[data-skin=robot] .card { background: #fff; border-radius: 0; box-shadow: 0 0 0 2px #141414, 4px 4px 0 2px #141414; }
-  html[data-skin=robot] .card .ic { background: #141414 !important; border-radius: 0; }
-  html[data-skin=robot] .card.c5 .ic { background: #ec1e79 !important; }
+  html[data-skin=robot] .card .ic { border-radius: 0; box-shadow: 0 0 0 2px #141414; }
+  html[data-skin=robot] .card.c1 .ic { background: #ffd21f !important; } html[data-skin=robot] .card.c2 .ic { background: #2f4bff !important; } html[data-skin=robot] .card.c3 .ic { background: #1fb860 !important; } html[data-skin=robot] .card.c4 .ic { background: #ff7a1a !important; } html[data-skin=robot] .card.c5 .ic { background: #ec1e79 !important; }
   html[data-skin=robot] .card .ic svg { shape-rendering: crispEdges; }
   html[data-skin=robot] .composer { border-radius: 0; background: radial-gradient(rgba(20,20,20,.32) .7px, transparent .9px) 0 0 / 4px 4px, #fbf8f1; box-shadow: 0 0 0 2px #141414, 6px 6px 0 2px #141414; }
   html[data-skin=robot] pre { border-radius: 0; box-shadow: 0 0 0 2px #141414; }
-  html[data-skin=robot] .copy { border-radius: 0; box-shadow: 4px 4px 0 #ec1e79; }
+  html[data-skin=robot] .copy { border-radius: 0; box-shadow: 4px 4px 0 #141414; }
   html[data-skin=robot] .seg, html[data-skin=robot] .lang { border-radius: 0; background: #fff; box-shadow: 0 0 0 2px #141414; }
   html[data-skin=robot] .seg button, html[data-skin=robot] .lang button { border-radius: 0; }
   html[data-skin=robot] .seg button[aria-selected=true], html[data-skin=robot] .lang button[aria-pressed=true] { background: #141414; color: #fff; box-shadow: none; }
   html[data-skin=robot] .gloss, html[data-skin=robot] .pop { border-radius: 0; box-shadow: 0 0 0 2px #141414, 5px 5px 0 2px #141414; border: 0; }
   html[data-skin=robot] .pop li::before { color: #ec1e79; } html[data-skin=robot] .pop li a:hover { color: #ec1e79; }
-  html[data-skin=robot] .row a.tale-on { border-radius: 0; background: #141414; box-shadow: 3px 3px 0 #ec1e79; }
-  html[data-skin=robot] .row a.tale-on:hover { background: #ec1e79; }
+  html[data-skin=robot] .row a.tale-on { border-radius: 0; background: #2f4bff; box-shadow: 3px 3px 0 #141414; }
+  html[data-skin=robot] .row a.tale-on:hover { background: #141414; }
 </style>
 <script>try { var sk = localStorage.getItem('skin'); if (/^(skritek|delfin|robot)$/.test(sk)) document.documentElement.dataset.skin = sk; } catch (e) {}</script>
 </head>
@@ -502,24 +522,21 @@ Kam to dát v mém AI (projekt, vlastní GPT, Gem nebo instrukce) a jak to dnes 
   var skin = document.documentElement.dataset.skin || '';
   const NODE = { base: { line: '#d6cdbb', w: 1.5, dash: '3 5', end: '#c96442', start: '#b9b2a4' },
     delfin: { line: '#8fa9b4', w: 1.5, dash: '2 5', end: '#c8402a', start: '#235e86' },
-    robot: { line: '#ec1e79', w: 2, dash: 'none', end: '#fff', start: '#141414', sq: true } };
+    robot: { line: '#ec1e79', w: 2, dash: 'none', end: '#fff', start: '#141414', sq: true },
+    skritek: { line: 'rgba(233,238,247,.55)', w: 1.5, dash: '3 5', end: '#ffffff', start: 'rgba(233,238,247,.7)' } };
   const TALE = { skritek: ['https://skritek.kubanovak.cz/novy/skritek/', 'Přečti si pohádku o skřítkovi →', "Read the elf's tale →", 'Skřítek: teplý papír, výchozí', 'Elf: warm paper, the default'],
     delfin: ['https://skritek.kubanovak.cz/novy/delfin/', 'Přečti si pohádku o delfínovi →', "Read the dolphin's tale →", 'Delfín: stará mořská mapa', 'Dolphin: an old sea chart'],
     robot: ['https://skritek.kubanovak.cz/novy/robot/', 'Přečti si pohádku o robotovi →', "Read the robot's tale →", 'Robot: 1bit pískoviště', 'Robot: the 1-bit sandbox'] };
-  // Card icons per skin, in card order (skills, rules, know-how, automation, onboarding). Dolphin: bottle, reef chart, chest, tide, paper boat.
-  const sv = (b, w) => `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="${w}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+  // Card icons per skin, in card order (skills, rules, know-how, automation, onboarding): elf and dolphin generated (Figma, navrh/zdroj-skin), robot pixel glyphs on colour tiles.
   const px = (rows, c) => { let r = ''; rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'X') r += `M${x} ${y}h1v1h-1z`; })); return `<svg viewBox="0 0 8 8" width="14" height="14" aria-hidden="true" shape-rendering="crispEdges"><path d="${r}" fill="${c}"/></svg>`; };
   const ICONS = {
-    delfin: [sv('<path d="M10 3h4M10.5 3v4L8 10v9a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-9l-2.5-3V3"/><path d="M8 14h8"/>', '#235e86'),
-      sv('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', '#235e86'),
-      sv('<rect x="3" y="10" width="18" height="10" rx="1"/><path d="M3 10c0-3 4-5 9-5s9 2 9 5M11 13h2v3h-2z"/>', '#235e86'),
-      sv('<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>', '#235e86'),
-      sv('<path d="M3 15h18l-3 5H6zM12 3v12M12 4l6 9h-6"/>', '#c8402a')],
-    robot: [px(['.....XX.', '....XXXX', '....XXXX', '...X.XX.', '..X.....', '.X......', 'XX......', 'X.......'], '#fff'),
-      px(['XXXXXXX.', 'X.....X.', 'X.XXX.X.', 'X.....X.', 'X.XXX.X.', 'X.....X.', 'XXXXXXX.', '........'], '#fff'),
-      px(['........', 'XXXXXXXX', 'X......X', 'XXXXXXXX', 'X..XX..X', 'X......X', 'XXXXXXXX', '........'], '#fff'),
-      px(['..XXXX..', '.X....X.', 'X...X..X', 'X...X..X', 'X...XX.X', 'X......X', '.X....X.', '..XXXX..'], '#fff'),
-      px(['X.......', 'XXXX....', 'XXXXXX..', 'XXXX....', 'X.......', 'X.......', 'X.......', 'XXX.....'], '#fff')] };
+    skritek: ['skills', 'rules', 'knowledge', 'auto', 'onb'].map(n => `<img src="/skin/skritek-${n}.webp" alt="" width="20" height="20">`),
+    delfin: ['skills', 'rules', 'knowledge', 'auto', 'onb'].map(n => `<img src="/skin/delfin-${n}.webp" alt="" width="28" height="28">`),
+    robot: [px(['.....XX.', '....XXXX', '....XXXX', '...X.XX.', '..X.....', '.X......', 'XX......', 'X.......'], '#141414'),
+      px(['XXXXXXX.', 'X.....X.', 'X.XXX.X.', 'X.....X.', 'X.XXX.X.', 'X.....X.', 'XXXXXXX.', '........'], '#141414'),
+      px(['........', 'XXXXXXXX', 'X......X', 'XXXXXXXX', 'X..XX..X', 'X......X', 'XXXXXXXX', '........'], '#141414'),
+      px(['..XXXX..', '.X....X.', 'X...X..X', 'X...X..X', 'X...XX.X', 'X......X', '.X....X.', '..XXXX..'], '#141414'),
+      px(['X.......', 'XXXX....', 'XXXXXX..', 'XXXX....', 'X.......', 'X.......', 'X.......', 'XXX.....'], '#141414')] };
   const ics = [...document.querySelectorAll('.card .ic')], icDef = ics.map(i => i.innerHTML);
   const figs = document.querySelectorAll('.elf .fig'), tale = document.getElementById('tale');
   function applySkin() {
